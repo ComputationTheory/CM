@@ -1,0 +1,46 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\SetKw{KWSt}{soit}
+
+\begin{frame}{Règles de la quantification universelle}
+
+  La formule \structure{$\forall x\,\varphi(x)$} signifie que
+  $\varphi(x)$ est vraie pour tout $x$.
+
+  \begin{block}{Règle d'introduction de $\forall$ -- Généralisation}
+    \begin{itemize}
+    \item Pour démontrer $\forall x\,\varphi(x)$, on écrit \og \KWSt $x$ \fg et on démontre $\varphi(x)$.
+    \item Le nom \alert{$x$} ne doit pas désigner un objet déjà fixé dans les hypothèses.
+    \end{itemize}
+ 
+    \begin{algorithm}[H]
+      \tcp*[h]{On veut démontrer $\forall x\, \varphi(x)$}
+      \tcp*[r]{$\Gamma\phantom{,~\forall x\,\varphi(x)}~\vdash~\alert{\forall x\,\varphi(x)}$}
+      \Soit(\tcp*[f]{$\Gamma\phantom{,~\forall x\,\varphi(x)}~\vdash~\phantom{\forall x\,}\alert{\varphi(x)}$}){$x$}{$\forall x\,\varphi(x)$}{
+        \tcp*[h]{Démonstration de $\varphi(x)$}
+        \tcp*[f]{$\Gamma,~\phantom{\forall x\,}\varphi(x)~\vdash~\phantom{\forall x\,}\varphi(x)$}
+      }.
+      \tcp*[f]{$\Gamma,~\alert{\forall x\,\varphi(x)}~\vdash~\forall x\,\varphi(x)$}
+    \end{algorithm}
+  \end{block}
+ 
+  \begin{block}{Règle d'élimination de $\forall$ -- Instanciation universelle}
+    \begin{itemize}
+    \item Si l'on connaît $\forall x\,\varphi(x)$, on peut remplacer $x$ par une expression $t$.
+    \end{itemize}
+ 
+    \begin{algorithm}[H]
+      \tcp*[h]{On connaît $\forall x\, \varphi(x)$}
+      \tcp*[r]{$\Gamma,~\alert{\forall x\,\varphi(x)}\phantom{,~\varphi(t)}~\vdash~\theta$}
+      \Par $\forall x\,\varphi(x)$ \AppliqueA $t$, \Ona $\varphi(t)$.
+      \tcp*[r]{$\Gamma,~\forall x\,\varphi(x),~\alert{\varphi(t)}~\vdash~\theta$}
+    \end{algorithm}
+  \end{block}
+
+\end{frame}
+
+\endgroup
+\endinput

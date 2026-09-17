@@ -1,0 +1,99 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\documentclass[9pt]{beamer}
+\mode<beamer>{\PassOptionsToPackage{sectionpage}{beamerthemeNantes}}
+\usetheme{Nantes}
+
+\usepackage{src/sty/requirements}
+%\usepackage{src/courses/math/config}
+\usepackage{src/courses/math/preuves-algorithm2e}
+
+
+\title[Rappels logiques et mathématiques]{Rappels logiques \\ et mathématiques}
+
+\author[Matthieu Perrin]{
+  \structure{Matthieu \textsc{Perrin}}\\[2mm]
+  Nantes Université\\
+  Laboratoire des Sciences du Numérique de Nantes \\
+  UMR CNRS 6004\\
+  Bureau 410, bâtiment 34 \\
+  \url{matthieu.perrin@univ-nantes.fr}\\
+}
+
+\date{
+  Licence d'Informatique\\
+  2026-2027
+}
+
+\newcommand\unique{\exists!}
+\newcommand\existsunique{\exists?}
+
+\hypersetup{
+  pdftitle  = {\insertshorttitle},
+  pdfauthor = {\insertshortauthor},
+  pdfsubject  = {Rappel de cours sur les bases de la logique mathématique},
+  pdfkeywords = {formules logiques, ensembles, relations, fonctions}
+}
+
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \titlepage
+  \on[text, bottom=-5mm]{\scriptsize
+    \begin{description}
+    \item[\href{https://github.com/ComputationTheory/.github/blob/main/LICENSE.md}{Licence :}] \href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0} (\ccbysa{}) — Matthieu Perrin \textit{(sauf mention contraire)}
+    \item[Code source :]\vspace{-.5mm}  \url{https://github.com/ComputationTheory}
+    \end{description}
+  }
+\end{frame}
+
+
+\section{Rappels de logique}
+
+\subsection{Logique du premier ordre}
+\input{maths/logics/syntax/predicates}
+\input{maths/logics/syntax/operators}
+
+\subsection{Rédaction des démonstrations}
+\input{maths/logics/proof/state}
+\input{maths/logics/proof/cut}
+\input{maths/logics/proof/rules}
+\input{maths/logics/proof/conjunction}
+\input{maths/logics/proof/disjunction}
+\input{maths/logics/proof/implication}
+\input{maths/logics/proof/negation}
+\input{maths/logics/proof/forall}
+\input{maths/logics/proof/exists}
+\input{maths/logics/proof/ellipses}
+\input{maths/logics/proof/example}
+ 
+\section{Rappels de mathématiques}
+
+\subsection{Notion d’ensembles}
+\input{maths/maths/sets/sets}
+\input{maths/maths/sets/subsets}
+\input{maths/maths/sets/comprehension}
+\input{maths/maths/sets/extensionality}
+\input{maths/maths/sets/operations_1}
+\input{maths/maths/sets/operations_2}
+ 
+\subsection{Relations}
+\input{maths/maths/relations/pairs}
+\input{maths/maths/relations/relations}
+\input{maths/maths/relations/homogeneity}
+\input{maths/maths/relations/order}
+\input{maths/maths/relations/equivalence}
+\input{maths/maths/relations/congruence}
+ 
+\subsection{Fonctions}
+\input{maths/maths/functions/functions}
+\input{maths/maths/functions/bijections}
+ 
+\subsection{Récurrence}
+\input{maths/maths/induction/weak}
+\input{maths/maths/induction/strong}
+
+\end{document}
+ 
+\endinput

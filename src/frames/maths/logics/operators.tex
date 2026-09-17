@@ -1,0 +1,69 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\begin{frame}{Combinaison logique de prédicats}
+  \begin{block}{Opérateurs}
+    \begin{description}
+    \item[Négation : ] \alert{$\lnot f$} (\structure{non $f$}) : vraie si $f$ est fausse, et fausse sinon
+    \item[Conjonction : ] \alert{$f \land g$} (\structure{$f$ et $g$}) : vraie si $f$ et $g$ sont toutes les deux vraies
+    \item[Disjonction : ] \alert{$f \lor g$} (\structure{$f$ ou $g$}) : vraie si au moins l'une des deux est vraie 
+    \item[Implication : ] \alert{$f \Rightarrow g$} (\structure{$f$ implique $g$}) : vraie si $f$ est fausse ou $g$ est vraie 
+    \item[Équivalence : ] $\alert{f \Leftrightarrow g} \eqdef (f \Rightarrow g) \land (g \Rightarrow f)$ : \structure{$f$ équivalent à $g$}
+    \end{description}
+  \end{block}
+  \begin{block}{Quantificateurs}
+    \begin{description}
+    \item[Universel : ] \alert{$\forall x : f(x)$} : \structure{pour tout $x$, $f(x)$}
+    \item[Existentiel : ] \alert{$\exists x : f(x)$} : \structure{il existe $x$ tel que $f(x)$}
+    \item[Unicité conditionnelle: ] $\alert{\unique x : f(x)} \eqdef \forall x \forall y\, f(x) \land f(y) \Rightarrow x=y$\\
+      \structure{S'il existe $x$ tel que $f(x)$, $x$ est unique}
+    \item[Existence-unicité : ] $\alert{\existsunique x : f(x)} \eqdef \exists x : f(x) \land \unique x : f(x)$\\
+      \structure{il existe un unique $x$ tel que $f(x)$}
+    \end{description}
+  \end{block}
+\end{frame}
+
+\endgroup
+\endinput
+
+%\begin{frame}{Preuve de $\forall A, \forall B, \forall C, (A \cup B) \cup C \subseteq A \cup (B \cup C)$}
+%  
+%  \footnotesize  
+% 
+%  \begin{algorithm}[H]
+%    \Soient(\tcp*[f]{$\vdash (A \cup B) \cup C \subseteq A \cup (B \cup C)$}){$A$, $B$ et $C$}{$\forall A, B, C, (A \cup B) \cup C \subseteq A \cup (B \cup C)$}{
+%      \Soit(\tcp*[f]{$x \in (A \cup B) \cup C \vdash x \in A \cup (B \cup C)$}){$x \in (A \cup B) \cup C$}{$x \in (A \cup B) \cup C \Rightarrow x \in A \cup (B \cup C)$}{
+%        \Par définition de $\cup$ \AppliqueeA $x$, $A \cup B$ et $C$, \OnA $x \in A \cup B \lor x \in C$\;
+%        \DistinguonsLesCas{$x \in A \cup (B \cup C)$}{
+%          \Cas{$x \in A \cup B$}{
+%            \Par définition de $\cup$ \AppliqueeA $x$, $A$ et $B$, \OnA $x \in A \lor x \in B$\;
+%            \DistinguonsLesCas{$x \in A \cup (B \cup C)$}{
+%              \Cas{$x \in A$}{
+%                \Donc $x \in A \lor x \in B \cup C$\tcp*[r]{Introduction du $\lor$}
+%                \Par définition de $\cup$ \AppliqueeA $x$, $A$ et $B \cup C$, \OnA $x \in A \cup (B \cup C)$\;
+%              }
+%              \Cas{$x \in B$}{
+%                \Donc $x \in B \lor x \in C$\;
+%                \Par définition de $\cup$ \AppliqueeA $x$, $B$ et $C$, \OnA $x \in B \cup C$!;\;
+%                \Donc $x \in A \lor x \in B \cup C$\;
+%                \Par définition de $\cup$ \AppliqueeA $x$, $A$ et $B \cup C$, \OnA $x \in A \cup (B \cup C)$\;
+%              }
+%            }
+%          }
+%          \Cas{$x \in C$}{
+%            \Donc $x \in B \lor x \in C$\;
+%            \Par définition de $\cup$ \AppliqueeA $x$, $B$ et $C$, \OnA $x \in B \cup C$\;
+%            \Donc $x \in A \lor x \in B \cup C$\;
+%            \Par définition de $\cup$ \AppliqueeA $x$, $A$ et $B \cup C$, \OnA $x \in A \cup (B \cup C)$\;
+%          }
+%        }
+%      }
+%    }
+%  \end{algorithm}
+% 
+%\end{frame}
+% 
+%\endgroup
+%\endinput

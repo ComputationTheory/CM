@@ -1,0 +1,48 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\begin{frame}{Règles de la conjonction}
+
+  La formule \structure{$\varphi \land \psi$} signifie que $\varphi$ et $\psi$ sont vraies toutes les deux. 
+
+  \begin{block}{Règle d'introduction de $\land$}
+    \begin{itemize}
+    \item Pour démontrer $\varphi \land \psi$, il faut avoir démontré $\varphi$ et $\psi$. 
+    \item On peut établir $\varphi$ et $\psi$ par coupures si nécessaire. 
+    \end{itemize}
+
+    \begin{algorithm}[H]
+      \tcp*[h]{On connaît $\varphi$ et $\psi$}
+      \tcp*[r]{$\Gamma,~\varphi,~\psi\phantom{,~\varphi\land \psi}~\vdash~\theta$}
+      \Donc $\varphi\land \psi$.
+      \tcp*[f]{$\Gamma,~\varphi,~\psi,~\alert{\varphi\land \psi}~\vdash~\theta$}
+    \end{algorithm}
+    
+  \end{block}
+
+  \begin{block}{Règles d'élimination de $\land$}
+    \begin{itemize}
+    \item Si l'on connaît $\varphi \land \psi$, on peut en déduire séparément $\varphi$ et $\psi$
+    \end{itemize}
+
+    \begin{algorithm}[H]
+      \tcp*[h]{On connaît $\varphi \land \psi$}
+      \tcp*[r]{$\Gamma,~\varphi\land\psi\phantom{,~\varphi}~\vdash~\theta$}
+      \Par $\varphi\land \psi$, \Ona $\varphi$. 
+      \tcp*[f]{$\Gamma,~\varphi\land\psi,~\alert{\varphi}~\vdash~ \theta$}
+    \end{algorithm}
+
+    \begin{algorithm}[H]
+      \tcp*[h]{On connaît $\varphi \land \psi$}
+      \tcp*[r]{$\Gamma,~\varphi\land\psi\phantom{,~\psi}~\vdash~\theta$}
+      \Par $\varphi\land \psi$, \Ona $\psi$. 
+      \tcp*[f]{$\Gamma,~\varphi\land\psi,~\alert{\psi}~\vdash~ \theta$}
+    \end{algorithm}
+  \end{block}
+
+\end{frame}
+
+\endgroup
+\endinput

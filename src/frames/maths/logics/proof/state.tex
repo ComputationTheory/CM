@@ -1,0 +1,69 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\begin{frame}{Rédaction d'une preuve}
+  \onBlock[top=-5mm, width=1.02\textwidth]{Définition -- Preuve}{
+    \begin{itemize}
+    \item\vspace{-1mm} Une \structure{preuve} est une suite finie d'\alert{étapes de raisonnement} permettant d'établir une proposition à partir d'hypothèses.
+    \item Après chaque étape, la preuve se trouve dans un état \alert{$\Gamma \vdash \theta$}
+      \footnote{
+      $\vdash$ s'appelle le \structure{taquet} et se lit \og \structure{prouve} \fg ;
+      $\Gamma\vdash \theta$ s'appelle un \structure{séquent} et se lit \og \structure{Gamma prouve $\theta$} \fg.
+      } :
+      \begin{description}[Les faits \alert{$\Gamma$ :}]
+      \item[Les faits \alert{$\Gamma$ :}] un ensemble de propositions déjà connues
+        \begin{itemize}
+        \item théorèmes du cours, hypothèses, résultats intermédiaires...
+        \end{itemize}
+      \item[L'objectif \alert{$\theta$ :}] une proposition qu'on cherche à démontrer
+      \end{description}
+    \item Chaque \structure{étape élémentaire} correspond à l'application d'une \alert{règle logique}.
+      \vspace{-2mm}
+      $$
+      \text{\tcc*[h]{$\Gamma \vdash \theta$}\quad étape élémentaire \quad \tcc*[h]{$\Gamma' \vdash \theta'$}}
+      $$
+    \end{itemize}
+  }
+
+  \onExampleBlock[bottom=2mm, width=1.02\textwidth]{Exemple -- Preuve de géométrie}{
+    \begin{itemize}
+    \item\vspace{-1mm} Dans le triangle $ABC$, démontrer que l'angle $\widehat{BAC}$ est droit.
+    \item $\alert{\Gamma} \equiv \left\{
+      \structure{\lVert AB\rVert=3},~
+      \structure{\lVert AC\rVert=4},~
+      \structure{\lVert BC\rVert=5} 
+      \right\}
+      \quad\quad
+      \alert{\theta} \equiv \structure{\widehat{BAC}=90^\circ}$
+    \end{itemize}
+
+    \vspace{-4mm}
+    \begin{algorithm}[H]
+      \tcp*[r]{\footnotesize{$\Gamma \vdash \theta$}}
+      $\lVert AB\rVert^2 + \lVert AC\rVert^2 = 25 = \lVert BC\rVert^2$.
+      \tcp*[r]{\footnotesize{$\alert{\lVert AB\rVert^2+\lVert AC\rVert^2 = \lVert BC\rVert^2}, \Gamma \vdash \theta$}}
+      \Par la réciproque du théorème de Pythagore\\
+      \AppliqueeA $ABC$, \Ona $\widehat{BAC}=90^\circ$.
+      \tcp*[r]{\footnotesize{$\alert{\theta}, \lVert AB\rVert^2+\lVert AC\rVert^2 = \lVert BC\rVert^2, \Gamma \vdash \theta$}}
+    \end{algorithm}
+  }
+
+  \on[x=50mm, y=-14mm]{
+    \begin{tikzpicture}[x=3mm, y=3mm, example]
+      \footnotesize
+      \node[left] at (0,0) {$A$};
+      \node[left] at (0,3) {$B$};
+      \node[right] at (4,0) {$C$};
+      \fill[example!10] (0,0) -- (0,3) -- (4,0);
+      \path (0,0) edge node[left]{3} (0,3);
+      \path (0,0) edge node[below]{4} (4,0);
+      \path (0,3) edge node[auto]{5} (4,0);
+    \end{tikzpicture}
+  }
+  
+\end{frame}
+
+\endgroup
+\endinput

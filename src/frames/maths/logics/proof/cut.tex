@@ -1,0 +1,50 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\begin{frame}{Règles structurelles}
+
+  Les \structure{règles structurelles} permettent d'organiser la preuve.
+
+  \begin{block}{Trivialité}
+    \begin{itemize}
+    \item Une preuve est terminée quand son objectif fait partie des faits établis. 
+    \item On \structure{peut} écrire \Trivial pour le signaler, mais ça ne change pas l'état. 
+    \end{itemize}
+
+    \begin{algorithm}[H]
+      \tcp*[h]{On veut démontrer $\theta$, et on connaît déjà $\theta$}
+      \tcp*[r]{$\Gamma,~\alert{\theta}~\vdash~\alert{\theta}$}
+      \Trivial.
+      \tcp*[r]{$\Gamma,~\theta~\vdash~\theta$}
+    \end{algorithm}
+  \end{block}
+  
+  \vspace{-2mm}
+  \begin{block}{Démontrer un résultat intermédiaire -- La coupure}
+    \begin{itemize}
+    \item On découpe la preuve en deux parties plus simples : 
+      \begin{itemize}
+      \item On commence par démontrer un \structure{objectif secondaire} $\varphi$
+      \item On revient à l'\structure{objectif principal} $\theta$ qui peut utiliser $\varphi$
+      \end{itemize}
+    \item Les démonstrations des théorèmes du cours en sont des exemples
+    \end{itemize}
+
+    \begin{algorithm}[H]
+      \tcp*[h]{On veut démontrer $\theta$, mais on a besoin de $\varphi$}
+      \tcp*[r]{$\Gamma\phantom{,~\varphi}\phantom{,~\theta}~\vdash~\theta\,$}
+      \Montrons(\tcp*[f]{$\Gamma\phantom{,~\varphi}\phantom{,~\theta}~\vdash~\alert{\varphi}$}){$\varphi$}{
+        \tcp*[h]{Démonstration de $\varphi$}
+        \tcp*[r]{$\Gamma,~\varphi\phantom{,~\theta}~\vdash~\varphi$}
+      }.\tcp*[r]{$\Gamma,~\alert{\varphi}\phantom{,~\theta}~\vdash~\alert{\theta}\,$}
+      \tcp*[h]{Démonstration de $\theta$, en utilisant $\varphi$}
+      \tcp*[r]{$\Gamma,~\varphi,~\theta~\vdash~\theta\,$}
+    \end{algorithm}
+  \end{block}
+
+\end{frame}
+
+\endgroup
+\endinput

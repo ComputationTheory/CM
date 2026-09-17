@@ -1,0 +1,330 @@
+% Langage structuré de rédaction des preuves pour algorithm2e.
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preuves-algorithm2e}
+  [2026/09/15 Preuves structurées avec algorithm2e]
+
+\RequirePackage{algorithm2e}
+\RequirePackage{xparse}
+
+%\SetAlgoVlined
+
+
+% --------------------------------------------------------------------
+% Instructions
+% --------------------------------------------------------------------
+
+\SetKw{Comme}{comme}
+\SetKw{Donc}{Donc}
+\SetKw{DoncPrenant}{Donc en prenant}
+\SetKw{Ainsi}{Ainsi}
+\SetKw{Par}{Par}
+\SetKw{Ona}{on a}
+\SetKw{OnA}{On a}
+\SetKw{AppliqueA}{appliqué à}
+\SetKw{AppliqueeA}{appliquée à}
+
+\SetKw{Trivial}{Trivial}
+\SetKw{ParContradiction}{par contradiction}
+\SetKw{ParAbsurde}{par l'absurde}
+\SetKw{Contradiction}{Contradiction}
+\SetKw{Notons}{notons}
+\SetKw{NNotons}{Notons}
+\SetKw{TqOna}{tel qu'on a}
+
+\SetKw{EtudeDeCasSur}{étude de cas sur}
+\SetKw{DansTousLesCas}{Dans tous les cas}
+
+
+% Rappel explicite de la disjonction éliminée.
+% Cette ligne peut être omise lorsque la disjonction vient
+% immédiatement d'être obtenue.
+
+\NewDocumentCommand{\ParEtudeDeCasSur}{m}{%
+  \Par \EtudeDeCasSur #1 :\;
+}
+
+
+% --------------------------------------------------------------------
+% Blocs
+% --------------------------------------------------------------------
+%
+% Toutes les commandes de bloc acceptent un commentaire latéral
+% algorithm2e immédiatement après leur nom :
+%
+%   \Montrons(\tcp*[f]{commentaire}){$G$}{
+%     ...
+%   }
+%
+% Les arguments courts précèdent toujours le corps du bloc.
+
+\SetKwIF
+  {KWSoit}
+  {KWSoitElseIf}
+  {KWSoitElse}
+  {Soit}
+  {:}
+  {}
+  {}
+  {}
+
+\SetKwIF
+  {KWSoient}
+  {KWSoientElseIf}
+  {KWSoientElse}
+  {Soient}
+  {:}
+  {}
+  {}
+  {}
+
+\SetKwIF
+  {KWMontrons}
+  {KWMontronsElseIf}
+  {KWMontronsElse}
+  {Montrons}
+  {:}
+  {}
+  {}
+  {}
+
+%\SetKwFor
+%  {Montrons}
+%  {Montrons}
+%  {:}
+%  {}
+
+  
+\SetKwIF
+  {KWSupposons}
+  {KWSupposonsElseIf}
+  {KWSupposonsElse}
+  {Supposons}
+  {:}
+  {}
+  {}
+  {}
+
+\SetKwIF
+  {KWSupposonsContradiction}
+  {KWSupposonsContradictionElseIf}
+  {KWSupposonsContradictionElse}
+  {Supposons}
+  {, par contradiction :}
+  {}
+  {}
+  {}
+
+\SetKwIF
+  {KWSupposonsAbsurde}
+  {KWSupposonsAbsurdeElseIf}
+  {KWSupposonsAbsurdeElse}
+  {Supposons}
+  {, par l'absurde :}
+  {}
+  {}
+  {}
+
+\SetKwIF
+  {KWPrenons}
+  {KWPrenonsElseIf}
+  {KWPrenonsElse}
+  {Prenons}
+  {:}
+  {}
+  {}
+  {}
+
+\SetKwIF
+  {KWCas}
+  {KWCasElseIf}
+  {KWCasElse}
+  {Cas}
+  {:}
+  {}
+  {}
+  {}
+
+
+% --------------------------------------------------------------------
+% Coupure
+% --------------------------------------------------------------------
+%
+% \Montrons(commentaire){conclusion}{preuve}
+
+\NewDocumentCommand{\Montrons}{d() m +m}{%
+  \IfNoValueTF{#1}{%
+    \uKWMontrons{#2}{%
+      #3%
+    }%
+  }{%
+    \uKWMontrons(#1){#2}{%
+      #3%
+    }%
+  }%
+  \Ainsi #2%
+}
+
+\NewDocumentCommand{\lMontrons}{d() m +m}{%
+  \IfNoValueTF{#1}{%
+    \lKWMontrons{#2}{%
+      #3%
+    }%
+  }{%
+    \lKWMontrons(#1){#2}{%
+      #3%
+    }%
+  }%
+  \Ainsi #2%
+}
+
+
+
+% --------------------------------------------------------------------
+% Introduction du quantificateur universel
+% --------------------------------------------------------------------
+%
+% \Soit(commentaire){introduction}{conclusion}{preuve}
+% \Soient(commentaire){introduction}{conclusion}{preuve}
+
+\NewDocumentCommand{\Soit}{d() m m +m}{%
+  \IfNoValueTF{#1}{%
+    \uKWSoit{#2}{%
+      #4%
+    }%
+  }{%
+    \uKWSoit(#1){#2}{%
+      #4%
+    }%
+  }%
+  \Donc #3%
+}
+
+\NewDocumentCommand{\Soient}{d() m m +m}{%
+  \IfNoValueTF{#1}{%
+    \uKWSoient{#2}{%
+      #4%
+    }%
+  }{%
+    \uKWSoient(#1){#2}{%
+      #4%
+    }%
+  }%
+  \Donc #3%
+}
+
+
+% --------------------------------------------------------------------
+% Introduction de l'implication
+% --------------------------------------------------------------------
+%
+% \Supposons(commentaire){hypothèse}{conclusion}{preuve}
+
+\NewDocumentCommand{\Supposons}{d() m m +m}{%
+  \IfNoValueTF{#1}{%
+    \uKWSupposons{#2}{%
+      #4%
+    }%
+  }{%
+    \uKWSupposons(#1){#2}{%
+      #4%
+    }%
+  }%
+  \Donc #3%
+}
+
+
+% --------------------------------------------------------------------
+% Contradiction et absurde
+% --------------------------------------------------------------------
+%
+% \SupposonsParContradiction(commentaire)
+%   {hypothèse}{négation conclue}{preuve de la contradiction}
+%
+% \SupposonsParAbsurde(commentaire)
+%   {négation supposée}{conclusion}{preuve de la contradiction}
+
+\NewDocumentCommand{\SupposonsParContradiction}{d() m m +m}{%
+  \IfNoValueTF{#1}{%
+    \uKWSupposonsContradiction{#2}{%
+      #4%
+    }%
+  }{%
+    \uKWSupposonsContradiction(#1){#2}{%
+      #4%
+    }%
+  }%
+  \Donc #3\;
+}
+
+\NewDocumentCommand{\SupposonsParAbsurde}{d() m m +m}{%
+  \IfNoValueTF{#1}{%
+    \uKWSupposonsAbsurde{#2}{%
+      #4%
+    }%
+  }{%
+    \uKWSupposonsAbsurde(#1){#2}{%
+      #4%
+    }%
+  }%
+  \Donc #3\;
+}
+
+
+% --------------------------------------------------------------------
+% Introduction du quantificateur existentiel
+% --------------------------------------------------------------------
+%
+% \Prenons(commentaire){objet}{conclusion existentielle}{preuve}
+
+%\NewDocumentCommand{\Prenons}{d() m m +m}{%
+%  \IfNoValueTF{#1}{%
+%    \uKWPrenons{#2}{%
+%      #4%
+%    }%
+%  }{%
+%    \uKWPrenons(#1){#2}{%
+%      #4%
+%    }%
+%  }%
+%  \Donc #3\;
+%}
+
+
+% --------------------------------------------------------------------
+% Étude de cas
+% --------------------------------------------------------------------
+%
+% Un cas est un sous-bloc, mais il ne produit aucune conclusion
+% à lui seul.
+%
+% \Cas(commentaire){hypothèse du cas}{preuve du cas}
+
+\NewDocumentCommand{\Cas}{d() m +m}{%
+  \IfNoValueTF{#1}{%
+    \uKWCas{#2}{%
+      #3%
+    }%
+  }{%
+    \uKWCas(#1){#2}{%
+      #3%
+    }%
+  }%
+}
+
+
+% L'étude de cas n'ajoute pas de niveau d'indentation :
+% les commandes \Cas portent elles-mêmes les sous-blocs.
+%
+% La sélection explicite de la disjonction, lorsqu'elle est nécessaire,
+% se fait séparément avec \ParEtudeDeCasSur.
+%
+% \DistinguonsLesCas{conclusion commune}{cas}
+
+\NewDocumentCommand{\DistinguonsLesCas}{m +m}{%
+  #2%
+  \DansTousLesCas, \Ona #1.
+}
+
+
+\endinput

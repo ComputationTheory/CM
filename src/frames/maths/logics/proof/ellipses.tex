@@ -1,0 +1,61 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\begin{frame}{Ellipses dans une preuve}
+
+  On peut omettre des étapes si les règles se retrouvent sans ambiguïté.
+
+  \vspace{2mm}
+  \begin{itemize}
+  \item On peut omettre les étapes intermédiaires quand elles sont évidentes.
+  \end{itemize}
+
+  \begin{algorithm}[H]\small
+    \Par $\varphi\land(\varphi\Rightarrow\psi)$, \Ona $\psi$. \tcp*[f]{élimination de $\land$, puis modus ponens}
+  \end{algorithm}
+
+  \vspace{2mm}
+  \begin{itemize}
+  \item On peut omettre \Par ou \Comme si le fait concerné vient d'être écrit.
+  \end{itemize}
+
+  \begin{algorithm}[H]\small
+    \ldots \Donc $\varphi\land\psi$. \OnA $\varphi$. \tcp*[r]{on élimine la conjonction $\varphi\land\psi$}
+    \ldots \Donc $\exists x\, \varphi(x)$. \NNotons $t$ \TqOna $\varphi(t)$. \tcp*[r]{on utilise $\exists x\, \varphi(x)$}
+  \end{algorithm}
+
+  \vspace{2mm}
+  \begin{itemize}
+  \item On regroupe les \KwSty{Soit} et les \KwSty{Supposons} dans un seul bloc
+  \end{itemize}
+
+  \begin{algorithm}[H]\small
+    \Soient(\tcp*[f]{\footnotesize{\KwSty{Soit} $x$, \KwSty{Soit} $y$, \KwSty{Supposons} $\varphi(x, y)$}}){
+      $x, y$ \Sts $\varphi(x, y)$}{$\forall x\,\forall y\,\varphi(x, y) \Rightarrow \psi(x, y)$
+    }{
+      \tcp*[h]{Démonstration de $\psi(x, y)$}\tcp*[f]{\footnotesize{\Donc $\varphi(x, y) \Rightarrow \psi(x, y)$. \Donc $\forall y\, \varphi(x, y) \Rightarrow \psi(x, y)$.}}
+    }
+  \end{algorithm}
+
+  \vspace{2mm}
+  \begin{itemize}
+  \item On regroupe les \AppliqueA et les \Comme dans une même étape
+  \end{itemize}
+
+  \begin{algorithm}[H]\small
+    \Par $\forall x\,\forall y\,\varphi(x, y) \Rightarrow \psi(x, y)$
+    \AppliqueA $a$ et $b$, \Comme $\varphi(a, b)$,
+    \Ona $\psi(a, b)$.
+  \end{algorithm}
+
+  \vspace{2mm}
+  \begin{itemize}
+  \item Pour l'élimination de $\varphi_1\lor\cdots\lor\varphi_n$, on étudie les $n$ cas dans le même bloc.
+  \end{itemize}
+
+\end{frame}
+
+\endgroup
+\endinput

@@ -1,0 +1,71 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\begin{frame}{Règles sur les symboles logiques}
+
+  À chaque connecteur ou quantificateur correspondent en général deux règles :
+  \begin{itemize}
+  \item Certaines règles nécessitent une preuve intermédiaire, dans un bloc.
+  \item La règle utilisée est choisie en fonction de la structure de la formule $\varphi$
+  \end{itemize}
+
+  \begin{block}{Règles d'introduction}
+    \begin{itemize}
+    \item Permet de démontrer une proposition construite avec ce symbole
+    \item Le fait $\varphi$ obtenu est généralement annoncé par \og \Donc $\varphi$ \fg
+    \end{itemize}
+
+    \begin{algorithm}[H]
+      \tcp*[h]{Vérification des conditions de la règle d'introduction de $\varphi$}
+      \tcp*[r]{$\Gamma\phantom{,~\varphi}~\vdash~\theta$}
+      \Donc $\varphi$.
+      \tcp*[r]{$\Gamma,~\alert{\varphi}~\vdash~\theta$}
+    \end{algorithm}
+  \end{block}
+  
+  \begin{block}{Règles d'élimination}
+    \begin{itemize}
+    \item Permet d'utiliser une proposition construite avec ce symbole.
+    \item Le fait $\varphi$ utilisé est généralement rappelé par \og \Par $\varphi$ \fg
+    \item Le fait $\psi$ obtenu est généralement annoncé par \og \OnA $\psi$ \fg
+    \end{itemize}
+
+    \begin{algorithm}[H]
+      \tcp*[h]{Vérification des conditions de la règle d'élimination de $\varphi$}
+      \tcp*[r]{$\Gamma,~\alert{\varphi}\phantom{,~\psi}~\vdash~\theta$}
+      \Par $\varphi$, \Ona $\psi$.
+      \tcp*[r]{$\Gamma,~\varphi,~\alert{\psi}~\vdash~\theta$}
+    \end{algorithm}
+  \end{block}
+  
+\end{frame}
+
+\endgroup
+\endinput
+%  \item Chaque \structure{étape élémentaire} correspond à l'application d'une \alert{règle logique}.
+%    \vspace{-1mm}$$
+%    \text{\tcc*[h]{$\Gamma \vdash \theta$}\quad étape élémentaire \quad \tcc*[h]{$\Gamma' \vdash \theta'$}}
+%    $$
+%  \begin{itemize}
+%%  \item Certaines règles nécessitent une preuve intermédiaire, dans un \structure{bloc}.
+%  \item\vspace{1mm} 
+%    \begin{description}[Introduction :]
+%    \item[\structure{Introduction :}]\vspace{1mm} démontrer une formule construite avec ce symbole ;
+%      \begin{itemize}
+%      \item la formule construite est généralement désignée par \Donc
+%      \end{itemize}
+%      $$\text{\tcc*[h]{$A, B \vdash \theta$}\quad \Donc $A \land B$.\quad\tcc*[h]{$A, B, A\land B \vdash \theta$}}$$
+%    \item[\structure{Élimination :}] utiliser une formule construite avec ce symbole.
+%      \begin{itemize}
+%      \item l'hypothèse à utiliser est souvent rappelée par \Par
+%      \item la conclusion de la règle est généralement désignée par \OnA
+%      \end{itemize}
+%      $$\text{\tcc*[h]{$A \land B \vdash \theta$}\quad \Par $A \land B$, \Ona $A$.\quad\tcc*[h]{$A\land B, A \vdash \theta$}}$$
+%    \end{description}
+%  \item\vspace{-1mm} Des \structure{méta-règles} organisent les raisonnements usuels
+%    \begin{itemize}  
+%    \item récurrence, calcul d'égalité, etc.
+%    \end{itemize}
+%  \end{itemize}

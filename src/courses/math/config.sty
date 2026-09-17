@@ -1,0 +1,128 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{config}[2024/06/24 Configuration of the Languages and Automate course]
+
+% --------------------------------------------------------------------
+% Instructions
+% --------------------------------------------------------------------
+
+\SetKw{Donc}{Donc}
+\SetKw{Ainsi}{Ainsi}
+\SetKw{Par}{Par}
+\SetKw{OnA}{on a}
+
+\SetKw{Trivial}{Trivial}
+\SetKw{Contradiction}{Contradiction}
+\SetKw{Notons}{notons}
+
+\SetKw{Distinguons}{Distinguons les cas}
+\SetKw{DansTousLesCas}{Dans tous les cas}
+
+
+% --------------------------------------------------------------------
+% Blocs d’introduction
+% --------------------------------------------------------------------
+
+\SetKwIF{KWSoit}{KWSoitElseIf}{KWSoitElse}{Soit}{:}{}{}{}
+\SetKwIF{KWSoient}{KWSoientElseIf}{KWSoientElse}{Soient}{:}{}{}{}
+\SetKwIF{KWMontrons}{KWMontronsElseIf}{KWMontronsElse}{Montrons}{:}{}{}{}
+\SetKwIF{KWSupposons}{KWSupposonsElseIf}{KWSupposonsElse}{Supposons}{:}{}{}{}
+\SetKwIF{KWSupposonsContradiction}{KWSupposonsContradictionElseIf}{KWSupposonsContradictionElse}{Supposons}{, par contradiction :}{}{}{}
+\SetKwIF{KWSupposonsAbsurde}{KWSupposonsAbsurdeElseIf}{KWSupposonsAbsurdeElse}{Supposons}{, par l'absurde :}{}{}{}
+\SetKwIF{KWPrenons}{KWPrenonsElseIf}{KWPrenonsElse}{Prenons}{:}{}{}{}
+%\SetKwRepeat{DistinguonsLesCas}{Distinguons les cas}{Dans tous les cas, on a}
+        
+\newcommand\Montrons[2]{
+  \uKWMontrons{#1}{
+    #2
+  }
+  \Ainsi #1\;
+}
+
+\newcommand\Soit[3]{
+  \uKWSoit{#1}{
+    #3
+  }
+  \Ainsi #2\;
+}
+
+\newcommand\Soient[3]{
+  \uKWSoient{#1}{
+    #3
+  }
+  \Ainsi #2\;
+}
+
+\SetKwIF{KWCas}{KWCasElseIf}{KWCasElse}{Cas}{:}{}{}{}
+
+\newcommand\Cas[2]{
+  \uKWCas{#1}{
+    #2
+  }
+}
+
+\newcommand\DistinguonsLesCas[2]{
+  #2
+  \DansTousLesCas, \OnA #1\;
+}
+
+\newcommand\Supposons[3]{
+  \uKWSupposons{#1}{
+    #3
+  }
+  \Ainsi #2\;
+}
+
+\newcommand\SupposonsParContradiction[3]{
+  \uKWSupposonsContradiction{#1}{
+    #3
+  }
+  \Ainsi #2\;
+}
+
+\newcommand\SupposonsParAbsurde[3]{
+  \uKWSupposonsAbsurde{#1}{
+    #3
+  }
+  \Ainsi #2\;
+}
+
+\newcommand\Prenons[3]{
+  \uKWPrenons{#1}{
+    #3
+  }
+  \Ainsi #2\;
+}
+
+% --------------------------------------------------------------------
+% Étude de cas
+% --------------------------------------------------------------------
+
+% Forme complète :
+%   Par H, distinguons les cas.
+%\SetKwFor{DistinguonsCas}
+%  {Par}
+%  {, distinguons les cas.}
+%  {}
+
+%% Forme elliptique :
+%%   Distinguons les cas.
+%\SetKwBlock{DistinguonsLesCas}
+%  {Distinguons les cas.}
+%  {}
+% 
+%% Une branche :
+%%   Cas A.
+%\SetKwFor{Cas}
+%  {Cas}
+%  {.}
+%  {}
+
+%\SetKwSwitch{DistinguonsLesCasZZ}{Cas}{Sinon}{Distinguons les cas}{}{Cas}{Sinon}{endcase}
+  
+\mode<all>
+\endinput
+
+

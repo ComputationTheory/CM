@@ -1,0 +1,50 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\begin{frame}{Règles de la négation}
+  \small
+  
+  La formule \structure{$\lnot\varphi$} signifie \alert{$\varphi\Rightarrow\False$}.
+
+  \begin{block}{Contradiction -- Règles dérivées de l'implication}
+    \begin{description}[Introduction :] 
+    \item[Introduction :]\vspace{-1mm} Pour démontrer $\lnot\varphi$, on suppose $\varphi$ et on démontre $\False$.
+    \item[Élimination :] \og \Contradiction sur $\psi$ \fg signifie \og \Par $\lnot \psi$, \Comme $\psi$, \Ona $\False$ \fg
+    \end{description}
+    
+    \begin{algorithm}[H]
+      \tcp*[h]{On veut démontrer $\lnot \varphi$}
+      \tcp*[r]{$\Gamma\phantom{,~\varphi,~\psi,~\lnot\psi,~\False}~\vdash~\,\alert{\lnot\varphi}~~$}
+      \Supposons(\tcp*[f]{$\Gamma,~\alert{\varphi}\phantom{,~\psi,~\lnot\psi}\phantom{,~\False}~\vdash~\False$}){$\varphi$ \ParContradiction}{$\lnot\varphi$}{
+        \tcp*[h]{Démonstration de $\psi$ et $\lnot \psi$}
+        \tcp*[r]{$\Gamma,~\varphi,~\psi,~\lnot\psi\phantom{,~\False}~\vdash~\False$}
+        \Contradiction sur $\psi$. \tcp*[r]{$\Gamma,~\varphi,~\psi,~\lnot\psi,~\False~\vdash~\False$}
+      }.
+      \tcp*[f]{$\Gamma,\hspace{16mm}~\alert{\lnot\varphi}~\vdash~\,\lnot\varphi~~$}
+    \end{algorithm}
+  \end{block}
+
+  \begin{alertblock}{Raisonnement par l'absurde}
+    \begin{itemize}
+    \item\vspace{-1mm} On démontre $\lnot\lnot\varphi$ par contradiction ;
+    \item On en déduit $\varphi$ en \alert{logique classique}.
+    \end{itemize}
+
+    \begin{algorithm}[H]
+      \tcp*[h]{On veut démontrer $\varphi$}
+      \tcp*[r]{$\Gamma\phantom{,~\lnot\varphi,~\psi,~\lnot\psi,~\False}~\vdash~~~\alert{\varphi}~~~$}
+      \Supposons(\tcp*[f]{$\Gamma,~\alert{\lnot\varphi}\phantom{,~\psi,~\lnot\psi}\phantom{,~\False}~\vdash~\False$}){$\lnot \varphi$ \ParAbsurde}{$\varphi$}{
+        \tcp*[h]{Démonstration de $\psi$ et $\lnot \psi$}
+        \tcp*[r]{$\Gamma,~\lnot\varphi,~\psi,~\lnot\psi\phantom{,~\False}~\vdash~\False$}
+        \Contradiction sur $\psi$. \tcp*[r]{$\Gamma,~\lnot\varphi,~\psi,~\lnot\psi,~\False~\vdash~\False$}
+      }.
+      \tcp*[r]{$\Gamma,\hspace{20.5mm}\alert{\varphi}~\vdash~~~\varphi~~~$}
+    \end{algorithm}
+  \end{alertblock}
+
+\end{frame}
+
+\endgroup
+\endinput

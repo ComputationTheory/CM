@@ -1,0 +1,61 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\begin{frame}{Règles de la disjonction}
+
+  La formule \structure{$\varphi\lor\psi$} signifie qu'au moins l'une
+  des deux propositions est vraie.
+
+  \begin{block}{Règles d'introduction de $\lor$}
+    \begin{itemize}
+    \item Pour démontrer $\varphi\lor\psi$, il suffit d'avoir démontré
+      $\varphi$ ou d'avoir démontré $\psi$.
+    \end{itemize}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.5\textwidth}
+    \begin{algorithm}[H]
+      \tcp*[h]{On connaît $\varphi$}
+      \tcp*[r]{$\Gamma,~\alert{\varphi}\phantom{,~\varphi\lor\psi}~\vdash~ \theta$}
+      \Donc $\varphi\lor\psi$.
+      \tcp*[f]{$\Gamma,~\varphi,~\alert{\varphi\lor\psi}~\vdash~ \theta$}
+    \end{algorithm}
+    \end{column}%
+    \begin{column}{.5\textwidth}
+    \begin{algorithm}[H]
+      \tcp*[h]{On connaît $\psi$}
+      \tcp*[r]{$\Gamma,~\alert{\psi}\phantom{,~\varphi\lor\psi}~\vdash~ \theta$}
+      \Donc $\varphi\lor\psi$.
+      \tcp*[f]{$\Gamma,~\psi,~\alert{\varphi\lor\psi}~\vdash~ \theta$}
+    \end{algorithm}
+    \end{column}
+  \end{columns}
+  \end{block}
+
+  \vspace{-2mm}
+  \begin{block}{Règle d'élimination de $\lor$ -- Étude de cas}
+    \begin{itemize}
+    \item Si l'on connaît $\varphi\lor\psi$, on distingue le cas $\varphi$ et le cas $\psi$.
+    \item Pour conclure $\theta$, il faut démontrer $\theta$ dans chacun des cas.
+    \end{itemize}
+
+    \vspace{1mm}
+    \begin{algorithm}[H]
+      \Par \EtudeDeCasSur $\varphi\lor\psi$.\tcp*[r]{$\Gamma,~\varphi\lor\psi\phantom{,~\psi}\phantom{,~\theta}~\vdash~ \theta$}
+      \DistinguonsLesCas{$\theta$}{
+        \Cas(\tcp*[f]{$\Gamma,~\varphi\lor\psi,~\alert{\varphi}\phantom{,~\theta}~\vdash~ \theta$}){$\varphi$}{
+          \tcp*[h]{Démonstration de $\theta$.} \tcp*[f]{$\Gamma,~\varphi\lor\psi,~\varphi,~ \theta~\vdash~ \theta$}
+        }
+        \Cas(\tcp*[f]{$\Gamma,~\varphi\lor\psi,~\alert{\psi}\phantom{,~\theta}~\vdash~ \theta$}){$\psi$}{
+          \tcp*[h]{Démonstration de $\theta$.} \tcp*[f]{$\Gamma,~\varphi\lor\psi,~\psi,~ \theta~\vdash~ \theta$}
+        }
+      } \tcp*[f]{$\Gamma,~\varphi\lor\psi,\,\phantom{~\psi,}~\alert{\theta}~\vdash~ \theta$}
+    \end{algorithm}
+  \end{block}
+
+\end{frame}
+
+\endgroup
+\endinput

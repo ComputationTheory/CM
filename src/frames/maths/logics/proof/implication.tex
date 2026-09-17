@@ -1,0 +1,45 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\begin{frame}{Règles de l'implication}
+
+  La formule \structure{$\varphi\Rightarrow\psi$} signifie que,
+  si $\varphi$ est vraie, alors $\psi$ est vraie.
+
+  \begin{block}{Règle d'introduction de $\Rightarrow$}
+    \begin{itemize}
+    \item Pour démontrer $\varphi\Rightarrow\psi$, on suppose $\varphi$ et on démontre $\psi$.
+    \item L'hypothèse supplémentaire $\varphi$ est disponible uniquement dans ce bloc.
+    \item L'objectif devient $\psi$ dans ce bloc.
+    \end{itemize}
+
+    \begin{algorithm}[H]
+      \tcp*[h]{On veut démontrer $\varphi\Rightarrow\psi$}
+      \tcp*[r]{$\Gamma\phantom{,~\varphi\Rightarrow\psi}~\vdash~\alert{\varphi\Rightarrow\psi}$}
+      \Supposons(\tcp*[f]{$\Gamma,~\alert{\varphi}\phantom{,~~~\,\psi}~\vdash~\phantom{\varphi\,\Rightarrow\,}\alert{\psi}$}){$\varphi$}{$\varphi\Rightarrow\psi$}{
+        \tcp*[h]{Démonstration de $\psi$ en utilisant $\varphi$}
+        \tcp*[f]{$\Gamma,~\varphi,~~~\,\psi~\vdash~\phantom{\varphi\,\Rightarrow\,}\psi$}
+      }.\tcp*[f]{$\Gamma,~\alert{\varphi\Rightarrow\psi}~\vdash~\varphi\Rightarrow\psi$}
+    \end{algorithm}
+  \end{block}
+
+  \begin{block}{Règle d'élimination de $\Rightarrow$ -- Modus ponens}
+    \begin{itemize}
+    \item Si l'on connaît $\varphi\Rightarrow\psi$ et $\varphi$, on peut en déduire $\psi$.
+    \end{itemize}
+
+    \begin{algorithm}[H]
+      \tcp*[h]{On connaît $\varphi\Rightarrow\psi$ et $\varphi$}
+      \tcp*[r]{$\Gamma,~\alert{\varphi\Rightarrow\psi},~\alert{\varphi}\phantom{,~\psi}~\vdash~\theta$}
+      \Par $\varphi\Rightarrow\psi$, \Comme $\varphi$, \Ona $\psi$.
+      \tcp*[f]{$\Gamma,~\varphi\Rightarrow\psi,~\varphi,~\alert{\psi}~\vdash~\theta$}
+    \end{algorithm}
+
+  \end{block}
+
+\end{frame}
+
+\endgroup
+\endinput
