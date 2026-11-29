@@ -61,22 +61,20 @@
     \item \example{\VuB} : a-t-on vu un $b$ ?
     \end{itemize}
   }
- 
-  \obBlock<3->[right=4cm,y=2,anchor=north]{Exemple d'exécution}{
+  
+  \obExampleBlock<3->[right=4cm,y=2,anchor=north]{Exemple d'exécution}{
     \centering
-    \begin{tikzpicture}[grid, x=5mm, y=5mm]
-      \cell[open]  { }   \smhead[ob=<3>] 
-      \cell        {a}   \smhead[ob=<4>] \smsave{start}
-      \cell        {a}   \smhead[ob=<5>] 
-      \cell        {b}   \smhead[ob=<6>] 
-      \cell        {b}   \smhead[ob=<7>] 
-      \cell        {b}   \smhead[ob=<8>] 
-      \cell[open]  { }   \smhead[ob=<9>] 
-      \node[anchor=east] at ([xshift=-1mm]start.west) {\Mot :};
+    \begin{tikzpicture}[word, 2Darray, x=5mm, y=5mm, all cells/.style={text height=1.5ex, text depth=.25ex}]
+      \cell[open]                                    {\Mot :}; 
+      \cell[example, structure ob=<4>, fade ob=<5->] {a}; \smheadb<4>
+      \cell[example, structure ob=<5>, fade ob=<6->] {a}; \smheadb<5> 
+      \cell[example, structure ob=<6>, fade ob=<7->] {b}; \smheadb<6>
+      \cell[example, structure ob=<7>, fade ob=<8->] {b}; \smheadb<7> 
+      \cell[example, structure ob=<8>, fade ob=<9->] {b}; \smheadb<8> 
+      \node<9->[alert, below=2mm] at (cell-0-3.south) {Mot reconnu};
     \end{tikzpicture}
-    \uncover<9>{\alert{Mot reconnu}}
   }
- 
+  
   \on<2->[x=35mm, y=-23mm]{
     \begin{tikzpicture}[automaton]
       \useasboundingbox (-1,-1) rectangle (2,2);

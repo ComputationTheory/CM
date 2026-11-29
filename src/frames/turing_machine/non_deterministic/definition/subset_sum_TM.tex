@@ -78,25 +78,25 @@
   \on[y=-27mm] {
     \begin{tikzpicture}[tape, x=5mm, y=5mm]
       \node{\E:};
-      \cell{}
-      \cell[alert on=<3>]{+} \smheadb<2-3>        \smsave{AD}
-      \cell{1}               
-      \cell{1}               
-      \cell{1}               
-      \cell{1}                                    \smsave{AF}
-      \cell{$\separator$}    \smheadfromb<4>{-4}
-      \cell[alert ob=<5>]{+} \smheadb<5>          \smsave{BD}
-      \cell{1}               
-      \cell{1}               
-      \cell{1}                                    \smsave{BF}
-      \cell{$\separator$}    \smheadfromb<6>{-3}
-      \cell[alert ob=<7>]{-} \smheadb<7>          \smsave{CD}
-      \cell{1}               
-      \cell{1}               
-      \cell{1}               
-      \cell{1}                                    \smsave{CF}
-      \cell{$\separator$}   \smheadfromb<8>{-4}   \smheadb<10>[example]
-      \cell{}               \smheadb<9>
+      \oldcell{}
+      \oldcell[alert on=<3>]{+} \smheadb<2-3>        \smsave{AD}
+      \oldcell{1}               
+      \oldcell{1}               
+      \oldcell{1}               
+      \oldcell{1}                                    \smsave{AF}
+      \oldcell{$\separator$}    \smheadfromb<4>{-4}
+      \oldcell[alert ob=<5>]{+} \smheadb<5>          \smsave{BD}
+      \oldcell{1}               
+      \oldcell{1}               
+      \oldcell{1}                                    \smsave{BF}
+      \oldcell{$\separator$}    \smheadfromb<6>{-3}
+      \oldcell[alert ob=<7>]{-} \smheadb<7>          \smsave{CD}
+      \oldcell{1}               
+      \oldcell{1}               
+      \oldcell{1}               
+      \oldcell{1}                                    \smsave{CF}
+      \oldcell{$\separator$}   \smheadfromb<8>{-4}   \smheadb<10>[example]
+      \oldcell{}               \smheadb<9>
 
       \uncover<1>{
         \path (AD.south west) edge[thebrace] node[yshift=-4mm]{$4$}  (AF.south east);
@@ -117,25 +117,25 @@
   \ob<2->[y=-38mm] {
     \begin{tikzpicture}[tape, x=5mm, y=5mm]
       \node{\somme:};
-      \cell{}
-      \cell{}
-      \cell{}
-      \cell{}                        \smheadfrom[ob=<8>, structure]{4} \smhead[ob=<9>, structure]
-      \cell{\only<3->{\faMapMarker}} \smhead[on=<-3>] \smhead[ob=<4-5>, structure]\smheadfrom[ob=<8>, example]{4}\smhead[ob=<9->, example]
-      \cell{}
-      \cell{}
-      \cell{}                        \smheadfrom[ob=<6>, structure]{-3}\smhead[ob=<7>, structure]
-      \cell{}                        \smheadfrom[ob=<4>, example]{-4}\smhead[ob=<5-7>, example]
-      \cell{}
-      \cell{}
-      \cell{}
-      \cell{}
-      \cell{}
-      \cell{}
-      \cell{}
-      \cell{}
-      \cell{}
-      \cell{}
+      \oldcell{}
+      \oldcell{}
+      \oldcell{}
+      \oldcell{}                        \smheadfrom[ob=<8>, structure]{4} \smhead[ob=<9>, structure]
+      \oldcell{\only<3->{\faMapMarker}} \smhead[on=<-3>] \smhead[ob=<4-5>, structure]\smheadfrom[ob=<8>, example]{4}\smhead[ob=<9->, example]
+      \oldcell{}
+      \oldcell{}
+      \oldcell{}                        \smheadfrom[ob=<6>, structure]{-3}\smhead[ob=<7>, structure]
+      \oldcell{}                        \smheadfrom[ob=<4>, example]{-4}\smhead[ob=<5-7>, example]
+      \oldcell{}
+      \oldcell{}
+      \oldcell{}
+      \oldcell{}
+      \oldcell{}
+      \oldcell{}
+      \oldcell{}
+      \oldcell{}
+      \oldcell{}
+      \oldcell{}
     \end{tikzpicture}
   }
   

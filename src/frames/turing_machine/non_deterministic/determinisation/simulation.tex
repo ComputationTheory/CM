@@ -18,47 +18,47 @@
   }
   \on[x=-1mm, y=21mm]{
     \begin{tikzpicture}[tape, x=5mm, y=5mm, example]
-      \cell{}
-      \cell{$a$} \smhead<3-15,25-27>
-      \cell{$a$} \smheadb<16-24>
-      \cell{}
+      \oldcell{}
+      \oldcell{$a$} \smhead<3-15,25-27>
+      \oldcell{$a$} \smheadb<16-24>
+      \oldcell{}
     \end{tikzpicture}
   }
 
   \on[x=45mm, y=30mm]{
     \begin{tikzpicture}[tape, x=5mm, y=5mm]
       \smsave{s} \node[anchor=east] at (s.west) {\textsc{h} :};
-      \cell[example ob=<{5-13,22-24}>]{\onlyb<5-13,22-24>{\cmark}} \smhead
+      \oldcell[example ob=<{5-13,22-24}>]{\onlyb<5-13,22-24>{\cmark}} \smhead
     \end{tikzpicture}
   }
   \on[x=35mm, y=21mm]{
     \begin{tikzpicture}[tape, x=5mm, y=5mm]
       \smsave{s} \node[anchor=east] at (s.west) {\textsc{c} :};
-      \cell                                                                  {}                                               \smheadfromb<5,15>{1}
-      \cell[structure ob=<{3,12}>, alert ob=<{10}>]                          {\oneof{\on<3->{$0$}\on<16->{$a$}\on<25->{$a$}}} \smheadb<2,3,6,10,11,12,13,14> \smheadfromb<9>{3}
-      \cell[structure ob=<{4,12,21}>, example on=<1>, alert ob=<{19,23,25}>] {\oneof[$a$]       {\on<16->{$1$}\on<25->{$2$}}} \smhead<1,4,7,19->\smheadfromb<18>{2}
-      \cell[structure ob=<{21}>,example on=<1>]                              {\oneof[$a$]       {\on<16->{$a$}\on<25->{$a$}}}                    
-      \cell                                                                  {}                                               \smheadb<17>\smheadfromb<8>{-1}\smheadfromb<16>{-3}
+      \oldcell                                                                  {}                                               \smheadfromb<5,15>{1}
+      \oldcell[structure ob=<{3,12}>, alert ob=<{10}>]                          {\oneof{\on<3->{$0$}\on<16->{$a$}\on<25->{$a$}}} \smheadb<2,3,6,10,11,12,13,14> \smheadfromb<9>{3}
+      \oldcell[structure ob=<{4,12,21}>, example on=<1>, alert ob=<{19,23,25}>] {\oneof[$a$]       {\on<16->{$1$}\on<25->{$2$}}} \smhead<1,4,7,19->\smheadfromb<18>{2}
+      \oldcell[structure ob=<{21}>,example on=<1>]                              {\oneof[$a$]       {\on<16->{$a$}\on<25->{$a$}}}                    
+      \oldcell                                                                  {}                                               \smheadb<17>\smheadfromb<8>{-1}\smheadfromb<16>{-3}
     \end{tikzpicture}
   }
   \on[x=-10mm, y=30mm]{
     \begin{tikzpicture}[tape, x=5mm, y=5mm]
       \smsave{s} \node[anchor=east] at (s.west) {\textsc{f} :};
-      \cell{}                              \smheadfromb<14>{8}
-      \cell{\onlyb<6-15>{|}} \smhead<-5,15>
-      \cell{\onlyb<7-15>{a}} \smheadb<6>
-      \cell{\onlyb<8-15>{1}} \smheadb<7>
-      \cell{\onlyb<8-15>{a}} 
-      \cell{\onlyb<13-24>{|}} \smheadb<9-12>\smheadfromb<8>{-1}\smheadfromb<16>{-3}
-      \cell{\onlyb<13-24>{a}} 
-      \cell{\onlyb<13-24>{2}} 
-      \cell{\onlyb<13-24>{a}} 
-      \cell{\onlyb<22->{|}} \smheadb<18,19,20,21>\smheadfromb<13>{-4}\smheadfromb<17>{-4}
-      \cell{\onlyb<22->{0}} 
-      \cell{\onlyb<22->{a}} 
-      \cell{\onlyb<22->{a}} 
-      \cell{}              \smheadb<23-> \smheadfromb<22>{-4}
-      \cell{}
+      \oldcell{}                              \smheadfromb<14>{8}
+      \oldcell{\onlyb<6-15>{|}} \smhead<-5,15>
+      \oldcell{\onlyb<7-15>{a}} \smheadb<6>
+      \oldcell{\onlyb<8-15>{1}} \smheadb<7>
+      \oldcell{\onlyb<8-15>{a}} 
+      \oldcell{\onlyb<13-24>{|}} \smheadb<9-12>\smheadfromb<8>{-1}\smheadfromb<16>{-3}
+      \oldcell{\onlyb<13-24>{a}} 
+      \oldcell{\onlyb<13-24>{2}} 
+      \oldcell{\onlyb<13-24>{a}} 
+      \oldcell{\onlyb<22->{|}} \smheadb<18,19,20,21>\smheadfromb<13>{-4}\smheadfromb<17>{-4}
+      \oldcell{\onlyb<22->{0}} 
+      \oldcell{\onlyb<22->{a}} 
+      \oldcell{\onlyb<22->{a}} 
+      \oldcell{}              \smheadb<23-> \smheadfromb<22>{-4}
+      \oldcell{}
     \end{tikzpicture}
   }
 

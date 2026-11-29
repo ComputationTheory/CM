@@ -35,14 +35,14 @@ $.
     \scalebox{.8}{
     \begin{tikzpicture}[tape, x=5mm, y=5mm]
       \node{\textsc{s}:};
-      \cell{}
-      \cell{}                        
-      \cell{\onlyb<2->{\faMapMarker}} \smhead<-2> \smheadfromb<7>{4} \smheadb<8->
-      \cell{}
-      \cell{}
-      \cell{}                        
-      \cell{}                         \smheadfromb<3>[]{-4}\smheadb<4-6>
-      \cell{}
+      \oldcell{}
+      \oldcell{}                        
+      \oldcell{\onlyb<2->{\faMapMarker}} \smhead<-2> \smheadfromb<7>{4} \smheadb<8->
+      \oldcell{}
+      \oldcell{}
+      \oldcell{}                        
+      \oldcell{}                         \smheadfromb<3>[]{-4}\smheadb<4-6>
+      \oldcell{}
     \end{tikzpicture}
     }
   }
@@ -73,27 +73,27 @@ $.
     \scalebox{.8}{
     \begin{tikzpicture}[tape, x=5mm, y=5mm]
       \node{\textsc{e}:};
-      \cell{}
-      \cell{}
-      \cell[alert ob=<2>]{+} \smhead<-2>
-      \cell{1}               
-      \cell{1}               
-      \cell{1}               
-      \cell{1}                          
-      \cell{$\bullet$}    \smheadfromb<3>{-4}
-      \cell[alert ob=<4>]{+} \smheadb<4>
-      \cell{1}
-      \cell{1}
-      \cell{1}
-      \cell{$\bullet$}    \smheadfromb<5>{-3}
-      \cell[alert ob=<6>]{-} \smheadb<6>
-      \cell{1}               
-      \cell{1}               
-      \cell{1}               
-      \cell{1}
-      \cell{$\bullet$}   \smheadfromb<7>{-4}   \smheadb<9>[example]
-      \cell{}               \smheadb<8>
-      \cell{}
+      \oldcell{}
+      \oldcell{}
+      \oldcell[alert ob=<2>]{+} \smhead<-2>
+      \oldcell{1}               
+      \oldcell{1}               
+      \oldcell{1}               
+      \oldcell{1}                          
+      \oldcell{$\bullet$}    \smheadfromb<3>{-4}
+      \oldcell[alert ob=<4>]{+} \smheadb<4>
+      \oldcell{1}
+      \oldcell{1}
+      \oldcell{1}
+      \oldcell{$\bullet$}    \smheadfromb<5>{-3}
+      \oldcell[alert ob=<6>]{-} \smheadb<6>
+      \oldcell{1}               
+      \oldcell{1}               
+      \oldcell{1}               
+      \oldcell{1}
+      \oldcell{$\bullet$}   \smheadfromb<7>{-4}   \smheadb<9>[example]
+      \oldcell{}               \smheadb<8>
+      \oldcell{}
     \end{tikzpicture}
     }
   }
@@ -102,27 +102,27 @@ $.
     \scalebox{.8}{
     \begin{tikzpicture}[tape, x=5mm, y=5mm]
       \node{\textsc{c}:};
-      \cell{}
-      \cell{0}                   \smhead<1>
-      \cell[structure on=<2->]{2} \smheadb<2>
-      \cell{7}               
-      \cell{7}               
-      \cell{7}               
-      \cell{7}                         
-      \cell{4}                   \smheadfromb<3>{-4}
-      \cell[example on=<4->]{6}   \smheadb<4>
-      \cell{6}               
-      \cell{6}               
-      \cell{6}                          
-      \cell{6}                   \smheadfromb<5>{-3}
-      \cell[structure on=<6->]{3} \smheadb<6>
-      \cell{8}               
-      \cell{8}               
-      \cell{8}               
-      \cell{8}                          
-      \cell{5}                   \smheadfromb<7>{-4}   
-      \cell{1}                   \smheadb<8>
-      \cell{}                    \smheadb<9>
+      \oldcell{}
+      \oldcell{0}                   \smhead<1>
+      \oldcell[structure on=<2->]{2} \smheadb<2>
+      \oldcell{7}               
+      \oldcell{7}               
+      \oldcell{7}               
+      \oldcell{7}                         
+      \oldcell{4}                   \smheadfromb<3>{-4}
+      \oldcell[example on=<4->]{6}   \smheadb<4>
+      \oldcell{6}               
+      \oldcell{6}               
+      \oldcell{6}                          
+      \oldcell{6}                   \smheadfromb<5>{-3}
+      \oldcell[structure on=<6->]{3} \smheadb<6>
+      \oldcell{8}               
+      \oldcell{8}               
+      \oldcell{8}               
+      \oldcell{8}                          
+      \oldcell{5}                   \smheadfromb<7>{-4}   
+      \oldcell{1}                   \smheadb<8>
+      \oldcell{}                    \smheadb<9>
     \end{tikzpicture}
     }
   }

@@ -6,27 +6,33 @@
 \begin{frame}{Calculabilité et Complexité}
 
   \on[y=14mm, x=-2mm]{
-    \begin{tikzpicture}[2Darray, x=45mm, y=10mm]
-      \arrayColumn[width=18mm]{\small
-        \arrayLine[draw=none, align=right]{\structure{Structure algébrique}}
-        \arrayLine[draw=none, align=right]{\structure{Problème fondamental}}
-        \arrayLine[draw=none, align=right]{\structure{Applications à la logique}}
-        \arrayLine[draw=none, align=right]{\structure{Systèmes de preuves}}
-      }
-      
-      \arrayColumn[header=\structure{Calculabilité}]{\small
-        \arrayLine{\textsc{r}, \textsc{re},  $\leq_m$, $\equiv_m$, \textsc{re-complet}\\ Vérifier un certificat}
-        \arrayLine{\structure{\textsc{Universal}}\\est \textsc{re-complet}}
-        \arrayLine{\structure{\textsc{entscheidungsproblem}} \\ est \textsc{re-complet}}
-        \arrayLine{Absence de preuve (= certificat)\\ (Gödel)}
-      }
-      
-      \arrayColumn[header=\structure{Complexité}]{\small
-        \arrayLine{\textsc{p}, \textsc{np}, $\leq_p$, $\equiv_p$, \textsc{np-complet}\\ Vérifier un certificat \structure{polynomial} }
-        \arrayLine{\structure{\textsc{NPUniversal}} \\ est \textsc{np-complet}}
-        \arrayLine{\structure{\textsc{sat}} \\ est \textsc{np-complet}}
-        \arrayLine{\onlyb<1>{{\Large\structure{?}}}\only<2>{Absence de preuve \structure{polynomiale}\\ (Cook-Reckhow)}}
-      }
+    \begin{tikzpicture}[2Darray,x=45mm,y=10mm] \small
+      \newrow   [height=5mm, cell=header north]
+      \newcolumn[width=19mm, cell={header west, align=right, inner sep=4pt}]
+
+      \movefront
+      \cell{Calculabilité};
+      \cell{Complexité};
+
+      \moverow
+      \cell{Structure algébrique};
+      \cell{\textsc{r}, \textsc{re}, $\leq_m$, $\equiv_m$, \textsc{re-complet}\\ Vérifier un certificat};
+      \cell{\textsc{p}, \textsc{np}, $\leq_p$, $\equiv_p$, \textsc{np-complet}\\Vérifier un certificat \structure{polynomial}};
+
+      \moverow
+      \cell{Problème fondamental};
+      \cell{\structure{\textsc{Universal}}\\est \textsc{re-complet}};
+      \cell{\structure{\textsc{NPUniversal}}\\est \textsc{np-complet}};
+
+      \moverow
+      \cell{Applications à la logique};
+      \cell{\structure{\textsc{entscheidungsproblem}}\\est \textsc{re-complet}};
+      \cell{\structure{\textsc{sat}}\\est \textsc{np-complet}};
+
+      \moverow
+      \cell{Systèmes de preuves};
+      \cell{Absence de preuve (= certificat)\\(Gödel)};
+      \cell{\onlyb<1>{{\Large\structure{?}}}\only<2>{Absence de preuve \structure{polynomiale}\\(Cook-Reckhow)}};
     \end{tikzpicture}
   }
 

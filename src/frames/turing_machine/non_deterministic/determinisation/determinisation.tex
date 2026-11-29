@@ -97,14 +97,12 @@
   }
  
   \on<3->[bottom=1mm, x=12mm]{
-    \begin{tikzpicture}[x=15mm, y=6mm, grid south]
-      \cell[open before]{\dots}  \smsave{first}
-      \cell[]{\only<4>{$\langle \varepsilon, 0, aa \rangle$}} 
-      \cell[]{\only<6>{$\langle a, 1, a \rangle$}} 
-      \cell[]{\only<6-8>{$\langle a, 2, a \rangle$}} 
-      \cell[]{\only<8->{$\langle \varepsilon, 0, aa \rangle$}}
-      \cell[]{}
-      \cell[open after]{\dots}
+    \begin{tikzpicture}[tape, set front south, x=15mm, y=6mm]
+      \cell{\only<4>{$\langle \varepsilon, 0, aa \rangle$}};
+      \cell{\only<6>{$\langle a, 1, a \rangle$}};
+      \cell{\only<6-8>{$\langle a, 2, a \rangle$}};
+      \cell{\only<8->{$\langle \varepsilon, 0, aa \rangle$}};
+      \cell{};
     \end{tikzpicture}
   }
 

@@ -20,12 +20,12 @@
     \item[$\Transition$ :] tableau de tableaux d'entiers \hspace\fill \alert{$q \xrightarrow{a} \Transition[a, q]$}
     \item[$\Final$ :] tableau de booléens \hspace\fill \alert{$q\in F \Leftrightarrow \Final[q]$}
     \end{description}
-    Les états des entiers, l'état initial est $0$.
+    Les états sont des entiers, l'état initial est $0$.
   }
 
   \on[y=0mm]{\small
     \begin{algorithm}[H]
-      \Fun{\Decider($u \in \Sigma^\star$, $A$ : AFN) : booléen}{
+      \Fun{\Decider($u \in \Sigma^\star$, $A$ : AFD) : booléen}{
         $q \leftarrow 0$\;
         \For{$i$ \From $1$ \To $|u|$}{$q \leftarrow A.\Transition[A.\Symbols[u[i]], q]$}
         \Return $A.\Final[q]$\;
@@ -68,55 +68,36 @@
   }
 
   \on[x=25mm, y=-25mm]{
-    $\begin{array}{@{\;}l@{\;}c@{\;}l@{\;}}
-      \Symbols &\leftarrow&
-      \begin{tikzpicture}[x=4mm, y=4mm, baseline=(center)]
-        \coordinate (center) at (0,-1mm);
-        \node[draw, rectangle, minimum width=4mm] (x) at (0,0) {\small 3};  \node[above] at (x.north) {\scriptsize \ldots}; 
-        \node[draw, rectangle, minimum width=4mm] (x) at (1,0) {\small 2};  \node[above] at (x.north) {\scriptsize .};      
-        \node[draw, rectangle, minimum width=4mm] (x) at (2,0) {\small 3};  \node[above] at (x.north) {\scriptsize \ldots}; 
-        \node[draw, rectangle, minimum width=4mm] (x) at (3,0) {\small 1};  \node[above] at (x.north) {\scriptsize @};      
-        \node[draw, rectangle, minimum width=4mm] (x) at (4,0) {\small 3};  \node[above] at (x.north) {\scriptsize \ldots}; 
-        \node[draw, rectangle, minimum width=4mm] (x) at (5,0) {\small 0};  \node[above] at (x.north) {\scriptsize a};      
-        \node[draw, rectangle, minimum width=4mm] (x) at (6,0) {\small 0};  \node[above] at (x.north) {\scriptsize \ldots}; 
-        \node[draw, rectangle, minimum width=4mm] (x) at (7,0) {\small 0};  \node[above] at (x.north) {\scriptsize z};      
-        \node[draw, rectangle, minimum width=4mm] (x) at (8,0) {\small 3};  \node[above] at (x.north) {\scriptsize \ldots}; 
-      \end{tikzpicture}\\
-      \Transition &\leftarrow&
-      \begin{tikzpicture}[x=6mm, y=4mm, baseline=(center)]
-        \coordinate (center) at (0,11mm);
-        \node[draw, rectangle, minimum width=6mm, minimum height=4mm] (x) at (0,3) {\footnotesize 1}; \node[above] at ([yshift=-.5mm]x.north) {\scriptsize 0};
-        \node[draw, rectangle, minimum width=6mm, minimum height=4mm] (x) at (1,3) {\footnotesize 1}; \node[above] at ([yshift=-.5mm]x.north) {\scriptsize 1};
-        \node[draw, rectangle, minimum width=6mm, minimum height=4mm] (x) at (2,3) {\footnotesize 3}; \node[above] at ([yshift=-.5mm]x.north) {\scriptsize 2};
-        \node[draw, rectangle, minimum width=6mm, minimum height=4mm] (x) at (3,3) {\footnotesize 3}; \node[above] at ([yshift=-.5mm]x.north) {\scriptsize 3};
-        \node[draw, rectangle, minimum width=6mm, minimum height=4mm] (x) at (4,3) {\footnotesize 4}; \node[above] at ([yshift=-.5mm]x.north) {\scriptsize 4}; \node[right] at (x.east) {\scriptsize 0 : a-z};
-        \node[draw, rectangle, minimum width=6mm, minimum height=4mm] (x) at (0,2) {\footnotesize 4}; 
-        \node[draw, rectangle, minimum width=6mm, minimum height=4mm] (x) at (1,2) {\footnotesize 2}; 
-        \node[draw, rectangle, minimum width=6mm, minimum height=4mm] (x) at (2,2) {\footnotesize 4}; 
-        \node[draw, rectangle, minimum width=6mm, minimum height=4mm] (x) at (3,2) {\footnotesize 4}; 
-        \node[draw, rectangle, minimum width=6mm, minimum height=4mm] (x) at (4,2) {\footnotesize 4}; \node[right] at (x.east) {\scriptsize 1 : @};
-        \node[draw, rectangle, minimum width=6mm, minimum height=4mm] (x) at (0,1) {\footnotesize 4}; 
-        \node[draw, rectangle, minimum width=6mm, minimum height=4mm] (x) at (1,1) {\footnotesize 0}; 
-        \node[draw, rectangle, minimum width=6mm, minimum height=4mm] (x) at (2,1) {\footnotesize 4}; 
-        \node[draw, rectangle, minimum width=6mm, minimum height=4mm] (x) at (3,1) {\footnotesize 2}; 
-        \node[draw, rectangle, minimum width=6mm, minimum height=4mm] (x) at (4,1) {\footnotesize 4}; \node[right] at (x.east) {\scriptsize 2 : .};
-        \node[draw, rectangle, minimum width=6mm, minimum height=4mm] (x) at (0,0) {\footnotesize 4}; 
-        \node[draw, rectangle, minimum width=6mm, minimum height=4mm] (x) at (1,0) {\footnotesize 4}; 
-        \node[draw, rectangle, minimum width=6mm, minimum height=4mm] (x) at (2,0) {\footnotesize 4}; 
-        \node[draw, rectangle, minimum width=6mm, minimum height=4mm] (x) at (3,0) {\footnotesize 4}; 
-        \node[draw, rectangle, minimum width=6mm, minimum height=4mm] (x) at (4,0) {\footnotesize 4}; \node[right] at (x.east) {\scriptsize 3 : autres};
-      \end{tikzpicture}\vspace{.5mm}\\
-      \Final &\leftarrow&
-      \begin{tikzpicture}[x=6mm, y=4mm, baseline=(center)]
-        \coordinate (center) at (0,-1mm);
-        \node[draw, rectangle, minimum width=6mm] (x) at (0,0) {\tiny\False}; 
-        \node[draw, rectangle, minimum width=6mm] (x) at (1,0) {\tiny\False};     
-        \node[draw, rectangle, minimum width=6mm] (x) at (2,0) {\tiny\False}; 
-        \node[draw, rectangle, minimum width=6mm] (x) at (3,0) {\tiny\True};     
-        \node[draw, rectangle, minimum width=6mm] (x) at (4,0) {\tiny\False}; 
-      \end{tikzpicture}\\
-    \end{array}
-    $
+    \tikzset{memory array/.style={2Darray,y=3.5mm,baseline={([yshift=-.8mm]cell-1-0.center)},all cells/.style={draw=structure, font=\scriptsize}}}
+    \begin{tabular}{r@{~$\leftarrow$~}l}
+      \Symbols &
+      \begin{tikzpicture}[memory array, x=4.5mm]
+        \newrow[cell=header north]
+        \arrayrow{\ldots,.,\ldots,@,\ldots,a,\ldots,z,\ldots}
+        \arrayrow{3,2,3,1,3,0,0,0,3}
+      \end{tikzpicture}
+      \\\noalign{\vskip 1mm}
+
+      \Transition &
+      \begin{tikzpicture}[memory array, x=6mm]
+        \newcolumn[repeat=5]
+        \newcolumn[width=10.5mm, cell={header east, align=left}]
+        \newrow   [cell=header north]
+        \arrayrow{0,1,2,3,4}
+        \arrayrow{1,1,3,3,4,0 : a-z}
+        \arrayrow{4,2,4,4,4,1 : @}
+        \arrayrow{4,0,4,2,4,2 : .}
+        \arrayrow{4,4,4,4,4,3 : \ldots}
+      \end{tikzpicture}
+      \\\noalign{\vskip 1mm}
+
+      \Final &
+      \begin{tikzpicture}[memory array, x=6mm]
+        \newrow[cell=header north]
+        \arrayrow{0,1,2,3,4}
+        \arrayrow{\xmark,\xmark,\xmark,\cmark,\xmark}
+      \end{tikzpicture}
+    \end{tabular}
   }
 
 \end{frame}

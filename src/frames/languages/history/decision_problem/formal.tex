@@ -21,29 +21,37 @@
   
   \begin{block}{Notations}
     \begin{tikzpicture}[2Darray, x=25mm, y=6mm]
-      \arrayColumn[header=\structure{Notation}]{
-        \arrayLine{\structure{$\Sigma(\PROBLEM)$}}
-        \arrayLine{\structure{$\mathcal{I}(\PROBLEM)$}}
-        \arrayLine{\structure{$\textsc{pos}(\PROBLEM)$}}
-        \arrayLine{\structure{$\textsc{neg}(\PROBLEM)$}}
+      \newrow   [cell=header north]
+      \newcolumn[width=30mm, cell=header west]
+      \movefront
+      \arrayrow{
+        $L \in \textsc{lang}$,
+        {$\langle I,P\rangle \in \textsc{lang}^2$},
+        Notation
+      }      
+      \arrayrow{
+        Alphabet,
+        $\Sigma(L)$,
+        $\Sigma(I)$,
+        $\Sigma(\PROBLEM)$
       }
-      \arrayColumn[header=\structure{$L \in \textsc{lang}$}]{
-        \arrayLine{$\Sigma(L)$}
-        \arrayLine{$\Sigma(L)^\star$}
-        \arrayLine{$L$}
-        \arrayLine{$\Sigma(L)^\star \setminus L$}
+      \arrayrow{
+        Instances,
+        $\Sigma(L)^\star$,
+        $I$,
+        $\mathcal{I}(\PROBLEM)$
       }
-      \arrayColumn[header=\structure{$\langle I, P\rangle \in \textsc{lang}^2$}]{
-        \arrayLine{$\Sigma(I)$}
-        \arrayLine{$I$}
-        \arrayLine{$P$}
-        \arrayLine{$I \setminus P$}
+      \arrayrow{
+        Instances positives,
+        $L$,
+        $P$,
+        $\textsc{pos}(\PROBLEM)$
       }
-      \arrayColumn[width=30mm, header=\structure{Notion}]{
-        \arrayLine{Alphabet}
-        \arrayLine{Instances}
-        \arrayLine{Instances positives}
-        \arrayLine{Instances négatives}
+      \arrayrow{
+        Instances négatives,
+        $\Sigma(L)^\star \setminus L$,
+        $I \setminus P$,
+        $\textsc{neg}(\PROBLEM)$
       }
     \end{tikzpicture}
   \end{block}

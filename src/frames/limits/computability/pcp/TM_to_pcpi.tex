@@ -25,13 +25,13 @@
   
   \on[x=-.25\textwidth,y=-2mm] {\footnotesize
     \begin{tikzpicture}[tape, x=6mm, y=6mm]
-      \cell{}
-      \cell{\onlyb<14>{$a$}}
-      \cell{\only<1,9->{$a$}}                         \smhead<1,9,10,17-> \smheadfromb<4>{1}
-      \cell{\only<-5,9-14,17>{$a$}\onlyb<15-16>{$b$}} \smheadb<5,7>       \smheadfromb<14-16>{1}
-      \cell{\only<-3,9-14,17>{$b$}}                   \smheadb<3,6,8>     \smheadfromb<11-13>{-1}
-      \cell{\onlyb<11-14>{$b$}}                                           \smheadfromb<2>{-2}
-      \cell{}
+      \oldcell{}
+      \oldcell{\onlyb<14>{$a$}}
+      \oldcell{\only<1,9->{$a$}}                         \smhead<1,9,10,17-> \smheadfromb<4>{1}
+      \oldcell{\only<-5,9-14,17>{$a$}\onlyb<15-16>{$b$}} \smheadb<5,7>       \smheadfromb<14-16>{1}
+      \oldcell{\only<-3,9-14,17>{$b$}}                   \smheadb<3,6,8>     \smheadfromb<11-13>{-1}
+      \oldcell{\onlyb<11-14>{$b$}}                                           \smheadfromb<2>{-2}
+      \oldcell{}
     \end{tikzpicture}
   }
   

@@ -20,24 +20,24 @@
   \on[x=-25mm, y=-11mm]{
     \begin{tikzpicture}[tape, x=5mm, y=5mm]
       \node{\textsc{i}};
-      \cell{}    
-      \cell[structure on=<1>]{a} \smhead<1>
-      \cell[structure ob=<2>]{b} \smheadb<2>
-      \cell[structure ob=<3>]{a} \smheadb<3,4>
-      \cell{b} \smheadb<6>  
-      \cell{}  \smheadfromb<5>{-2}
+      \oldcell{}    
+      \oldcell[structure on=<1>]{a} \smhead<1>
+      \oldcell[structure ob=<2>]{b} \smheadb<2>
+      \oldcell[structure ob=<3>]{a} \smheadb<3,4>
+      \oldcell{b} \smheadb<6>  
+      \oldcell{}  \smheadfromb<5>{-2}
     \end{tikzpicture}
   }
 
   \on[x=25mm, y=-11mm]{
     \begin{tikzpicture}[tape, x=5mm, y=5mm]
       \node{\textsc{u}};
-      \cell{}                           \smheadfromb<4>{2}
-      \cell[alert on=<1>]{\only<2->{a}} \smhead<1>
-      \cell[alert ob=<2>]{\only<3->{b}} \smheadb<2,6>
-      \cell[alert ob=<3>]{}             \smheadb<3>\smheadfromb<5>{-2}
-      \cell{}    
-      \cell{}  
+      \oldcell{}                           \smheadfromb<4>{2}
+      \oldcell[alert on=<1>]{\only<2->{a}} \smhead<1>
+      \oldcell[alert ob=<2>]{\only<3->{b}} \smheadb<2,6>
+      \oldcell[alert ob=<3>]{}             \smheadb<3>\smheadfromb<5>{-2}
+      \oldcell{}    
+      \oldcell{}  
     \end{tikzpicture}
   }
 

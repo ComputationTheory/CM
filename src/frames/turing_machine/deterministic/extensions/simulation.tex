@@ -39,17 +39,17 @@
   
   \on[top]{
     \begin{tikzpicture}[tape, anchor=mid, size=8mm]
-      \cell{}
-      \cell{} \cellTop{a}
-      \cell{} \cellTop{b}              \cellBot{b}
-      \cell{} \cellTop{b}              \cellBot{a}
-      \cell{} \cellTop{a}              \cellBot{a}
-      \cell[example]{\faMapMarker}                             \smheadb<2,10>[example]
-      \cell{} \cellTop{\alt<-9>{b}{a}} \cellBot{\alt<1>{a}{b}} \smhead<1,3,9,11>[example]
-      \cell{} \cellTop{\alt<-8>{a}{b}} \cellBot{a}             \smheadb<4,8>[example]
-      \cell{} \cellTop<-7>{b}          \cellBot{b}             \smheadb<5,7>[example]
-      \cell{}                          \cellBot{b}             \smheadb<6>[example]
-      \cell{}
+      \oldcell{}
+      \oldcell{} \cellTop{a}
+      \oldcell{} \cellTop{b}              \cellBot{b}
+      \oldcell{} \cellTop{b}              \cellBot{a}
+      \oldcell{} \cellTop{a}              \cellBot{a}
+      \oldcell[example]{\faMapMarker}                             \smheadb<2,10>[example]
+      \oldcell{} \cellTop{\alt<-9>{b}{a}} \cellBot{\alt<1>{a}{b}} \smhead<1,3,9,11>[example]
+      \oldcell{} \cellTop{\alt<-8>{a}{b}} \cellBot{a}             \smheadb<4,8>[example]
+      \oldcell{} \cellTop<-7>{b}          \cellBot{b}             \smheadb<5,7>[example]
+      \oldcell{}                          \cellBot{b}             \smheadb<6>[example]
+      \oldcell{}
     \end{tikzpicture}    
   }
 

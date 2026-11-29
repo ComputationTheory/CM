@@ -28,14 +28,14 @@
   }
   
   \on[right=.4\textwidth, top]{
-    \begin{tikzpicture}[grid, x=5mm, y=5mm]
-      \cell[open]{}
-      \cell[alert ob=<-1>]{a} \smhead[on=<1>  ] 
-      \cell[alert ob=<-2>]{a} \smhead[ob=<2>  ] 
-      \cell[alert ob=<-3>]{c} \smhead[ob=<3>  ] 
-      \cell[alert ob=<-5>]{b} \smhead[ob=<4-5>] 
-      \cell[alert ob=<-7>]{b} \smhead[ob=<6-7>] 
-      \cell[open]{}           \smhead[ob=<8-> ] 
+    \begin{tikzpicture}[word, x=5mm, y=5mm]
+      \oldcell[open]{}
+      \oldcell[alert ob=<-1>]{a} \smhead[on=<1>  ] 
+      \oldcell[alert ob=<-2>]{a} \smhead[ob=<2>  ] 
+      \oldcell[alert ob=<-3>]{c} \smhead[ob=<3>  ] 
+      \oldcell[alert ob=<-5>]{b} \smhead[ob=<4-5>] 
+      \oldcell[alert ob=<-7>]{b} \smhead[ob=<6-7>] 
+      \oldcell[open]{}           \smhead[ob=<8-> ] 
     \end{tikzpicture}
   }
 
@@ -88,11 +88,11 @@
   
   \on[x=51mm,y=1mm]{
     \begin{tikzpicture}[stack, x=10mm]
-      \cell[alert ob=<{-7,9}>,    structure ob=<8>                      ]{$\mathcal{I}$}
-      \cell[alert ob=<{2-5,7,9}>, structure ob=<6>, example ob=<8>      ]{$\onlyb<2-8>{\mathcal{A}}\onlyb<9>{\mathcal{F}}$}
-      \cell[alert ob=<{3,5,7}>,   structure ob=<4>, example ob=<{6,8}>  ]{$\onlyb<3-6>{\mathcal{A}}\onlyb<7-8>{\mathcal{S}}$}
-      \cell[alert ob=<5>,                           example ob=<{4,6,8}>]{$\onlyb<4>{\mathcal{C}}\onlyb<5,6>{\mathcal{S}}\onlyb<8>{\mathcal{B}}$}
-      \cell[                                        example ob=<6>      ]{$\onlyb<6>{\mathcal{B}}$}
+      \oldcell[alert ob=<{-7,9}>,    structure ob=<8>                      ]{$\mathcal{I}$}
+      \oldcell[alert ob=<{2-5,7,9}>, structure ob=<6>, example ob=<8>      ]{$\onlyb<2-8>{\mathcal{A}}\onlyb<9>{\mathcal{F}}$}
+      \oldcell[alert ob=<{3,5,7}>,   structure ob=<4>, example ob=<{6,8}>  ]{$\onlyb<3-6>{\mathcal{A}}\onlyb<7-8>{\mathcal{S}}$}
+      \oldcell[alert ob=<5>,                           example ob=<{4,6,8}>]{$\onlyb<4>{\mathcal{C}}\onlyb<5,6>{\mathcal{S}}\onlyb<8>{\mathcal{B}}$}
+      \oldcell[                                        example ob=<6>      ]{$\onlyb<6>{\mathcal{B}}$}
     \end{tikzpicture}
   }
 
