@@ -5,11 +5,233 @@
 
 \begin{frame}{Quelques problèmes NP-complets}
 
+  \on[y=-7mm, x=2mm]{
+    \begin{tikzpicture}[x=21mm, y=16mm]
+      \begin{scope}[align=center, font=\small, -latex]
+        \node (universal)   at (2,2) {\textsc{NPUniversal}};
+        \node (sat)         at (3,3) {\textsc{cnf-sat}};                                      \path (universal)  edge (sat);
+        \node (3sat)        at (4,3) {3\textsc{-sat}};                                        \path (sat)        edge (3sat);
+        \node (stable)      at (5,3) {Ensemble\\stable};                                      \path (3sat)       edge (stable);
+        \node (coloring)    at (6,3) {3\textsc{-coloring}};                                   \path (stable)     edge (coloring);
+        \node (cliquecover) at (6,2) {3-\textsc{Clique}\\\textsc{Cover}};                     \path (coloring)   edge (cliquecover);
+        \node (sudoku)      at (6,4) {\textsc{Generalized}\\\textsc{Sudoku}};                 \path (coloring)   edge (sudoku);
+        \node (grammar)     at (3,2) {\textsc{Smallest}\\\textsc{Grammar}};                   \path (3sat)       edge (grammar);
+        \node (hamilton)    at (5,2) {Cycle\\hamiltonien};                                    \path (3sat)       edge (hamilton);
+        \node (tsp)         at (5,1) {Voyageur de\\commerce};                                 \path (hamilton)   edge (tsp);
+        \node (pcp)         at (1,2) {\textsc{pcp}\\borné};                                   \path (universal)  edge (pcp);
+        \node (dfa)         at (1,1) {Intersection\\bornée\\de grammaires};                   \path (pcp)        edge (dfa);
+        \node (radis)       at (2,4) {\textsc{Radix}\\(partition)};                           \path (sat)        edge (radis);
+        \node (subsetsum)   at (3,4) {\textsc{SubsetSum}};                                    \path (radis)      edge (subsetsum);
+        \node (scheduling)  at (2,5) {\textsc{Real-Time}\\\textsc{Scheduling}};               \path (radis)      edge (scheduling);
+        \node (knapsack)    at (1,5) {\textsc{Knapsack}};                                     \path (radis)      edge (knapsack);
+        \node (binpacking)  at (1,4) {\textsc{BinPacking}};                                   \path (knapsack)   edge (binpacking);
+        \node (mine)        at (5,4) {\textsc{Minesweeper}\\\textsc{Consistency}};            \path (3sat)       edge (mine);
+        \node (superstring) at (2,3) {\textsc{Shortest}\\\textsc{Superstring}};               \path (sat)        edge (superstring);
+        \node (bdkey)       at (2,1) {\textsc{MinimalKey}};                                   \path (sat)        edge (bdkey);
+        \node (partition)   at (4,4) {3-\textsc{Partition}};                                  \path (3sat)       edge (partition);
+        \node (mpsched)     at (3,5) {\textsc{Multiproc.}\\\textsc{Scheduling}};              \path (partition)  edge (mpsched);
+        \node (rect)        at (4,5) {\textsc{Rectangle}\\\textsc{Packing}};                  \path (partition)  edge (rect);
+        \node (maxcut)      at (4,2) {\textsc{Max-Cut}};                                      \path (3sat)       edge (maxcut);
+        \node (kemeny)      at (6,1) {\textsc{Kemeny}\\\textsc{Score}};                       \path (stable)     edge (kemeny);
+        \node (nnt)         at (3,1) {\textsc{Neural}\\\textsc{Network}\\\textsc{Training}};  \path (3sat)       edge (nnt);
+        \node (spin)        at (4,1) {\textsc{Ising Spin}\\\textsc{Glass}};                   \path (maxcut)     edge (spin);
+        \node (protein)	    at (1,3) {\textsc{Protein}\\\textsc{Folding}};	              \path (binpacking) edge (protein);
+	\node (tetris)	    at (6,5) {\textsc{Tetris}};                                       \path (partition)  edge (tetris);
+	\node (jigsaw)	    at (5,5) {\textsc{Jigsaw}\\\textsc{Puzzle}};		      \path (rect)       edge (jigsaw);
+      \end{scope}
+      
+      \begin{scope}[background, text=structure, inner sep=3mm, rounded corners=7mm, align=center]
+	\clip (0,0) rectangle (7,5.5);
+        
+        \draw[structure!50] (0.0,3.5) -- (7.0,3.5);
+        \draw[structure!50] (2.5,2.5) -- (2.5,3.5);
+	\draw[structure!50] (0.0,2.5) -- (4.5,2.5) -- (4.5,6.0);
+	\draw[structure!50] (3.5,0.0) -- (3.5,2.5);
+	\draw[structure!50] (1.5,0.0) -- (1.5,1.5) -- (4.5,1.5) -- (4.5,0.0);
+	\draw[structure!50] (5.5,0.0) -- (5.5,1.5) -- (7.0,1.5);
+	\draw[structure!50] (1.5,6.0) -- (1.5,4.5) -- (3.5,4.5) -- (3.5,6.0);
+
+	\node[align=left, right] at (0.30,2.35) {Langages formels};
+	\node[align=left, right] at (0.30,5.30) {Optimisation};
+	\node at (5.00,0.55) {Graphes};
+	\node[align=right, left] at (6.50,0.55) {Choix social};
+	\node[align=right, left] at (6.50,5.30) {Jeux};
+	\node at (2.50,5.30) {Systèmes d'exploitation};
+	\node at (3.50,3.35) {Logique};
+	\node at (2.50,0.55) {Science des données};
+	\node[align=left, right] at (0.30,2.65) {Biologie};
+	\node at (4.00,0.55) {Physique};
+      \end{scope}
+    \end{tikzpicture}
+  }
+
+\end{frame}
+
+\endgroup
+\endinput
+
+
+
+\begin{frame}{Quelques problèmes NP-complets}
+
+  \on[y=-7mm, x=2mm]{
+    \begin{tikzpicture}[x=21mm, y=16mm]
+      \begin{scope}[align=center, font=\small, -latex]
+        \node (universal)   at (2,2) {\textsc{NPUniversal}};
+        \node (sat)         at (2,3) {\textsc{cnf-sat}};                                      \path (universal)  edge (sat);
+        \node (3sat)        at (4,3) {3\textsc{-sat}};                                        \path (sat)        edge (3sat);
+        \node (stable)      at (5,3) {Ensemble\\stable};                                      \path (3sat)       edge (stable);
+        \node (coloring)    at (6,3) {3\textsc{-coloring}};                                   \path (stable)     edge (coloring);
+        \node (cliquecover) at (6,2) {3-\textsc{Clique}\\\textsc{Cover}};                     \path (coloring)   edge (cliquecover);
+        \node (sudoku)      at (6,4) {\textsc{Generalized}\\\textsc{Sudoku}};                 \path (coloring)   edge (sudoku);
+        \node (grammar)     at (3,2) {\textsc{Smallest}\\\textsc{Grammar}};                   \path (3sat)       edge (grammar);
+        \node (hamilton)    at (5,2) {Cycle\\hamiltonien};                                    \path (3sat)       edge (hamilton);
+        \node (tsp)         at (5,1) {Voyageur de\\commerce};                                 \path (hamilton)   edge (tsp);
+        \node (pcp)         at (2,1) {\textsc{pcp}\\borné};                                   \path (universal)  edge (pcp);
+        \node (dfa)         at (1,1) {Intersection bornée\\de grammaires\\algébriques};       \path (pcp)        edge (dfa);
+        \node (radis)       at (2,4) {\textsc{Radix}\\(partition)};                           \path (sat)        edge (radis);
+        \node (subsetsum)   at (3,4) {\textsc{SubsetSum}};                                    \path (radis)      edge (subsetsum);
+        \node (scheduling)  at (3,5) {\textsc{Real-Time}\\\textsc{Scheduling}};               \path (radis)      edge (scheduling);
+        \node (knapsack)    at (2,5) {\textsc{Knapsack}};                                     \path (radis)      edge (knapsack);
+        \node (binpacking)  at (1,5) {\textsc{BinPacking}};                                   \path (knapsack)   edge (binpacking);
+        \node (mine)        at (5,4) {\textsc{Minesweeper}\\\textsc{Consistency}};            \path (3sat)       edge (mine);
+        \node (superstring) at (1,3) {\textsc{Shortest}\\\textsc{Superstring}};               \path (sat)        edge (superstring);
+        \node (bdkey)       at (1,2) {\textsc{MinimalKey}};                                   \path (sat)        edge (bdkey);
+        \node (partition)   at (4,4) {3-\textsc{Partition}};                                  \path (3sat)       edge (partition);
+        \node (mpsched)     at (4,5) {\textsc{Multiproc.}\\\textsc{Scheduling}};              \path (partition)  edge (mpsched);
+        \node (maxcut)      at (4,2) {\textsc{Max-Cut}};                                      \path (3sat)       edge (maxcut);
+        \node (kemeny)      at (6,1) {\textsc{Kemeny}\\\textsc{Score}};                       \path (stable)     edge (kemeny);
+        \node (nnt)         at (3,1) {\textsc{Neural}\\\textsc{Network}\\\textsc{Training}};  \path (3sat)       edge (nnt);
+        \node (spin)        at (4,1) {\textsc{Ising Spin}\\\textsc{Glass}};                   \path (maxcut)     edge (spin);
+        \node (protein)	    at (1,4) {\textsc{Protein}\\\textsc{Folding}};	              \path (binpacking) edge (protein);
+	\node (tetris)	    at (6,5) {\textsc{Tetris}};                                       \path (partition)  edge (tetris);
+	\node (jigsaw)	    at (5,5) {\textsc{Jigsaw}\\\textsc{Puzzle}};		      \path (partition)  edge (jigsaw);
+      \end{scope}
+      
+      \begin{scope}[background, text=structure, inner sep=3mm, rounded corners=7mm, align=center]
+	\clip (0,0) rectangle (7,5.5);
+        
+        \draw[structure!50] (1.5,3.5) -- (7.0,3.5);
+	\draw[structure!50] (0.0,2.5) -- (4.5,2.5) -- (4.5,6.0);
+	\draw[structure!50] (3.5,0.0) -- (3.5,2.5);
+	\draw[structure!50] (2.5,0.0) -- (2.5,1.5) -- (4.5,1.5) -- (4.5,0.0);
+	\draw[structure!50] (0.0,1.5) -- (1.5,1.5) -- (1.5,4.5) -- (0.0,4.5);
+	\draw[structure!50] (5.5,0.0) -- (5.5,1.5) -- (7.0,1.5);
+	\draw[structure!50] (2.5,6.0) -- (2.5,4.5) -- (4.5,4.5);
+
+	\node[align=left, right] at (0.30,0.55) {Langages formels};
+	\node[align=left, right] at (0.30,2.35) {Bases de};
+	\node[align=left, right] at (0.30,1.65) {données};
+	\node[align=left, right] at (0.30,5.30) {Optimisation};
+	\node at (5.00,0.55) {Graphes};
+	\node[align=right, left] at (6.50,0.55) {Choix social};
+	\node[align=right, left] at (6.50,5.30) {Jeux};
+	\node at (3.50,5.30) {Systèmes d'exploitation};
+	\node at (3.00,2.65) {Logique};
+	\node at (3.00,0.55) {IA};
+	\node[align=left, right] at (0.30,3.5) {Biologie};
+	\node at (4.00,0.55) {Physique};
+      \end{scope}
+    \end{tikzpicture}
+  }
+
+\end{frame}
+
+
+
+
+
+
+
+\begin{frame}{Quelques problèmes NP-complets}
+
+  \on[y=-4.5mm]{
+    \begin{tikzpicture}[x=20mm, y=16mm]
+      \begin{scope}[align=center, font=\small, -latex]
+        \node (universal)   at ( 0.00, -1.00) {\textsc{NPUniversal}};
+        \node (sat)         at ( 0.00,  0.00) {\textsc{cnf-sat}};                                      \path (universal)  edge (sat);
+        \node (3sat)        at ( 2.00,  0.00) {3\textsc{-sat}};                                        \path (sat)        edge (3sat);
+        \node (stable)      at ( 4.00,  0.00) {Ensemble\\stable};                                      \path (3sat)       edge (stable);
+        \node (coloring)    at ( 4.00,  1.00) {3\textsc{-coloring}};                                   \path (stable)     edge (coloring);
+        \node (sudoku)      at ( 4.00,  2.00) {\textsc{Generalized}\\\textsc{Sudoku}};                 \path (coloring)   edge (sudoku);
+        \node (grammar)     at ( 1.00, -2.00) {\textsc{Smallest}\\\textsc{Grammar}};                   \path (3sat)       edge (grammar);
+        \node (hamilton)    at ( 3.00, -1.00) {Cycle\\hamiltonien};                                    \path (3sat)       edge (hamilton);
+        \node (tsp)         at ( 3.00, -2.00) {Voyageur de\\commerce};                                 \path (hamilton)   edge (tsp);
+        \node (pcp)         at (-0.00, -2.00) {\textsc{pcp}\\borné};                                   \path (universal)  edge (pcp);
+        \node (dfa)         at (-1.00, -2.00) {Intersection bornée\\de grammaires\\algébriques};       \path (pcp)        edge (dfa);
+        \node (radis)       at (-0.00,  1.00) {\textsc{Radix}\\(partition)};                           \path (sat)        edge (radis);
+        \node (subsetsum)   at (-0.00,  2.00) {\textsc{SubsetSum}};                                    \path (radis)      edge (subsetsum);
+        \node (scheduling)  at (-1.00,  0.50) {\textsc{RT-Scheduling}};                                \path (radis)      edge (scheduling);
+        \node (knapsack)    at (-1.00,  2.00) {\textsc{Knapsack}};                                     \path (radis)      edge (knapsack);
+        \node (binpacking)  at (-1.00,  1.00) {\textsc{BinPacking}};                                   \path (knapsack)   edge (binpacking);
+        \node (mine)        at ( 3.00,  1.00) {\textsc{Minesweeper}\\\textsc{Consistency}};            \path (3sat)       edge (mine);
+        \node (superstring) at (-1.00, -1.00) {\textsc{Shortest}\\\textsc{Superstring}};               \path (sat)        edge (superstring);
+        \node (bdkey)       at ( 1.00, -1.00) {\textsc{MinimalKey}};                                   \path (sat)        edge (bdkey);
+        \node (partition)   at ( 2.00,  1.00) {3-\textsc{Partition}};                                  \path (3sat)       edge (partition);
+        \node (maxcut)      at ( 1.00,  1.00) {\textsc{Max-Cut}};                                      \path (3sat)       edge (maxcut);
+        \node (kemeny)      at ( 4.00, -2.00) {\textsc{Kemeny Score}};                                 \path (stable)     edge (kemeny);
+        \node (nnt)         at ( 2.00, -2.00) {\textsc{Neural}\\\textsc{Network}\\\textsc{Training}};  \path (3sat)       edge (nnt);
+        \node (spin)        at ( 1.00,  2.00) {\textsc{Ising Spin Glass}};                             \path (maxcut)     edge (spin);
+        \node (protein)	    at (-1.00,	0.00) {\textsc{Protein Folding}};			       \path (binpacking) edge (protein);
+	\node (tetris)	    at ( 3.00,	2.00) {\textsc{Tetris}};				       \path (partition)  edge (tetris);
+	\node (jigsaw)	    at ( 2.00,	2.00) {\textsc{Jigsaw Puzzle}};				       \path (partition)  edge (jigsaw);
+      \end{scope}
+
+
+%Kemeny Score	Ensemble Stable → Kemeny	0
+%Neural Network Training	3-SAT → Neural Network Training	0
+%Ising Spin Glass (3D)	MAX-CUT → Ising	1
+%Protein Folding (3D)	BinPacking → Protein Folding	0
+%Tetris	3-Partition → Tetris	1
+%Jigsaw Puzzle	3-Partition → Jigsaw	0 si Tetris est déjà ajouté
+
+      
+%      \begin{scope}[background, text=structure, inner sep=3mm]
+%        \clip (-1.8,-2.5) rectangle (2.8,2.5);
+%        \draw[structure!50, fill=white]                      (-2,-3) rectangle (3,3);
+%        \draw[structure!50, fill=white]                      (-2,0.5) rectangle (3,3);
+%        \draw[structure!50, fill=white, rounded corners=7mm] (0.5,0.5) -- (1.5,0.5) -- (1.5,-4) -- (3,-4) -- (3,4) -- (1.5,4)  -- (1.5,1.5) -- (0.5,1.5) -- (0.5,0.5);
+%        \draw[structure!50, fill=white]                      (-2,-3)     rectangle (1.5,-.5);
+%        \draw[structure!50, fill=white, rounded corners=7mm] (0.5,-4)    rectangle (3.5,-1.5);
+%        \draw[structure!50, fill=white]                      (-2,-.5)    rectangle (-.5,.5);
+%       
+%        \node[right,  align=left] at (-1.65,-.8)   {Langages \\formels};
+%        \node[right,  align=left] at (-1.65,-.35)  {Bases de données};
+%        \node[right,  align=left] at (-1.65,.65)   {Optimisation};
+%        \node[left,  align=right] at ( 2.65,-1.35) {Graphes};
+%        \node[left,  align=right] at ( 2.65,-1.65) {Jeux};
+%        \node                     at (0.5,-0.35)   {Logique};
+%      \end{scope}
+    \end{tikzpicture}
+  }
+
+\end{frame}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\begin{frame}{Quelques problèmes NP-complets}
+
   \on[y=-4.5mm]{
     \begin{tikzpicture}[x=30mm, y=16mm]
       \begin{scope}[align=center, font=\small, -latex]
         \node (universal)   at ( 0.00, -1.00) {\textsc{NPUniversal}};
-        \node (sat)         at ( 0.00,  0.00) {\textsc{sat}};                                    \path (universal) edge (sat);
+        \node (sat)         at ( 0.00,  0.00) {\textsc{cnf-sat}};                                \path (universal) edge (sat);
         \node (3sat)        at ( 1.00,  0.00) {3\textsc{-sat}};                                  \path (sat)       edge (3sat);
         \node (stable)      at ( 2.00,  0.00) {Ensemble\\stable};                                \path (3sat)      edge (stable);
         \node (coloring)    at ( 2.00, -1.00) {3\textsc{-coloring}};                             \path (stable)    edge (coloring);
@@ -51,5 +273,3 @@
 
 \end{frame}
 
-\endgroup
-\endinput

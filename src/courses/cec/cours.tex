@@ -46,8 +46,8 @@
 
 
 \part{Langages et problèmes de décision}
-
-
+ 
+ 
 \section{Organisation du module}
  
 \subsection{Généralités}
@@ -57,7 +57,6 @@
  
 \subsection{Contexte historique}
 \input{languages/history/antiquity/language}
-\input{languages/history/antiquity/conventions}
 \input{languages/history/antiquity/writing}
 \input{languages/history/antiquity/bronze_age}
 \input{languages/history/antiquity/greece}
@@ -70,8 +69,17 @@
 \input{languages/history/foundations/proof_system}
 \input{languages/history/foundations/crisis}
 \input{languages/history/foundations/hilbert}
+\input{languages/history/decision_problem/entscheidungs}
+ 
+\subsection{Résolution de la crise}
+\input{languages/history/resolution/godel}
+\input{languages/history/resolution/church_turing}
+\input{languages/history/resolution/thesis}
+ 
+\section{Langages et grammaires}
  
 \subsection{Le problème de la décision}
+\input{languages/history/antiquity/conventions}
 \input{languages/history/decision_problem/binary_problem}
 \input{languages/history/decision_problem/informal}
 \input{languages/history/decision_problem/formal}
@@ -79,16 +87,6 @@
 \input{languages/history/decision_problem/structure}
 \input{languages/history/decision_problem/expressiveness}
 \input{languages/history/decision_problem/consequences}
-\input{languages/history/decision_problem/entscheidungs}
- 
-\subsection{Résolution de la crise}
-\input{languages/history/resolution/godel}
-\input{languages/history/resolution/church_turing}
-\input{languages/history/resolution/thesis}
-\input{languages/history/resolution/imitation}
-\input{languages/history/resolution/thinkingmachine}
- 
-\section{Langages et grammaires}
  
 \subsection{Grammaires générales}
 \input{languages/chomsky/grammars/problem}
@@ -101,7 +99,7 @@
 \input{languages/chomsky/types/rational}
 \input{languages/chomsky/types/contextual}
 \input{languages/chomsky/types/example}
- 
+
 \subsection{La hiérarchie de Chomsky}
 \input{languages/chomsky/hierarchy/grammars}
 \input{languages/chomsky/hierarchy/inclusion}
@@ -109,7 +107,18 @@
 \input{languages/chomsky/hierarchy/pumping}
  
 \section{Décision des langages rationnels}
- 
+
+%\section{Expressivité des langages algébriques}
+% 
+%\subsection{Grammaires rationnelles}
+%\input{parsing/expressiveness/regular/theorem}
+%\input{parsing/expressiveness/regular/degree}
+%\input{parsing/expressiveness/regular/linear}
+%\input{parsing/expressiveness/regular/equivalence}
+%\input{parsing/expressiveness/regular/transformation}
+%\input{parsing/expressiveness/regular/formalisms}
+
+
 \subsection{Notion d'automate fini}
 \input{languages/automata/definition/decision}
 \input{languages/automata/definition/lexer}
@@ -318,18 +327,22 @@
 \input{limits/complexity/reductions/npuniversal_to_bpcpi}
 \input{limits/complexity/reductions/sat}
 \input{limits/complexity/reductions/cook}
+\input{limits/complexity/cartography/3sat}
 \input{limits/complexity/reductions/cook_reckhow}
  
 \subsection{La carte de Karp}
-\input{limits/complexity/cartography/3sat}
+\input{limits/complexity/cartography/map} 
 \input{limits/complexity/cartography/grammar}
 \input{limits/complexity/cartography/superstring}
 \input{limits/complexity/cartography/coloring}
 \input{limits/complexity/cartography/scheduling}
 \input{limits/complexity/cartography/bdkey}
 \input{limits/complexity/cartography/mine}
-\input{limits/complexity/cartography/map} 
-
+ 
+\section{Conclusion}
+ 
+\input{languages/history/resolution/imitation}
+\input{languages/history/resolution/thinkingmachine}
 
 \end{document}
  
