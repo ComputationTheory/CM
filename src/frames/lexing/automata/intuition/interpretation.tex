@@ -6,13 +6,14 @@
 \begin{frame}{Interprétation du non-déterministes}
 
   \begin{description}
-  \item[Aléatoire :] assigner \structure{une probabilité} à chaque transition possible
+  \item[Ubiquitaire :] la transition à emprunter est décidée par \structure{un oracle}
     \begin{itemize}
-    \item Arrivée dans un état final \structure{avec grande probabilité}
+    \item Arrivée dans un état final \structure{pour au moins un chemin}
     \item \example{Exemples :} 
       \begin{itemize}
-      \item algorithmes probabilistes
-      \item chaînes de Markov
+      \item algorithmes d'optimisation à heuristiques
+      \item mécanique quantique
+      \item \alert{Théorie des langages formels}
       \end{itemize}
     \end{itemize}
   \item[Adversaire :] la transition à emprunter est décidée par \structure{l'environnement}
@@ -24,14 +25,13 @@
       \item programmation concurrente
       \end{itemize}
     \end{itemize}
-  \item[Ubiquitaire :] la transition à emprunter est décidée par \structure{un oracle}
+  \item[Aléatoire :] assigner \structure{une probabilité} à chaque transition possible
     \begin{itemize}
-    \item Arrivée dans un état final \structure{pour au moins un chemin}
+    \item Arrivée dans un état final \structure{avec grande probabilité}
     \item \example{Exemples :} 
       \begin{itemize}
-      \item algorithmes d'optimisation à heuristiques
-      \item mécanique quantique
-      \item \alert{Théorie des langages formels}
+      \item algorithmes probabilistes
+      \item chaînes de Markov
       \end{itemize}
     \end{itemize}
   \end{description}

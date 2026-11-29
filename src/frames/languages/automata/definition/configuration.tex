@@ -23,11 +23,11 @@
     \example{\large $\langle bbbcc, 3 \rangle$}
     \\\vspace{1mm}
     \begin{tikzpicture}[word, size=5mm]
-      \cell[example]{b} \smhead[example]
-      \cell[example]{b}
-      \cell[example]{b}
-      \cell[example]{c}
-      \cell[example]{c}
+      \oldcell[example]{b} \smhead[example]
+      \oldcell[example]{b}
+      \oldcell[example]{b}
+      \oldcell[example]{c}
+      \oldcell[example]{c}
     \end{tikzpicture}\\
     \begin{tikzpicture}[automaton]
       \state                         (1) at (0,1) {$1$}; 
@@ -50,11 +50,11 @@
     \example{\large $\langle bcc, 4 \rangle$}
     \\\vspace{1mm}
     \begin{tikzpicture}[word, size=5mm]
-      \cell{b}
-      \cell{b}
-      \cell[example]{b} \smhead[example]
-      \cell[example]{c}
-      \cell[example]{c}
+      \oldcell{b}
+      \oldcell{b}
+      \oldcell[example]{b} \smhead[example]
+      \oldcell[example]{c}
+      \oldcell[example]{c}
     \end{tikzpicture}\\
     \begin{tikzpicture}[automaton]
       \state                (1) at (0,1) {$1$}; 
@@ -77,13 +77,13 @@
     \example{\large $\langle \varepsilon, 2 \rangle$}
     \\\vspace{1mm}
     \begin{tikzpicture}[word, size=5mm]
-      \cell[open]{}
-      \cell{b}
-      \cell{b}
-      \cell{b} 
-      \cell{c}
-      \cell{c}
-      \cell[open]{}\smhead[example]
+      \oldcell[open]{}
+      \oldcell{b}
+      \oldcell{b}
+      \oldcell{b} 
+      \oldcell{c}
+      \oldcell{c}
+      \oldcell[open]{}\smhead[example]
     \end{tikzpicture}\\
     \begin{tikzpicture}[automaton]
       \state                     (1) at (0,1) {$1$}; 

@@ -41,37 +41,37 @@
   
   \on[y=-3.75] {\scriptsize
     \begin{tikzpicture}[tape, x=4mm, y=4mm]
-      \cell{$\blank$}
-      \cell{$1$}                    \smsave{T1L}
-      \cell{$0$}                    
-      \cell{$0$}                    
-      \cell{$\rightarrow$}          
-      \cell{$1$}                    
-      \cell{$0$}                    
-      \cell{$1$}                    
-      \cell{$\filledtriangleright$} \smsave{T1R}
-      \cell{$1$}                    \smsave{T2L}
-      \cell{$1$}                    
-      \cell{$0$}                    
-      \cell{$\rightarrow$}          
-      \cell{$1$}                    
-      \cell{$1$}                    
-      \cell{$0$}                    
-      \cell{$\filledtriangleright$} \smsave{T2R}
-      \cell{$1$}                    \smsave{T3L}
-      \cell{$0$}                    
-      \cell{$1$}                    
-      \cell{$\rightarrow$}          
-      \cell{$1$}                    
-      \cell{$0$}                    
-      \cell{$0$}                    
-      \cell{$\filledtriangleright$} \smsave{T3R}
-      \cell{$0$}                    \smsave{T4L}
-      \cell{$0$}                    
-      \cell{$0$}                    
-      \cell{$\rightarrow$}          
-      \cell{$F$}                    \smsave{T4R}
-      \cell{$\blank$}
+      \oldcell{$\blank$}
+      \oldcell{$1$}                    \smsave{T1L}
+      \oldcell{$0$}                    
+      \oldcell{$0$}                    
+      \oldcell{$\rightarrow$}          
+      \oldcell{$1$}                    
+      \oldcell{$0$}                    
+      \oldcell{$1$}                    
+      \oldcell{$\filledtriangleright$} \smsave{T1R}
+      \oldcell{$1$}                    \smsave{T2L}
+      \oldcell{$1$}                    
+      \oldcell{$0$}                    
+      \oldcell{$\rightarrow$}          
+      \oldcell{$1$}                    
+      \oldcell{$1$}                    
+      \oldcell{$0$}                    
+      \oldcell{$\filledtriangleright$} \smsave{T2R}
+      \oldcell{$1$}                    \smsave{T3L}
+      \oldcell{$0$}                    
+      \oldcell{$1$}                    
+      \oldcell{$\rightarrow$}          
+      \oldcell{$1$}                    
+      \oldcell{$0$}                    
+      \oldcell{$0$}                    
+      \oldcell{$\filledtriangleright$} \smsave{T3R}
+      \oldcell{$0$}                    \smsave{T4L}
+      \oldcell{$0$}                    
+      \oldcell{$0$}                    
+      \oldcell{$\rightarrow$}          
+      \oldcell{$F$}                    \smsave{T4R}
+      \oldcell{$\blank$}
 
       \tikzset{thebrace/.style={decorate, decoration={brace, amplitude=5pt, raise=3pt, mirror}},}
       \draw[thebrace] ([xshift=2pt]T1L.south west) --  ([xshift=-2pt]T1R.south east) node[midway,below=7pt] {$00 \xrightarrow{\smTMtransR{1}{1}} 10$};

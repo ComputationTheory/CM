@@ -21,16 +21,16 @@
  
  \on<2->[bottom=9mm,x=-.45\textwidth]{
    \begin{tikzpicture}[stack, x=7mm, y=7mm]
-     \cell[alert ob=<2>]{\oneof[$S$]{\on<3->{$T$}\on<5->{$B$}\on<7->{}}}
-     \cell              {\oneof[]{\on<3>{$A$}\on<5>{$S$}}}
+     \oldcell[alert ob=<2>]{\oneof[$S$]{\on<3->{$T$}\on<5->{$B$}\on<7->{}}}
+     \oldcell              {\oneof[]{\on<3>{$A$}\on<5>{$S$}}}
    \end{tikzpicture}
  }
  
  \on<2->[bottom=23mm,x=-.3\textwidth]{
    \begin{tikzpicture}[word, x=5mm, y=5mm]
-     \cell[alert ob=<4->]{$a$} \smhead[on=<-3>]
-     \cell[alert ob=<6->]{$c$} \smhead[ob=<4-5>]
-     \cell[alert ob=<7->]{$b$} \smhead[ob=<6>]
+     \oldcell[alert ob=<4->]{$a$} \smhead[on=<-3>]
+     \oldcell[alert ob=<6->]{$c$} \smhead[ob=<4-5>]
+     \oldcell[alert ob=<7->]{$b$} \smhead[ob=<6>]
    \end{tikzpicture}
  }
  

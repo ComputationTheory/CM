@@ -19,38 +19,38 @@
   
   \on[x=2mm, y=-1mm]{
     \begin{tikzpicture}[word, size=6mm]
-      \cell[open before]{...}
-      \cell{}
-      \cell{\only<-1>{a}} \smhead<1>  \smheadfromb<4>{2} 
-      \cell{\only<-5>{a}} \smheadb<5,8,10> 
-      \cell{\only<-7>{b}} \smheadb<7,9> 
-      \cell{\only<-3>{b}} \smheadb<3> \smheadfromb<6>{-1} 
-      \cell{}             \smheadfromb<2>{-3}
-      \cell[open after]{...}
+      \oldcell[open before]{...}
+      \oldcell{}
+      \oldcell{\only<-1>{a}} \smhead<1>  \smheadfromb<4>{2} 
+      \oldcell{\only<-5>{a}} \smheadb<5,8,10> 
+      \oldcell{\only<-7>{b}} \smheadb<7,9> 
+      \oldcell{\only<-3>{b}} \smheadb<3> \smheadfromb<6>{-1} 
+      \oldcell{}             \smheadfromb<2>{-3}
+      \oldcell[open after]{...}
 
-      \cell[open]{}
-      \cell[open]{}
+      \oldcell[open]{}
+      \oldcell[open]{}
 
-      \onlyb<4->{\cell[open]{}}
-      \onlyb<8->{\cell[open]{}}
-      \onlyb<10->{\cell[open]{}}
-      \only<-9>{\cell{\blank}}
-      \onlyb<3-4>{\cell{a}}
-      \onlyb<3-4,7>{\cell{b}}
-      \onlyb<3>{\cell{b}}
+      \onlyb<4->{\oldcell[open]{}}
+      \onlyb<8->{\oldcell[open]{}}
+      \onlyb<10->{\oldcell[open]{}}
+      \only<-9>{\oldcell{\blank}}
+      \onlyb<3-4>{\oldcell{a}}
+      \onlyb<3-4,7>{\oldcell{b}}
+      \onlyb<3>{\oldcell{b}}
 
-      \cell[open after]{...}
-      \cell[open]{}
-      \cell[open before]{...}
+      \oldcell[open after]{...}
+      \oldcell[open]{}
+      \oldcell[open before]{...}
       
-      \only<1>{\cell{a}}
-      \only<1-2,5>{\cell{a}}
-      \only<1-2,5-6>{\cell{b}}
-      \only<1-2>{\cell{b}}
-      \only<-9>{\cell{\blank}}
-      \onlyb<2->{\cell[open]{}}
-      \onlyb<6->{\cell[open]{}}
-      \onlyb<10->{\cell[open]{}}
+      \only<1>{\oldcell{a}}
+      \only<1-2,5>{\oldcell{a}}
+      \only<1-2,5-6>{\oldcell{b}}
+      \only<1-2>{\oldcell{b}}
+      \only<-9>{\oldcell{\blank}}
+      \onlyb<2->{\oldcell[open]{}}
+      \onlyb<6->{\oldcell[open]{}}
+      \onlyb<10->{\oldcell[open]{}}
     \end{tikzpicture}    
   }
 

@@ -22,59 +22,59 @@
   \on[x=-60mm,y=2.5,anchor=west]{\scriptsize
     \begin{tikzpicture}[tape, size=3.5mm]
       \smsave{s} \node[anchor=east] at (s.west) {\textsc{r} :};
-      \cell[                                       ]{$0$}
-      \cell[structure ob=<1>,       example ob=<5> ]{$1$} \smhead<-8>   
-      \cell[structure ob=<{11,15}>, example ob=<17>]{$1$} \smheadb<9-18> 
-      \cell[                        example ob=<20>]{$1$} \smheadb<19,20>
-      \cell[structure ob=<21>                      ]{$0$} \smheadb<21->
+      \oldcell[                                       ]{$0$}
+      \oldcell[structure ob=<1>,       example ob=<5> ]{$1$} \smhead<-8>   
+      \oldcell[structure ob=<{11,15}>, example ob=<17>]{$1$} \smheadb<9-18> 
+      \oldcell[                        example ob=<20>]{$1$} \smheadb<19,20>
+      \oldcell[structure ob=<21>                      ]{$0$} \smheadb<21->
     \end{tikzpicture}
   }
   
   \on[x=-60mm,y=1.75,anchor=west] {\scriptsize
     \begin{tikzpicture}[tape, size=3.5mm]
       \smsave{s} \node[anchor=east] at (s.west) {\textsc{q} :};
-      \cell                                                                 {}                \smheadb<8>              \smheadb<13>\smheadfromb<18>{2}
-      \cell[structure ob=<{2,16,22}>, example ob=<{7,18,20}>, alert ob=<12>]{\alt<-7,18->{$0$}{$1$}}  \smhead<-2,7,9-12,14,15,19-21> 
-      \cell[structure ob=<{3,16,22}>, example ob=<{6,18,20}>               ]{\alt<-17,21->{$0$}{$1$}} \smheadb<3,5,6,17,23->          
-      \cell                                                                 {}                \smheadb<4>              \smheadfromb<16,22>{-2}
-      \cell                                                                 {}
+      \oldcell                                                                 {}                \smheadb<8>              \smheadb<13>\smheadfromb<18>{2}
+      \oldcell[structure ob=<{2,16,22}>, example ob=<{7,18,20}>, alert ob=<12>]{\alt<-7,18->{$0$}{$1$}}  \smhead<-2,7,9-12,14,15,19-21> 
+      \oldcell[structure ob=<{3,16,22}>, example ob=<{6,18,20}>               ]{\alt<-17,21->{$0$}{$1$}} \smheadb<3,5,6,17,23->          
+      \oldcell                                                                 {}                \smheadb<4>              \smheadfromb<16,22>{-2}
+      \oldcell                                                                 {}
     \end{tikzpicture}                                                          
   }
   
   \on[x=-60mm,y=1,anchor=west] {\scriptsize
     \begin{tikzpicture}[tape, size=3.5mm]
       \smsave{s} \node[anchor=east] at (s.west) {\textsc{m} :};
-      \cell[                               ] {}                       \smheadfromb<19>{15}\smheadfromb<10>{7}
-      \cell[structure ob=<{1,11}>          ] {$1$}                    \smhead<1,11>  
-      \cell[structure ob=<2>, alert ob=<12>] {$0$}                    \smheadb<2,12-13>  
-      \cell[structure ob=<3>               ] {$0$}                    \smheadb<3>        
-      \cell[                               ] {$\rightarrow$}          \smheadb<4>        
-      \cell[                example ob=<5> ] {$1$}                    \smheadb<5>        
-      \cell[                example ob=<6> ] {$0$}                    \smheadb<6>        
-      \cell[                example ob=<7> ] {$1$}                    \smheadb<7,9>        
-      \cell[                               ] {$\filledtriangleright$} \smheadb<8>\smheadfromb<14>{-6}
-      \cell[structure ob=<15>              ] {$1$}                    \smheadb<15>     
-      \cell[structure ob=<16>              ] {$1$}                                
-      \cell[structure ob=<16>              ] {$0$}                                
-      \cell[                               ] {$\rightarrow$}          \smheadfromb<16>{-2}
-      \cell[                example ob=<17>] {$1$}                    \smheadb<17>       
-      \cell[                example ob=<18>] {$1$}                                
-      \cell[                example ob=<18>] {$0$}                                
-      \cell[                               ] {$\filledtriangleright$} \smheadfromb<18>{-2}
-      \cell[structure ob=<20>              ] {$1$}                    \smheadfromb<20>{-16}            
-      \cell[structure ob=<20>              ] {$0$}                                
-      \cell[structure ob=<20>              ] {$1$}                                
-      \cell[structure ob=<20>              ] {$\rightarrow$}                      
-      \cell[structure ob=<20>              ] {$1$}                                
-      \cell[structure ob=<20>              ] {$0$}                                
-      \cell[structure ob=<20>              ] {$0$}                                
-      \cell[                               ] {$\filledtriangleright$}                   
-      \cell[structure ob=<21>              ] {$0$}                    \smheadfromb<21>{-24}
-      \cell[structure ob=<22>              ] {$0$}                                
-      \cell[structure ob=<22>              ] {$0$}                                
-      \cell[                               ] {$\rightarrow$}          \smheadfromb<22>{-2}
-      \cell[                  alert ob=<23>] {$F$}                    \smheadb<23->      
-      \cell[                               ] {}         
+      \oldcell[                               ] {}                       \smheadfromb<19>{15}\smheadfromb<10>{7}
+      \oldcell[structure ob=<{1,11}>          ] {$1$}                    \smhead<1,11>  
+      \oldcell[structure ob=<2>, alert ob=<12>] {$0$}                    \smheadb<2,12-13>  
+      \oldcell[structure ob=<3>               ] {$0$}                    \smheadb<3>        
+      \oldcell[                               ] {$\rightarrow$}          \smheadb<4>        
+      \oldcell[                example ob=<5> ] {$1$}                    \smheadb<5>        
+      \oldcell[                example ob=<6> ] {$0$}                    \smheadb<6>        
+      \oldcell[                example ob=<7> ] {$1$}                    \smheadb<7,9>        
+      \oldcell[                               ] {$\filledtriangleright$} \smheadb<8>\smheadfromb<14>{-6}
+      \oldcell[structure ob=<15>              ] {$1$}                    \smheadb<15>     
+      \oldcell[structure ob=<16>              ] {$1$}                                
+      \oldcell[structure ob=<16>              ] {$0$}                                
+      \oldcell[                               ] {$\rightarrow$}          \smheadfromb<16>{-2}
+      \oldcell[                example ob=<17>] {$1$}                    \smheadb<17>       
+      \oldcell[                example ob=<18>] {$1$}                                
+      \oldcell[                example ob=<18>] {$0$}                                
+      \oldcell[                               ] {$\filledtriangleright$} \smheadfromb<18>{-2}
+      \oldcell[structure ob=<20>              ] {$1$}                    \smheadfromb<20>{-16}            
+      \oldcell[structure ob=<20>              ] {$0$}                                
+      \oldcell[structure ob=<20>              ] {$1$}                                
+      \oldcell[structure ob=<20>              ] {$\rightarrow$}                      
+      \oldcell[structure ob=<20>              ] {$1$}                                
+      \oldcell[structure ob=<20>              ] {$0$}                                
+      \oldcell[structure ob=<20>              ] {$0$}                                
+      \oldcell[                               ] {$\filledtriangleright$}                   
+      \oldcell[structure ob=<21>              ] {$0$}                    \smheadfromb<21>{-24}
+      \oldcell[structure ob=<22>              ] {$0$}                                
+      \oldcell[structure ob=<22>              ] {$0$}                                
+      \oldcell[                               ] {$\rightarrow$}          \smheadfromb<22>{-2}
+      \oldcell[                  alert ob=<23>] {$F$}                    \smheadb<23->      
+      \oldcell[                               ] {}         
     \end{tikzpicture}
   }
   

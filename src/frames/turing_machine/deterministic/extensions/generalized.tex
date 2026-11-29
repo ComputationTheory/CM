@@ -28,28 +28,28 @@
   \on[y=-20mm, x=-20mm]{
     \begin{tikzpicture}[tape, x=5mm, y=5mm]
       \node{\textsc{i} :};
-      \cell{} 
-      \cell[alert ob=<1>]{\only<-1>{$a$}} \smhead<1> 
-      \cell[alert ob=<1>]{\only<-1>{$a$}} 
-      \cell[alert ob=<1>]{\only<-1>{$a$}} 
-      \cell[alert ob=<2>]{\only<-2>{$a$}} \smheadb<2> 
-      \cell[alert ob=<2>]{\only<-2>{$a$}} 
-      \cell[alert ob=<2>]{\only<-2>{$a$}} 
-      \cell[alert ob=<4>]{\only<-4>{$b$}} \smheadb<3,4> 
-      \cell[alert ob=<4>]{\only<-4>{$b$}} 
-      \cell[alert ob=<5>]{\only<-5>{$b$}} \smheadb<5> 
-      \cell[alert ob=<5>]{\only<-5>{$b$}} 
-      \cell{}                             \smheadb<6-> 
+      \oldcell{} 
+      \oldcell[alert ob=<1>]{\only<-1>{$a$}} \smhead<1> 
+      \oldcell[alert ob=<1>]{\only<-1>{$a$}} 
+      \oldcell[alert ob=<1>]{\only<-1>{$a$}} 
+      \oldcell[alert ob=<2>]{\only<-2>{$a$}} \smheadb<2> 
+      \oldcell[alert ob=<2>]{\only<-2>{$a$}} 
+      \oldcell[alert ob=<2>]{\only<-2>{$a$}} 
+      \oldcell[alert ob=<4>]{\only<-4>{$b$}} \smheadb<3,4> 
+      \oldcell[alert ob=<4>]{\only<-4>{$b$}} 
+      \oldcell[alert ob=<5>]{\only<-5>{$b$}} \smheadb<5> 
+      \oldcell[alert ob=<5>]{\only<-5>{$b$}} 
+      \oldcell{}                             \smheadb<6-> 
     \end{tikzpicture}
   }
  
   \on[y=-20mm, x=40mm]{
     \begin{tikzpicture}[tape, x=5mm, y=5mm]
       \node{\textsc{n} :};
-      \cell{}                  \smheadb<6->
-      \cell{\onlyb<2-5>{$1$}}  \smhead<1,5>
-      \cell{\onlyb<3-4>{$1$}}  \smheadb<2,4>
-      \cell{}                  \smheadb<3>
+      \oldcell{}                  \smheadb<6->
+      \oldcell{\onlyb<2-5>{$1$}}  \smhead<1,5>
+      \oldcell{\onlyb<3-4>{$1$}}  \smheadb<2,4>
+      \oldcell{}                  \smheadb<3>
     \end{tikzpicture}
   }
   

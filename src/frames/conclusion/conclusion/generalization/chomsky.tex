@@ -3,45 +3,52 @@
 
 \begingroup
 
-\begin{frame}{Hiérarchie de Chomsky}
+\begin{frame}{Hiérarchie de Chomsky et automates}
   
-  \centering
-  \begin{tikzpicture}[2Darray, x=25mm, y=17mm]
-    \arrayColumn[width=8mm, header=Type]{
-      \arrayLine{0}
-      \arrayLine{1}
-      \arrayLine{2}
-      \arrayLine{3}
-    }
-    
-    \arrayColumn[header=Grammaire]{
-      \arrayLine{Non-restreinte\\ $\alpha A \beta \rightarrow \gamma$}
-      \arrayLine{Contextuelle\\   $\alpha A \beta \rightarrow \alpha \gamma \beta$ \\ $\gamma\neq\varepsilon$}
-      \arrayLine{Algébrique\\     $A \rightarrow \beta$}
-      \arrayLine{Rationnelle\\    $A \rightarrow a B \mid b \mid \varepsilon$}
-    }
-    
-    \arrayColumn[header=Langage]{
-      \arrayLine{Récursivement\\ énumérable}
-      \arrayLine{Contextuel}
-      \arrayLine{Algébrique}
-      \arrayLine{Rationnel}
-    }
-    
-    \arrayColumn[header=Automate]{
-      \arrayLine{Machine\\de Turing}
-      \arrayLine{Automate\\linéairement\\ borné}
-      \arrayLine{Automate à pile\\non déterministe}
-      \arrayLine{Automate fini}
-    }
-    
-    \arrayColumn[header=Déterminisable]{
-      \arrayLine{Oui, mais \\complexité inconnue\\ \footnotesize $\textsc{p} \stackrel{?}{=} \textsc{np}$}
-      \arrayLine{Inconnu\\ \footnotesize $\textsc{nspace}(\mathcal{O}(n))$ \\ $\stackrel{?}{=}$\\$\textsc{dspace}(\mathcal{O}(n))$}
-      \arrayLine{Impossible}
-      \arrayLine{Oui,\\ exponentiel\\ en nombre\\ d'états}
-    }
-  \end{tikzpicture}
+  \on[y=-3mm]{
+    \begin{tikzpicture}[2Darray, x=26mm, y=17mm, all cells/.style={draw=structure}, all headers/.append style={rounded corners=3mm}]
+      \newcolumn[width=5mm,  cell=header west]
+      \newcolumn[width=26mm]
+      \newcolumn[width=26mm]
+      \newcolumn[width=26mm]
+      \newcolumn[width=30mm]
+      \newrow   [height=5mm, cell=header north]
+      
+      \moveeast
+      \cell{Grammaire};
+      \cell{Langage};
+      \cell{Automate};
+      \cell{Déterminisable};
+
+      \moverow
+      \cell{0};
+      \cell{Non-restreinte\\ $\alpha A \beta \rightarrow \gamma$};
+      \cell{Récursivement\\ énumérable};
+      \cell{Machine\\de Turing};
+      \cell{Oui, mais \\en temps\\ polynomial ?\\ \footnotesize $\textsc{p} \stackrel{?}{=} \textsc{np}$};
+      
+      \moverow
+      \cell{1};
+      \cell{Contextuelle\\ $\alpha A \beta \rightarrow \alpha \gamma \beta$ \\ $\gamma\neq\varepsilon$};
+      \cell{Contextuel};
+      \cell{Automate\\linéairement\\ borné};
+      \cell{Inconnu\\ \footnotesize $\textsc{nspace}(n) \stackrel{?}{=} \textsc{dspace}(n)$};
+      
+      \moverow
+      \cell{2};
+      \cell{Algébrique\\ $A \rightarrow \beta$};
+      \cell{Algébrique};
+      \cell{Automate à pile\\non déterministe};
+      \cell{Impossible};
+      
+      \moverow
+      \cell{3};
+      \cell{Rationnelle\\ $A \rightarrow a B \mid b \mid \varepsilon$};
+      \cell{Rationnel};
+      \cell{Automate fini};
+      \cell{Oui. \\ Exponentiel\\ en nombre d'états};
+    \end{tikzpicture}
+  }
   
 \end{frame}
 

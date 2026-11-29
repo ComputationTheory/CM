@@ -51,37 +51,37 @@
   
   \on<2->[bottom=-2mm] {\scriptsize
     \begin{tikzpicture}[tape, x=3.5mm, y=3.5mm]
-      \cell{}
-      \cell[alert]{$1$}                    \smsave{T1L}
-      \cell[example]{$0$}                    
-      \cell[example]{$0$}                    
-      \cell[structure]{$\rightarrow$}          
-      \cell[alert]{$1$}                    
-      \cell[example]{$0$}                    
-      \cell[example]{$1$}                    
-      \cell[structure]{$\filledtriangleright$} \smsave{T1R}
-      \cell[alert]{$1$}                    \smsave{T2L}
-      \cell[example]{$1$}                    
-      \cell[example]{$0$}                    
-      \cell[structure]{$\rightarrow$}          
-      \cell[alert]{$1$}                    
-      \cell[example]{$1$}                    
-      \cell[example]{$0$}                    
-      \cell[structure]{$\filledtriangleright$} \smsave{T2R}
-      \cell[alert]{$1$}                    \smsave{T3L}
-      \cell[example]{$0$}                    
-      \cell[example]{$1$}                    
-      \cell[structure]{$\rightarrow$}          
-      \cell[alert]{$1$}                    
-      \cell[example]{$0$}                    
-      \cell[example]{$0$}                    
-      \cell[structure]{$\filledtriangleright$} \smsave{T3R}
-      \cell[alert]{$0$}                    \smsave{T4L}
-      \cell[example]{$0$}                    
-      \cell[example]{$0$}                    
-      \cell[structure]{$\rightarrow$}          
-      \cell[example]{$F$}                    \smsave{T4R}
-      \cell{}
+      \oldcell{}
+      \oldcell[alert]{$1$}                    \smsave{T1L}
+      \oldcell[example]{$0$}                    
+      \oldcell[example]{$0$}                    
+      \oldcell[structure]{$\rightarrow$}          
+      \oldcell[alert]{$1$}                    
+      \oldcell[example]{$0$}                    
+      \oldcell[example]{$1$}                    
+      \oldcell[structure]{$\filledtriangleright$} \smsave{T1R}
+      \oldcell[alert]{$1$}                    \smsave{T2L}
+      \oldcell[example]{$1$}                    
+      \oldcell[example]{$0$}                    
+      \oldcell[structure]{$\rightarrow$}          
+      \oldcell[alert]{$1$}                    
+      \oldcell[example]{$1$}                    
+      \oldcell[example]{$0$}                    
+      \oldcell[structure]{$\filledtriangleright$} \smsave{T2R}
+      \oldcell[alert]{$1$}                    \smsave{T3L}
+      \oldcell[example]{$0$}                    
+      \oldcell[example]{$1$}                    
+      \oldcell[structure]{$\rightarrow$}          
+      \oldcell[alert]{$1$}                    
+      \oldcell[example]{$0$}                    
+      \oldcell[example]{$0$}                    
+      \oldcell[structure]{$\filledtriangleright$} \smsave{T3R}
+      \oldcell[alert]{$0$}                    \smsave{T4L}
+      \oldcell[example]{$0$}                    
+      \oldcell[example]{$0$}                    
+      \oldcell[structure]{$\rightarrow$}          
+      \oldcell[example]{$F$}                    \smsave{T4R}
+      \oldcell{}
 
       \tikzset{thebrace/.style={decorate, decoration={brace, amplitude=5pt, raise=3pt, mirror}},}
       \draw[thebrace] ([xshift=2pt]T1L.south west) --  ([xshift=-2pt]T1R.south east) node[midway,below=7pt] {\structure{$\example{00} \xrightarrow{\smTMtransR{\alert{1}}{\alert{1}}} \example{10}$}};

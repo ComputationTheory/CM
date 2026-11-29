@@ -19,30 +19,36 @@
   \onBlock<2->[y=10mm]{La hiérarchie de Chomsky}{}
  
   \on<2->[x=-15mm, y=-15mm]{\small
-    \begin{tikzpicture}[2Darray]
-      \arrayColumn[header=Langage,width=28mm]{
-        \arrayLine[anchor=center,]{Récursivement\\ énumérable}
-        \arrayLine[anchor=center,]{Contextuel}
-        \arrayLine[structure]{Algébrique}
-        \arrayLine[structure]{Rationnel}
-      }
-      \arrayColumn[header=Automate,width=28mm]{
-        \arrayLine{Machine de Turing}
-        \arrayLine{Automate\\linéairement borné}
-        \arrayLine[structure]{Automate à pile\\non déterministe}
-        \arrayLine[structure]{Automate fini}
-      }
-      \arrayColumn[header=Exemples,width=28mm]{
-        \arrayLine{Primalité, \\Sudoku...}
-        \arrayLine{Langues\\naturelles}
-        \arrayLine[structure]{Langages de\\programmation}
-        \arrayLine[structure]{Identifiants,\\ nombres...}
-      }
+    \begin{tikzpicture}[2Darray, x=26mm, y=9mm, all cells/.style={draw=black!40}, all headers/.append style={rounded corners=3mm}]
+      \newrow[height=5mm, cell=header north]
+      \cell{Langage};
+      \cell{Automate};
+      \cell{Exemples};
+
+      \moverow
+      \cell{Récursivement\\ énumérable};
+      \cell{Machine\\de Turing};
+      \cell{Primalité, \\Sudoku...};
+      
+      \moverow
+      \cell{Contextuel};
+      \cell{Automate\\linéairement borné};
+      \cell{Langues\\naturelles};
+      
+      \moverow[cell={fill=alert!15}]
+      \cell{Algébrique};
+      \cell{Automate à pile\\non déterministe};
+      \cell{Langages de\\programmation};
+      
+      \moverow[cell={fill=example!15}]
+      \cell{Rationnel};
+      \cell{Automate fini};
+      \cell{Identifiants,\\ nombres...};
     \end{tikzpicture}
   }
   
   \onImage<2->[x=45mm,y=-17mm]{%
-    width=2.2cm,
+    width=27mm,
     title={Noam Chomsky},
     licenselogo={\ccbysa},
     license={{\href{https://creativecommons.org/licenses/by-sa/2.0/}{CC BY-SA-2.0}} -- Augusto Starita, 2015 (\href{https://commons.wikimedia.org/wiki/File:Noam_Chomsky_portrait_2015.jpg}{Wikimedia})},

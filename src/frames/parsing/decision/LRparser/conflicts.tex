@@ -5,14 +5,14 @@
 
 \begin{frame}{Conflits}
   
-  \on[text,top=-2mm]{
+  \on[text,top=-4mm]{
     \begin{itemize}
     \item Si l'automate à pile est déterministe, on a terminé
     \item Sinon, l'algorithme échoue sur un conflit
     \end{itemize}
   }
  
-  \onBlock[y=8mm]{Conflit par réduction/réduction}{
+  \onBlock[y=10mm]{Conflit par réduction/réduction}{
     \begin{itemize}
     \item Quelle réduction suivre en 1 ? 
     \end{itemize}
@@ -27,7 +27,7 @@
       \end{array}$}
   }
   
-  \on[y=7mm,x=30mm]{
+  \on[y=9mm,x=30mm]{
     \begin{tikzpicture}[pushdown, initial text=0, grid size=12mm]
       \state[alert, rectangle] (1) at (-1,1) {\scriptsize$1:
         \left\{\begin{array}{@{\,}r@{\,}c@{\,}l@{}}
@@ -59,7 +59,7 @@
     \end{tikzpicture}
   }
   
-  \onBlock[bottom=1mm]{Conflit par décalage/réduction}{
+  \onBlock[bottom=3mm]{Conflit par décalage/réduction}{
     \begin{itemize}
     \item Décaler ou réduire en 1 ? 
     \end{itemize}
@@ -73,7 +73,7 @@
       \end{array}$}
   }
  
-  \on[y=-27mm,x=30mm]{
+  \on[y=-25mm,x=30mm]{
     \begin{tikzpicture}[pushdown, initial text=0, grid size=12mm]
       \state[alert, rectangle] (1) at (2.0,1.2) {\scriptsize$1:
         \left\{\begin{array}{@{\,}r@{\,}c@{\,}l@{}}

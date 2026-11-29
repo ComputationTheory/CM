@@ -49,19 +49,19 @@
   
   \on[y=10mm, x=-45mm]{
     \begin{tikzpicture}[stack, size=8mm]
-      \cell[alert on=<1-6>]{\only<1-6>{$\blank$}}  \smhead[on=<{1,6}>, alert]
-      \cell[alert ob=<2-5>]{\onlyb<2-5>{$A$}}      \smhead[ob=<{2,5}>, alert]
-      \cell[alert ob=<3-4>]{\onlyb<3-4>{$A$}}      \smhead[ob=<{3,4}>, alert]
+      \oldcell[alert on=<1-6>]{\only<1-6>{$\blank$}}  \smhead[on=<{1,6}>, alert]
+      \oldcell[alert ob=<2-5>]{\onlyb<2-5>{$A$}}      \smhead[ob=<{2,5}>, alert]
+      \oldcell[alert ob=<3-4>]{\onlyb<3-4>{$A$}}      \smhead[ob=<{3,4}>, alert]
     \end{tikzpicture}
   }
 
   \on[y=15mm]{
     \begin{tikzpicture}[word, size=8mm]
-        \cell[alert on=<-1>]{$a$} \smhead[on=<1>, alert]
-        \cell[alert ob=<-2>]{$a$} \smhead[ob=<2>, alert]
-        \cell[alert ob=<-4>]{$b$} \smhead[ob=<3-4>, alert]
-        \cell[alert ob=<-5>]{$b$} \smhead[ob=<5>, alert]
-        \cell[open before, open after, open sides]{} \smheadb[ob=<6->, alert]
+        \oldcell[alert on=<-1>]{$a$} \smhead[on=<1>, alert]
+        \oldcell[alert ob=<-2>]{$a$} \smhead[ob=<2>, alert]
+        \oldcell[alert ob=<-4>]{$b$} \smhead[ob=<3-4>, alert]
+        \oldcell[alert ob=<-5>]{$b$} \smhead[ob=<5>, alert]
+        \oldcell[open before, open after, open sides]{} \smheadb[ob=<6->, alert]
     \end{tikzpicture}
   }
 

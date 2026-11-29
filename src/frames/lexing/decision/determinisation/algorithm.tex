@@ -100,45 +100,55 @@
       \path<6-> (h) edge[bend left ] node[swap] {$b$} (c);
     \end{tikzpicture}
   }
-  
-  \on<2->[bottom, x=.27\textwidth]{\footnotesize
-    \begin{tabular}{|l|l|l|}
-      \hline
-      &
-      \multicolumn{2}{c|}{\rule{0pt}{1em}\structure{\textbf{Entrées de $\Sigma$}}}\\
-      \hline
-      \rule{0pt}{1.1em}\structure{\textbf{\'Etats de $S$}} &
-      \multicolumn{1}{c|}{$\structure{a}$} &
-      \multicolumn{1}{c|}{$\structure{b}$} \\
-      \hline
-      \rule{0pt}{1em}$s_0=\{\example<2>{0},\example<2>{3},\structure<2>{4},\structure<2>{5}\}$ \hspace\fill\structure{i}  &
-      \onlyb<3>{\alert{?}}\only<4-> {$s_1=\{5, 2\}$} &
-      \onlyb<4> {\alert{?}}\only<5-> {$s_2=\{1,4,5\}$} \\
-      \uncover<4->{$s_1=\{5, 2\}$} &
-      \uncover<6->{$s_1=\{5, 2\}$} &
-      \uncover<6->{$s_3=\{1, 2\}$} \\
-      \uncover<5->{$s_2=\{\alert<5>{1},4,5\}$ \hspace\fill\structure{f}} &
-      \uncover<6->{$s_4=\{1,2,5\}$} &
-      \uncover<6->{$s_2=\{1,4,5\}$} \\
-      \uncover<6->{$s_3=\{1,2\}$ \hspace\fill\structure{f}} &
-      \uncover<6->{$s_5=\{1,5\}$} &
-      \uncover<6->{$s_6=\{1,2,4,5\}$} \\
-      \uncover<6->{$s_4=\{1,2,5\}$ \hspace\fill\structure{f}} &
-      \uncover<6->{$s_4=\{1,2,5\}$} &
-      \uncover<6->{$s_6=\{1,2,4,5\}$} \\
-      \uncover<6->{$s_5=\{1,5\}$ \hspace\fill\structure{f}} &
-      \uncover<6->{$s_4=\{1,2,5\}$} &
-      \uncover<6->{$s_7=\{4,5\}$} \\
-      \uncover<6->{$s_6=\{1,2,4,5\}$ \hspace\fill\structure{f}} &
-      \uncover<6->{$s_4=\{1,2,5\}$} &
-      \uncover<6->{$s_6=\{1,2,4,5\}$} \\
-      \uncover<6->{$s_7=\{4,5\}$} &
-      \uncover<6->{$s_1=\{5,2\}$} &
-      \uncover<6->{$s_2=\{1,4,5\}$} \\
-      \hline
-    \end{tabular}
-  }
+
+  \on<2->[bottom, x=.27\textwidth]{\scriptsize
+    \begin{tikzpicture}[2Darray, x=18mm, y=3.4mm, all cells/.style={draw=structure, inner ysep=-1mm}]
+      \newcolumn[cell={fill=structure!15, align=left}]
+      \newcolumn[repeat=2,cell={align=left}]
+      \newcolumn[width=4mm, cell={fill=structure!15}, repeat=2]
  
+      \cell[header north]{État de $S$};
+      \cell[header north]{$a$};
+      \cell[header north]{$b$};
+      \cell[header north]{I};
+      \cell[header north]{F};
+ 
+      \moverow
+      \cell{$s_0=\{\example<2>{0},\example<2>{3},\structure<2>{4},\structure<2>{5}\}$};
+      \cell{\onlyb<3>{\alert{?}}\only<4->{$s_1=\{5,2\}$}};
+      \cell{\onlyb<4>{\alert{?}}\only<5->{$s_2=\{1,4,5\}$}};
+      \cell{\cmark};
+      \cell{\xmark};
+      
+      \moverow
+      \uncover<4->{
+        \cell{$s_1=\{5,2\}$};
+        \cell{\only<6->{$s_1=\{5,2\}$}};
+        \cell{\only<6->{$s_3=\{1,2\}$}};
+        \cell{\xmark};
+        \cell{\xmark};
+      }
+ 
+      \moverow
+      \uncover<5->{
+        \cell{$s_2=\{\alert<5>{1},4,5\}$};
+        \cell{\only<6->{$s_4=\{1,2,5\}$}};
+        \cell{\only<6->{$s_2=\{1,4,5\}$}};
+        \cell{\xmark};
+        \cell{\cmark};
+      }
+ 
+      \uncover<6->{
+        \moverow
+        \arrayrow{{$s_3=\{1,2\}$},    {$s_5=\{1,5\}$},  {$s_6=\{1,2,4,5\}$},\xmark,\cmark}
+        \arrayrow{{$s_4=\{1,2,5\}$},  {$s_4=\{1,2,5\}$},{$s_6=\{1,2,4,5\}$},\xmark,\cmark}
+        \arrayrow{{$s_5=\{1,5\}$},    {$s_4=\{1,2,5\}$},{$s_7=\{4,5\}$},    \xmark,\cmark}
+        \arrayrow{{$s_6=\{1,2,4,5\}$},{$s_4=\{1,2,5\}$},{$s_6=\{1,2,4,5\}$},\xmark,\cmark}
+        \arrayrow{{$s_7=\{4,5\}$},    {$s_1=\{5,2\}$},  {$s_2=\{1,4,5\}$},  \xmark,\xmark}
+      }
+    \end{tikzpicture}
+  }
+  
 \end{frame}
 
 \endgroup

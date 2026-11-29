@@ -24,7 +24,7 @@
       }
     \end{algorithm}
   }
-
+ 
   \onBlock[top=-2mm, right=37mm]{Grammaire}{
     $\left\{\begin{array}{l}
     S \rightarrow \varepsilon\\
@@ -32,19 +32,19 @@
     S \rightarrow \hspace{.2mm}\alert{\langle}\hspace{.2mm}S\hspace{.2mm}\alert{\rangle}\hspace{.2mm}S\\
     \end{array}\right.$
   }
-
+ 
   \onExampleBlock<2-|handout>[y=5mm,right=37mm]{Exemple : $u = \{\{\}\langle\rangle\}$}{
     \begin{tikzpicture}[word, size=5mm]
-      \cell{$\{$}       \smhead[ob=<2>] 
-      \cell{$\{$}       \smhead[ob=<3>] 
-      \cell{$\}$}       \smhead[ob=<4>] 
-      \cell{$\langle$}  \smhead[ob=<5>] 
-      \cell{$\rangle$}  \smhead[ob=<6>] 
-      \cell{$\}$}       \smhead[ob=<7>] 
-      \cell{$\blank$} \smhead[ob=<8>] 
+      \oldcell{$\{$}       \smheadb[ob=<2>] 
+      \oldcell{$\{$}       \smhead[ob=<3>] 
+      \oldcell{$\}$}       \smhead[ob=<4>] 
+      \oldcell{$\langle$}  \smhead[ob=<5>] 
+      \oldcell{$\rangle$}  \smhead[ob=<6>] 
+      \oldcell{$\}$}       \smhead[ob=<7>] 
+      \oldcell{$\blank$}   \smhead[ob=<8>] 
     \end{tikzpicture}
   }
-
+ 
   \on<2->[y=-25mm, x=-.25\textwidth]{
     \begin{tikzpicture}[pushdown]
       \state[initial, initial text=$\text{empile}(\blank)$] (a) at (0,0) {0};
@@ -57,20 +57,20 @@
           \uncover<6-|handout>{\rangle &:& \text{dépile}(\rangle)}\\
         \end{array}$
       } (a);
-
+ 
       \uncover<8->{
         \state[accepting] (b) at (2,0) {1};
         \path (a) edge node {$\blank : \text{dépile}(\blank)$} (b);
       }
     \end{tikzpicture}
   }
-
+ 
   \onBlock<2->[y=-25mm, right=37mm]{Pile d'appels}{
     \begin{tikzpicture}[stack, x=2cm, y=5mm]
-      \cell{\only<2->{$\Decider(u)$}}
-      \cell{\only<2-8>{$\Trouver(u, \blank)$}}
-      \cell{\onlyb<3-7>{$\Trouver(u, \})$}}
-      \cell{\onlyb<4>{$\Trouver(u, \})$}\onlyb<6>{$\Trouver(u, \rangle)$}}
+      \oldcell{\only<2->{$\Decider(u)$}}
+      \oldcell{\only<2-8>{$\Trouver(u, \blank)$}}
+      \oldcell{\onlyb<3-7>{$\Trouver(u, \})$}}
+      \oldcell{\onlyb<4>{$\Trouver(u, \})$}\onlyb<6>{$\Trouver(u, \rangle)$}}
     \end{tikzpicture}
   }
 

@@ -35,13 +35,13 @@
 
   \onExampleBlock<2-|handout>[y=5mm,right=37mm]{Exemple : $u = \{\{\}\langle\rangle\}$}{
     \begin{tikzpicture}[word, size=5mm]
-      \cell{$\{$}       \smhead[ob=<2>] 
-      \cell{$\{$}       \smhead[ob=<3>] 
-      \cell{$\}$}       \smhead[ob=<4>] 
-      \cell{$\langle$}  \smhead[ob=<5>] 
-      \cell{$\rangle$}  \smhead[ob=<6>] 
-      \cell{$\}$}       \smhead[ob=<7>] 
-      \cell{$\diamond$} \smhead[ob=<8>] 
+      \oldcell{$\{$}       \smhead[ob=<2>] 
+      \oldcell{$\{$}       \smhead[ob=<3>] 
+      \oldcell{$\}$}       \smhead[ob=<4>] 
+      \oldcell{$\langle$}  \smhead[ob=<5>] 
+      \oldcell{$\rangle$}  \smhead[ob=<6>] 
+      \oldcell{$\}$}       \smhead[ob=<7>] 
+      \oldcell{$\diamond$} \smhead[ob=<8>] 
     \end{tikzpicture}
   }
 
@@ -67,10 +67,10 @@
 
   \onBlock<2->[y=-25mm, right=37mm]{Pile d'appels}{
     \begin{tikzpicture}[stack, x=2cm, y=5mm]
-      \cell{\only<2->{$\Decider(u)$}}
-      \cell{\only<2-8>{$\Trouver(u, \diamond)$}}
-      \cell{\onlyb<3-7>{$\Trouver(u, \})$}}
-      \cell{\onlyb<4>{$\Trouver(u, \})$}\onlyb<6>{$\Trouver(u, \rangle)$}}
+      \oldcell{\only<2->{$\Decider(u)$}}
+      \oldcell{\only<2-8>{$\Trouver(u, \diamond)$}}
+      \oldcell{\onlyb<3-7>{$\Trouver(u, \})$}}
+      \oldcell{\onlyb<4>{$\Trouver(u, \})$}\onlyb<6>{$\Trouver(u, \rangle)$}}
     \end{tikzpicture}
   }
 
