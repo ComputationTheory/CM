@@ -46,116 +46,115 @@
 
 
 \part{Langages et problèmes de décision}
- 
- 
+
+
 \section{Organisation du module}
  
 \subsection{Généralités}
-\input{languages/organization/generalities/organization}
+\input{courses/cec/introduction/organization}
  
 \section{De la crise des fondements à l'informatique moderne}
  
 \subsection{Contexte historique}
-\input{languages/history/antiquity/language}
-\input{languages/history/antiquity/writing}
-\input{languages/history/antiquity/bronze_age}
-\input{languages/history/antiquity/greece}
-\input{languages/history/antiquity/modern}
+\input{foundations/history/origins/language}
+\input{foundations/languages/definitions/conventions}
+\input{foundations/history/origins/writing}
+\input{foundations/history/origins/bronze_age}
+\input{foundations/history/origins/greece}
+\input{foundations/history/origins/modern}
  
 \subsection{La crise des fondements}
-\input{languages/history/foundations/cantor}
-\input{languages/history/foundations/barber}
-\input{languages/history/foundations/russel}
-\input{languages/history/foundations/proof_system}
-\input{languages/history/foundations/crisis}
-\input{languages/history/foundations/hilbert}
-\input{languages/history/decision_problem/entscheidungs}
+\input{foundations/history/crisis/cantor}
+\input{foundations/history/crisis/barber}
+\input{foundations/history/crisis/russell}
+\input{foundations/history/crisis/proof_system}
+\input{foundations/history/crisis/philosophy}
+\input{foundations/history/crisis/hilbert}
+
+\subsection{Le problème de la décision}
+\input{foundations/problems/decision/binary}
+\input{foundations/problems/decision/informal}
+\input{foundations/problems/decision/formal}
+\input{foundations/problems/expressiveness/description}
+\input{foundations/problems/expressiveness/structure}
+\input{foundations/problems/expressiveness/expressiveness}
+\input{foundations/problems/expressiveness/consequences}
+\input{foundations/history/crisis/entscheidungs}
  
 \subsection{Résolution de la crise}
-\input{languages/history/resolution/godel}
-\input{languages/history/resolution/church_turing}
-\input{languages/history/resolution/thesis}
+\input{foundations/history/resolution/godel}
+\input{foundations/history/resolution/church_turing}
+\input{foundations/history/resolution/thesis}
  
 \section{Langages et grammaires}
  
-\subsection{Le problème de la décision}
-\input{languages/history/antiquity/conventions}
-\input{languages/history/decision_problem/binary_problem}
-\input{languages/history/decision_problem/informal}
-\input{languages/history/decision_problem/formal}
-\input{languages/history/decision_problem/description}
-\input{languages/history/decision_problem/structure}
-\input{languages/history/decision_problem/expressiveness}
-\input{languages/history/decision_problem/consequences}
- 
 \subsection{Grammaires générales}
-\input{languages/chomsky/grammars/problem}
-\input{languages/chomsky/grammars/definition}
-\input{languages/chomsky/grammars/language}
-\input{languages/chomsky/grammars/graph}
+\input{foundations/chomsky/grammars/problem}
+\input{foundations/chomsky/grammars/definition}
+\input{foundations/chomsky/grammars/language}
+\input{foundations/chomsky/grammars/graph}
+ 
+\subsection{Grammaires rationnelles}
+\input{regular/languages/grammars/theorem}
+\input{regular/languages/grammars/degree}
+\input{regular/languages/grammars/linear}
+\input{regular/languages/grammars/equivalence}
+\input{regular/languages/grammars/transformation}
+\input{regular/languages/grammars/formalisms}
  
 \subsection{Restrictions sur les grammaires}
-\input{languages/chomsky/types/algebraic}
-\input{languages/chomsky/types/rational}
-\input{languages/chomsky/types/contextual}
-\input{languages/chomsky/types/example}
-
+\input{foundations/chomsky/types/algebraic}
+\input{foundations/chomsky/types/rational}
+\input{foundations/chomsky/types/contextual}
+\input{foundations/chomsky/types/example}
+ 
 \subsection{La hiérarchie de Chomsky}
-\input{languages/chomsky/hierarchy/grammars}
-\input{languages/chomsky/hierarchy/inclusion}
-\input{languages/chomsky/hierarchy/languages}
-\input{languages/chomsky/hierarchy/pumping}
+\input{foundations/chomsky/hierarchy/grammars}
+\input{foundations/chomsky/hierarchy/inclusion}
+\input{foundations/chomsky/hierarchy/languages}
+\input{foundations/chomsky/hierarchy/pumping}
+ 
+ 
  
 \section{Décision des langages rationnels}
-
-%\section{Expressivité des langages algébriques}
-% 
-%\subsection{Grammaires rationnelles}
-%\input{parsing/expressiveness/regular/theorem}
-%\input{parsing/expressiveness/regular/degree}
-%\input{parsing/expressiveness/regular/linear}
-%\input{parsing/expressiveness/regular/equivalence}
-%\input{parsing/expressiveness/regular/transformation}
-%\input{parsing/expressiveness/regular/formalisms}
-
-
+ 
 \subsection{Notion d'automate fini}
-\input{languages/automata/definition/decision}
-\input{lexing/automata/intuition/lexer}
-\input{languages/automata/definition/modelisation}
-\input{languages/automata/definition/configuration}
-\input{languages/automata/definition/action}
-\input{languages/automata/definition/language}
+\input{regular/automata/definitions/decision}
+\input{regular/automata/intuition/lexer}
+\input{regular/automata/definitions/modelisation}
+\input{regular/automata/definitions/configuration}
+\input{regular/automata/definitions/action}
+\input[recognizable]{regular/automata/definitions/language}
  
 \subsection{Automates complets et déterministes}
-\input{languages/automata/determinism/deterministic}
-\input{languages/automata/determinism/interpretation}
-\input{languages/automata/determinism/equivalence}
-\input{languages/automata/determinism/algorithm}
+\input{regular/algorithms/determinisation/deterministic_complete}
+\input{regular/algorithms/determinisation/ubiquity}
+\input{regular/algorithms/determinisation/equivalence}
+\input{regular/algorithms/determinisation/algorithm}
  
 \subsection{Expressivité des automates finis}
-\input{languages/automata/expressiveness/kleene}
-\input{languages/automata/expressiveness/formalisms}
+\input[class,stability]{regular/expressiveness/equivalence/kleene}
+\input{regular/expressiveness/equivalence/formalisms}
  
 \section{Décision des langages algébriques}
  
 \subsection{Notion d'automate à pile}
-\input{languages/pushdown/intuition/decision}
-\input{languages/pushdown/intuition/generalized}
-\input{languages/pushdown/intuition/recursion}
+\input{algebraic/automata/intuition/decision}
+\input{algebraic/automata/intuition/generalized}
+\input{algebraic/automata/intuition/recursion}
  
 \subsection{Formalisme}
-\input{languages/pushdown/definition/modelisation}
-\input{languages/pushdown/definition/configuration}
-\input{languages/pushdown/definition/action}
-\input{languages/pushdown/definition/language}
-\input{languages/pushdown/definition/example}
-\input{languages/pushdown/definition/equivalence}
+\input{algebraic/automata/definitions/modelisation}
+\input{algebraic/automata/definitions/configuration}
+\input{algebraic/automata/definitions/action}
+\input{algebraic/automata/definitions/language}
+\input{algebraic/automata/definitions/example}
+\input{algebraic/automata/definitions/equivalence}
  
 \subsection{Automates à pile déterministes}
-\input{languages/pushdown/determinism/deterministic}
-\input{languages/pushdown/determinism/determinisation}
-\input{languages/pushdown/determinism/nondeterministic}
+\input{algebraic/automata/determinism/deterministic}
+\input{algebraic/automata/determinism/determinisation}
+\input{algebraic/automata/determinism/nondeterministic}
  
  
 \part{Machines de Turing}
@@ -164,16 +163,16 @@
 \section{Notion de machine de Turing}
  
 \subsection{Le ruban de Turing}
-\input{turing_machine/introduction/intuition/decision}
-\input{turing_machine/introduction/intuition/ram}
-\input{turing_machine/introduction/intuition/tape_automaton}
-\input{turing_machine/introduction/intuition/busy_beaver}
+\input{turing_machine/model/intuition/decision}
+\input{turing_machine/model/intuition/ram}
+\input{turing_machine/model/intuition/tape_automaton}
+\input{turing_machine/model/intuition/busy_beaver}
  
 \subsection{Définition des machines de Turing}
-\input{turing_machine/introduction/definition/ndtm}
-\input{turing_machine/introduction/definition/configuration}
-\input{turing_machine/introduction/definition/action}
-\input{turing_machine/introduction/definition/execution}
+\input{turing_machine/model/definitions/ndtm}
+\input{turing_machine/model/definitions/configuration}
+\input{turing_machine/model/definitions/action}
+\input{turing_machine/model/definitions/execution}
  
 \section{Machines de Turing Déterministes}
  
@@ -202,17 +201,17 @@
 \input{turing_machine/deterministic/extensions/simulation}
  
 \subsection{Lien entre décidable et semi-décidable}
-\input{turing_machine/deterministic/decidable/closure}
+\input{turing_machine/deterministic/definitions/closure}
  
 \section{Machines de Turing Non-Déterministes}
  
 \subsection{Notion de non-déterminisme}
-\input{turing_machine/non_deterministic/definition/usages}
-\input{turing_machine/non_deterministic/definition/acceptation}
-\input{turing_machine/non_deterministic/definition/subset_sum}
-\input{turing_machine/non_deterministic/definition/subset_sum_TM}
-\input{turing_machine/non_deterministic/definition/generator}
-\input{turing_machine/non_deterministic/definition/equivalence}
+\input{turing_machine/non_deterministic/definitions/usages}
+\input{turing_machine/non_deterministic/definitions/acceptance}
+\input{turing_machine/non_deterministic/definitions/subset_sum}
+\input{turing_machine/non_deterministic/definitions/subset_sum_TM}
+\input{turing_machine/non_deterministic/definitions/generator}
+\input{turing_machine/non_deterministic/definitions/equivalence}
  
 \subsection{Complexité non-déterministe}
 \input{turing_machine/non_deterministic/complexity/complexity_tm}
@@ -230,13 +229,13 @@
 \section{Caractérisations des langages semi-décidables}
  
 \subsection{Problèmes d'existence d'une solution}
-\input{turing_machine/characterizations/solution/certificate}
-\input{turing_machine/characterizations/solution/examples_re}
-\input{turing_machine/characterizations/solution/formal}
-\input{turing_machine/characterizations/solution/verify_find}
-\input{turing_machine/characterizations/solution/find_verify}
-\input{turing_machine/characterizations/solution/np}
-\input{turing_machine/characterizations/solution/examples_np}
+\input{turing_machine/characterizations/certificates/certificate}
+\input{turing_machine/characterizations/certificates/examples_re}
+\input{turing_machine/characterizations/certificates/formal}
+\input{turing_machine/characterizations/certificates/verify_find}
+\input{turing_machine/characterizations/certificates/find_verify}
+\input{turing_machine/characterizations/certificates/np}
+\input{turing_machine/characterizations/certificates/examples_np}
  
 \subsection{Recherche ascendante par force brute}
 \input{turing_machine/characterizations/brute_force/decision}
@@ -249,7 +248,7 @@
 \subsection{Retour sur la hiérarchie de Chomsky}
 \input{turing_machine/characterizations/chomsky/pushdown}
 \input{turing_machine/characterizations/chomsky/linearbounded}
-\input{conclusion/conclusion/generalization/chomsky}
+\input{foundations/chomsky/hierarchy/chomsky}
 \input{turing_machine/characterizations/chomsky/decidability}
  
  
@@ -311,10 +310,10 @@
 \input{limits/computability/cartography/map}
  
 \subsection{La hiérarchie des degrés}
-\input{limits/computability/reductibility/relation}
-\input{limits/computability/reductibility/equivalence}
-\input{limits/computability/reductibility/recomplete}
-\input{limits/computability/reductibility/classes}
+\input{limits/computability/reducibility/relation}
+\input{limits/computability/reducibility/equivalence}
+\input{limits/computability/reducibility/recomplete}
+\input{limits/computability/reducibility/classes}
  
 \section{Limites de Complexité}
  
@@ -327,21 +326,23 @@
 \input{limits/complexity/reductions/npuniversal_to_bpcpi}
 \input{limits/complexity/reductions/sat}
 \input{limits/complexity/reductions/cook}
-\input{limits/complexity/cartography/3sat}
 \input{limits/complexity/reductions/cook_reckhow}
  
 \subsection{La carte de Karp}
-\input{limits/complexity/cartography/map} 
+\input{limits/complexity/cartography/3sat}
 \input{limits/complexity/cartography/grammar}
 \input{limits/complexity/cartography/superstring}
 \input{limits/complexity/cartography/coloring}
 \input{limits/complexity/cartography/scheduling}
 \input{limits/complexity/cartography/bdkey}
 \input{limits/complexity/cartography/mine}
+\input{limits/complexity/cartography/map} 
  
 \section{Conclusion}
-\input{languages/history/resolution/imitation}
-\input{languages/history/resolution/thinkingmachine}
+ 
+\subsection{Le jeu de l'imitation}
+\input{foundations/history/resolution/imitation}
+\input{foundations/history/resolution/thinkingmachine}
 
 \end{document}
  

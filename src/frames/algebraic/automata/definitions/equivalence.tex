@@ -1,0 +1,52 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\begin{frame}{Équivalence entre automates à pile et grammaires}
+
+  \onBlock[top=-2mm, left=.7\textwidth]{Théorème de Chomsky et Schützenberger}{
+    Un langage est \structure{algébrique} si et seulement s’il est reconnu par un \structure{automate à pile non déterministe}.
+  }
+
+  \onBlock[y=-5mm]{Preuve}{
+    \begin{enumerate}
+    \item\vspace{1mm} \structure{Des automates à pile aux grammaires algébriques}
+      \begin{itemize}
+      \item Construction admise
+      \end{itemize}
+    \item\vspace{2mm} \structure{Des grammaires algébriques aux automates à pile}\\
+      \begin{itemize}
+      \item Soit $G = \langle \Sigma, \Gamma, S, R\rangle$ une grammaire en forme normale de Chomsky.\\
+      \item Alors $\mathcal{L}(G)$ est reconnu sur pile vide par l'automate à pile :
+      \end{itemize}
+    \end{enumerate}
+  }
+  
+  \on[y=-28mm]{\footnotesize
+    \begin{tikzpicture}[pushdown]
+      \state[initial, accepting, initial text=$S$] (q) {};
+      \path (q) edge [loop right] node {
+        $\begin{array}{ll}
+          \smPAtrans{a}{A}{\varepsilon}  & \text{ pour } A\rightarrow a \\
+          \smPAtrans{\varepsilon}{A}{CB} & \text{ pour } A\rightarrow BC \\
+        \end{array}$
+      } (q);
+    \end{tikzpicture}
+  }
+
+  \onImage[top, x=.35\textwidth]{%
+    height=20mm,
+    title={Marcel-Paul Schützenberger},
+    licenselogo={\ccby},
+    license={{\href{https://creativecommons.org/licenses/by/2.0/}{CC BY-2.0}} -- Konrad Jacobs, 1972
+      (\href{https://commons.wikimedia.org/wiki/File:Sch\%C3\%BCtzenberger.jpeg?uselang=fr}{Wikimedia})},
+    img={Schutzenberger.jpeg}
+  }
+
+  \footnoteref{Chomsky, Schützenberger. \emph{The algebraic theory of context-free languages.} SLFM. (1959)}
+  
+\end{frame}
+
+\endgroup
+\endinput

@@ -1,0 +1,80 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\begin{frame}{Exemple : le langage $\{ a^n c b^n \mid n\in \mathbb{N} \}$}
+
+  \onExampleBlock[top,left=.4\textwidth]{Mot à reconnaître}{
+    \vspace{3mm}
+    \centering
+    \begin{tikzpicture}[word, x=5mm, y=5mm]
+      \cell[alert ob=<3->]{$a$}; \smhead[on=<-2>]
+      \cell[alert ob=<5->]{$c$}; \smhead[ob=<3-4>]
+      \cell[alert ob=<6->]{$b$}; \smhead[ob=<5>]
+    \end{tikzpicture}
+  }
+  
+  \onExampleBlock[anchor=north,left=.4\textwidth]{Automate à pile}{
+    \vspace{3mm}
+    \begin{tikzpicture}[pushdown]
+      \state[initial above, accepting, initial text={\alertb<1>{$S$}}] (q) {};
+      \path (q) edge [loop left] node {
+        $\begin{array}{r}
+          \alertb<3>{\smPAtrans{a}{A}{\varepsilon}} \\
+          \alertb<6>{\smPAtrans{b}{B}{\varepsilon}} \\
+          \alertb<5>{\smPAtrans{c}{S}{\varepsilon}} \\
+        \end{array}$
+      } (q);
+      \path (q) edge [loop right] node {
+        $\begin{array}{l}
+          \alertb<2>{\smPAtrans{\varepsilon}{S}{TA}} \\
+          \alertb<4>{\smPAtrans{\varepsilon}{T}{BS}} \\
+        \end{array}$
+      } (q);
+    \end{tikzpicture}
+  }
+
+  \on[bottom=7mm, x=-3mm]{
+    \vspace{3mm}
+    \begin{tikzpicture}[stack, x=7mm, y=7mm]
+      \cell[alert ob=<1>]{\oneof[$S$]{\on<2->{$T$}\on<4->{$B$}\on<6->{}}};
+      \cell              {\oneof[]{\on<2>{$A$}\on<4>{$S$}}};
+    \end{tikzpicture}
+  }
+
+  \onExampleBlock[top, right=.4\textwidth]{Grammaire}{
+    \vspace{3mm}
+    \centering
+    $\left\{\begin{array}{@{\,}r@{~\rightarrow~}l@{\,}}
+    S & \alertb<2>{AT} \mid \alertb<5>{c}\\
+    T & \alertb<4>{SB}\\
+    A & \alertb<3>{a}\\
+    B & \alertb<6>{b}\\
+    \end{array}\right.$
+  }
+  
+  \onExampleBlock[anchor=north,right=.4\textwidth]{Arbre de dérivation}{
+    \vspace{3mm}
+    \centering
+    \begin{tikzpicture}[tree, x=7mm,y=7mm, tree node internal/.append style={structure,}, tree node leave/.append style={example,},]
+      \tree{\alertb<1>{$S$}}{
+        \tree[on=<2->]{\alertb<2>{$A$}}{
+          \tree[on=<3->,yshift=-1]{\alertb<3>{$a$}}{}
+        }
+        \tree[on=<2->]{\alertb<2>{$T$}}{
+          \tree[on=<4->]{\alertb<4>{$S$}}{
+            \tree[on=<5->]{\alertb<5>{$c$}}{}
+          }
+          \tree[on=<4->]{\alertb<4>{$B$}}{
+            \tree[on=<6->]{\alertb<6>{$b$}}{}
+          }
+        }
+      }
+    \end{tikzpicture}
+  }
+
+\end{frame}
+
+\endgroup
+\endinput

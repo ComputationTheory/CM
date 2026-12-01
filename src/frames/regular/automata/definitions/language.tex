@@ -1,0 +1,60 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\begin{frame}{Langage reconnu par un AFN}
+
+  Soient $A=\langle \Sigma, Q, I, F, \rightarrow \rangle$ un AFN et $u \in \Sigma^\star$.
+  
+  \begin{block}{Définition -- langage reconnu (ou accepté)}
+    \begin{itemize}
+    \item\vspace{-1mm} $u$ est \structure{reconnu} par $A$ s'il mène d'une config. initiale à une config. finale
+      \vspace{-1mm}
+      $$\exists i\in I, \exists f\in F,~  \alert{\langle u, i \rangle \leadsto_A^\star \langle \varepsilon, f\rangle}$$
+    \item Le langage \structure{reconnu} par $A$ est l'ensemble des mots reconnus par $A$
+      \vspace{-1mm}
+      $$\alert{\mathcal{L}(A) \eqdef \left\{u \in \Sigma^\star \,\middle\mid\, \exists i\in I, \exists f\in F,  \langle u, i \rangle \leadsto_A^\star \langle \varepsilon, f\rangle\right\}}$$
+      \ifinputoption{recognizable}{
+      \item\vspace{-1mm} La classe des langages \structure{reconnaissables} par un AFN est notée $\alert{\textsc{rec}}$.
+      }
+    \end{itemize}
+  \end{block}
+  
+  \vspace{-1mm}
+  \begin{exampleblock}{Exemple}
+    Pour \example{$i=3$}, \example{$f=2$} et \example{$u=bbc$}, on a : 
+    \begin{enumerate}
+    \item\vspace{-.5mm} $\langle bbc, 3 \rangle \leadsto^\star \langle \varepsilon, 2 \rangle$
+    \item\vspace{-.5mm} $3 \in I$
+    \item\vspace{-.5mm} $2 \in F$
+    \end{enumerate}
+    Donc \example{$bbc \in \mathcal{L}(A)$}
+    \ifinputoption{recognizable}{
+      \begin{itemize}
+      \item\vspace{-.5mm} On a $\mathcal{L}(A) = (a^+ \mid b^+)c^\star$
+      \end{itemize}
+    }
+  \end{exampleblock}
+  
+  \on[bottom=2mm, x=.25\textwidth]{
+    \begin{tikzpicture}[automaton, grid size=15mm]
+      \state[initial]       (1) at (0,1) {$1$}; 
+      \state[accepting]     (2) at (1,1) {$2$}; 
+      \state[initial above] (3) at (0,0) {$3$}; 
+      \state                (4) at (1,0) {$4$}; 
+
+      \path (1) edge             node       {$a$}           (2);
+      \path (1) edge[loop above] node       {$a$}           (1);
+      \path (3) edge             node[swap] {$b$}           (4);
+      \path (3) edge[loop left ] node       {$b$}           (3);
+      \path (4) edge[loop right] node       {$b$}           (4);
+      \path (2) edge[loop above] node       {$c$}           (2);
+      \path (4) edge             node[swap] {$\varepsilon$} (2);
+    \end{tikzpicture}
+  }
+  
+\end{frame}
+
+\endgroup
+\endinput

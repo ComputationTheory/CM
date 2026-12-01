@@ -25,29 +25,24 @@
   }
 
   \onExampleBlock[y=-7mm, anchor=north]{Exemple : $S = \{ \textsc{tagcg}, \textsc{gcgat}, \textsc{acagt}, \textsc{agtag} \}, \ell = 11$}{
-
-    \begin{center}
-      \begin{tikzpicture}[word, size=7mm]
-        \oldcell{\textsc{a}} \smsave{c1}
-        \oldcell{\textsc{c}} 
-        \oldcell{\textsc{a}} \smsave{c2}
-        \oldcell{\textsc{g}} 
-        \oldcell{\textsc{t}} \smsave{c3}
-        \oldcell{\textsc{a}} 
-        \oldcell{\textsc{g}} \smsave{c4}
-        \oldcell{\textsc{c}} 
-        \oldcell{\textsc{g}} \smsave{c5}
-        \oldcell{\textsc{a}} 
-        \oldcell{\textsc{t}} \smsave{c6}
-
-        \draw [decorate, decoration={brace, amplitude=4pt        }] ([yshift= 0.5mm]c1.north west) -- ([yshift= 0.5mm]c3.north east) node[midway,yshift= 4mm]{\textsc{acagt}};
-        \draw [decorate, decoration={brace, amplitude=4pt        }] ([yshift= 0.5mm]c4.north west) -- ([yshift= 0.5mm]c6.north east) node[midway,yshift= 4mm]{\textsc{gcgat}};
-        \draw [decorate, decoration={brace, amplitude=4pt, mirror}] ([yshift=-0.5mm]c2.south west) -- ([yshift=-0.5mm]c4.south east) node[midway,yshift=-4mm]{\textsc{agtag}};
-        \draw [decorate, decoration={brace, amplitude=4pt, mirror}] ([yshift=-1.5mm]c3.south west) -- ([yshift=-1.5mm]c5.south east) node[midway,yshift=-3mm]{\textsc{tagcg}};
-
-        
-      \end{tikzpicture}
-    \end{center}
+    \centering
+    \begin{tikzpicture}[word, size=7mm]
+      \cell (c1) {\textsc{a}};
+      \cell      {\textsc{c}};
+      \cell (c2) {\textsc{a}};
+      \cell      {\textsc{g}};
+      \cell (c3) {\textsc{t}};
+      \cell      {\textsc{a}};
+      \cell (c4) {\textsc{g}};
+      \cell      {\textsc{c}};
+      \cell (c5) {\textsc{g}};
+      \cell      {\textsc{a}};
+      \cell (c6) {\textsc{t}};
+      \draw[decorate, decoration={brace, amplitude=4pt        }] ([yshift= 0.5mm]c1.north west) -- ([yshift= 0.5mm]c3.north east) node[midway,yshift= 4mm]{\textsc{acagt}};
+      \draw[decorate, decoration={brace, amplitude=4pt        }] ([yshift= 0.5mm]c4.north west) -- ([yshift= 0.5mm]c6.north east) node[midway,yshift= 4mm]{\textsc{gcgat}};
+      \draw[decorate, decoration={brace, amplitude=4pt, mirror}] ([yshift=-0.5mm]c2.south west) -- ([yshift=-0.5mm]c4.south east) node[midway,yshift=-4mm]{\textsc{agtag}};
+      \draw[decorate, decoration={brace, amplitude=4pt, mirror}] ([yshift=-1.5mm]c3.south west) -- ([yshift=-1.5mm]c5.south east) node[midway,yshift=-3mm]{\textsc{tagcg}};
+    \end{tikzpicture}
   }
 
   \footnoteref{J. Gallant, D. Maier, J. Storer. \emph{On finding minimal length superstrings}. JCSS (1980)}
