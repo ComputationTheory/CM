@@ -32,9 +32,14 @@ HANDOUT_BUILDDIR := $(COURSE_BUILDDIR)/handout
 COURSE_DOCSDIR := $(DOCSDIR)/$(COURSE)
 HANDOUT_DOCSDIR := $(COURSE_DOCSDIR)/handout
 
-PDFLATEX ?= pdflatex
+PDFLATEX ?= python3 latex-libs/texlog.py pdflatex
 _PASSES  := 2
 PDFLATEX_FLAGS := -halt-on-error -interaction=nonstopmode
+
+# TeX output formatting
+#export max_print_line  := 1000
+#export error_line      := 254
+#export half_error_line := 238
 
 ifeq ($(OS),Windows_NT)
   PATHSEP := ;
