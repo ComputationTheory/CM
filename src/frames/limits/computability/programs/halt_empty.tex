@@ -23,11 +23,12 @@
     $
     f : \left\{\begin{array}{@{~}r@{~~}c@{~~}l@{~}}
     \mathcal{I}\left(\textsc{Halt}\right) & \rightarrow & \mathcal{I}\left(\textsc{Halt-}\varepsilon\right)\\
-    \langle P, u \rangle &\mapsto& P', \text{ où : }~ \begin{algorithm}[H]
-      \Structure{\lFun{$P'(x) : \mathbb{B}$}{
-        \Return $P(u)$;
-      }}
-    \end{algorithm}
+    \langle P, u \rangle &\mapsto& P', \text{ où : }~
+    \Structure{
+      \lFun{~$P'(x) : \mathbb{B}$~}{
+        \Return~$P(u)$;
+      }
+    }
     \end{array}\right.
     $
 

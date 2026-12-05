@@ -5,9 +5,11 @@
 
 \begin{frame}{Règles structurelles}
 
-  Les \structure{règles structurelles} permettent d'organiser la preuve.
-
-  \begin{block}{Trivialité}
+  \on[text,top=-2mm]{
+    Les \structure{règles structurelles} permettent d'organiser la preuve.
+  }
+  
+  \onBlock[top]{Trivialité}{
     \begin{itemize}
     \item Une preuve est terminée quand son objectif fait partie des faits établis. 
     \item On \structure{peut} écrire \Trivial pour le signaler, mais ça ne change pas l'état. 
@@ -19,10 +21,9 @@
       \Trivial.
       \tcp*[r]{$\Gamma,~\theta~\vdash~\theta$}
     \end{algorithm}
-  \end{block}
+  }
   
-  \vspace{-2mm}
-  \begin{block}{Démontrer un résultat intermédiaire -- La coupure}
+  \onBlock[bottom=-2mm]{Démontrer un résultat intermédiaire -- La coupure}{
     \begin{itemize}
     \item On découpe la preuve en deux parties plus simples : 
       \begin{itemize}
@@ -42,7 +43,7 @@
       \tcp*[h]{Démonstration de $\theta$, en utilisant $\varphi$}
       \tcp*[r]{$\Gamma,~\varphi,~\theta~\vdash~\theta\,$}
     \end{algorithm}
-  \end{block}
+  }
 
 \end{frame}
 

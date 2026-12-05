@@ -5,7 +5,7 @@
 
 \begin{frame}{Lien entre langages droits}
 
-  \onExampleBlock[bottom, left=.55\textwidth]{Exemple}{
+  \onExampleBlock[bottom, left=.8\textwidth]{Exemple}{
     Pour $i \in \{0, 1, 2, 3\}$, on pose $L_i = \mathcal{L}_{A}(q_i)$
     $$
     \left\{
@@ -18,6 +18,7 @@
     \right.
     $$
   }
+
   \onBlock[top=-5mm]{Analyse -- Système d'équations rationnelles}{
     Soient $A=\langle \Sigma, Q, I, F, \rightarrow \rangle$ un AFN, $a\in \Sigma \cup \{\varepsilon\}$, $u\in \Sigma^\star$, et $q\in Q$. On a :
     {\small
@@ -29,7 +30,10 @@
       \end{array}$$
     }
     De plus, $\varepsilon \in \mathcal{L}_A(q)$ si $q \in F$. Ainsi, pour tout $q$ :
-      $$\alert{\mathcal{L}_{A}(q) = \bigcup_{q \xrightarrow{b} q'} \{b\} \cdot \mathcal{L}_{A}(q') \quad\cup \left\{\begin{array}{@{\,}cl}\{\varepsilon\}&\text{si }q \in F\\\emptyset&\text{sinon}\end{array}\right.}$$
+    $$\alert{\mathcal{L}_{A}(q) = \bigcup_{q \xrightarrow{b} q'} \{b\} \cdot \mathcal{L}_{A}(q') \quad\cup
+      \left\{\begin{array}{@{\,}cl}\{\varepsilon\}
+      & \text{si }q \in F\\\emptyset&\text{sinon}
+      \end{array}\right.}$$
   }
 
   \on[bottom, x=45mm]{
@@ -38,7 +42,7 @@
       \state            (q1) at (0,1)  {$q_1$};
       \state[accepting] (q2) at (0,0)  {$q_2$}; 
       \state            (q3) at (1,1)  {$q_3$}; 
-
+ 
       \path[structure] (q0) edge             node[swap] {$a$} (q1);
       \path            (q1) edge             node[swap] {$b$} (q2);
       \path            (q2) edge             node[swap] {$\varepsilon$} (q3);

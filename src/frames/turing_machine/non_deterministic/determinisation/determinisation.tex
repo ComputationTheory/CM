@@ -12,14 +12,14 @@
   \onBlock[top=-5mm]{Théorème -- Équivalence entre MTND et MTD}{
     Un langage est reconnaissable ssi il est semi-décidable.
   }
-
+ 
   \onBlock[anchor=north, y=27mm]{Démonstration}{
     Le sens MTD $\Rightarrow$ MTND est trivial par inclusion.
-
+ 
     Soit $M = \langle \Sigma, \Gamma, \blank, Q, q_0, F, \rightarrow \rangle$ une MTND.\\
     On construit une MTD $M_D$ qui semi-décide $\mathcal{L}(M)$.
   }
-
+ 
   \ob<2>[text, anchor=north, y=5mm]{    
     \begin{itemize}
     \item On considère l'arbre d'exécutions pour un mot $u$
@@ -43,15 +43,15 @@
       \end{itemize}
     \end{itemize}
   }
-
-  \onExampleBlock<2->[top=-4mm, right=10mm]{Exemple}{}
+ 
+  \onExampleBlock<2->[top=-4mm, right=15mm]{Exemple}{}
   
   \on<2->[x=40mm,y=20mm] {
     \begin{tikzpicture}[turingMachine, draw=example, text=example, x=15mm]
       \state[accepting]     (2) at (0,0) {$2$}; 
       \state[initial above] (0) at (1,0) {$0$}; 
       \state                (1) at (2,0) {$1$}; 
-
+ 
       \path (0) edge[bend left=5mm] node       {$\smTMtransR{a}{a}$} (1);
       \path (1) edge[bend left=5mm] node       {$\smTMtransL{a}{a}$} (0);
       \path (0) edge                node[swap] {$\smTMtransR{a}{a}$} (2);
@@ -71,7 +71,7 @@
       }
     \end{tikzpicture}
   }
-
+ 
   \on<3->[anchor=north, y=2mm]{
     \begin{algorithm}[H]\small
       \Fun{$\Deterministe(u \in \Sigma^\star) \in \mathbb{B}$}{
@@ -91,7 +91,7 @@
       }
     \end{algorithm}
   }
-
+ 
   \ob<4->[bottom=5mm, width=30mm, x=40mm, anchor=mid]{
     $c=\only<5-6>{\langle \varepsilon, 0, aa \rangle}\onlyb<7-8>{\langle a, 1, a \rangle}\onlyb<9->{\langle a, 2, a \rangle}$
   }

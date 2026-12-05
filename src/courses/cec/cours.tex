@@ -1,7 +1,7 @@
 % SPDX-License-Identifier: CC-BY-SA-4.0
 % Author: Matthieu Perrin
 
-\documentclass[9pt]{beamer}
+\documentclass[9pt,usepdftitle=false]{beamer}
 \mode<beamer>{\PassOptionsToPackage{sectionpage}{beamerthemeNantes}}
 \usetheme{Nantes}
 
@@ -10,7 +10,7 @@
 
 \title[Calculabilité et Complexité]{Calculabilité et Complexité}
 
-\author[Matthieu Perrin]{
+\author[Matthieu \textsc{Perrin}]{
   \structure{Matthieu \textsc{Perrin}}\\[2mm]
   Nantes Université\\
   Laboratoire des Sciences du Numérique de Nantes \\
@@ -26,8 +26,8 @@
 
 
 \hypersetup{
-  pdftitle  = {\insertshorttitle},
-  pdfauthor = {\insertshortauthor},
+  pdftitle  = {Calculabilité et Complexité},
+  pdfauthor = {Matthieu Perrin},
   pdfsubject  = {Cours de L3 sur les limites de l'algorithmique en calculabilité et en complexité},
   pdfkeywords = {machines de Turing, décidabilité, semi-décidabilité, calculabilité, complexité, P versus NP}
 }
@@ -70,7 +70,7 @@
 \input{foundations/history/crisis/proof_system}
 \input{foundations/history/crisis/philosophy}
 \input{foundations/history/crisis/hilbert}
-
+ 
 \subsection{Le problème de la décision}
 \input{foundations/problems/decision/binary}
 \input{foundations/problems/decision/informal}
@@ -85,7 +85,7 @@
 \input{foundations/history/resolution/godel}
 \input{foundations/history/resolution/church_turing}
 \input{foundations/history/resolution/thesis}
- 
+
 \section{Langages et grammaires}
  
 \subsection{Grammaires générales}
@@ -113,8 +113,6 @@
 \input{foundations/chomsky/hierarchy/inclusion}
 \input{foundations/chomsky/hierarchy/languages}
 \input{foundations/chomsky/hierarchy/pumping}
- 
- 
  
 \section{Décision des langages rationnels}
  
@@ -156,7 +154,7 @@
 \input{algebraic/automata/determinism/determinisation}
 \input{algebraic/automata/determinism/nondeterministic}
  
- 
+
 \part{Machines de Turing}
  
  
@@ -199,12 +197,12 @@
 \input{turing_machine/deterministic/extensions/addition}
 \input{turing_machine/deterministic/extensions/compression}
 \input{turing_machine/deterministic/extensions/simulation}
- 
+
 \subsection{Lien entre décidable et semi-décidable}
 \input{turing_machine/deterministic/definitions/closure}
- 
+
 \section{Machines de Turing Non-Déterministes}
- 
+
 \subsection{Notion de non-déterminisme}
 \input{turing_machine/non_deterministic/definitions/usages}
 \input{turing_machine/non_deterministic/definitions/acceptance}
@@ -225,9 +223,9 @@
 \input{turing_machine/non_deterministic/determinisation/classes}
 \input{turing_machine/non_deterministic/determinisation/complexity}
 \input{turing_machine/non_deterministic/determinisation/p_vs_np}
- 
+
 \section{Caractérisations des langages semi-décidables}
- 
+
 \subsection{Problèmes d'existence d'une solution}
 \input{turing_machine/characterizations/certificates/certificate}
 \input{turing_machine/characterizations/certificates/examples_re}
@@ -236,7 +234,7 @@
 \input{turing_machine/characterizations/certificates/find_verify}
 \input{turing_machine/characterizations/certificates/np}
 \input{turing_machine/characterizations/certificates/examples_np}
- 
+
 \subsection{Recherche ascendante par force brute}
 \input{turing_machine/characterizations/brute_force/decision}
 \input{turing_machine/characterizations/brute_force/brute_force}
@@ -264,16 +262,16 @@
 \input{limits/universality/semidecidable/universal}
 \input{limits/universality/semidecidable/mtu}
 \input{limits/universality/semidecidable/programming}
- 
+
 \subsection{Indécidabilité du langage universel}
 \input{limits/universality/undecidable/halting_problem}
 \input{limits/universality/undecidable/perfect_odd}
 \input{limits/universality/undecidable/strachey}
 \input{limits/universality/undecidable/classical_proof}
 \input{limits/universality/undecidable/meaning}
- 
+
 \section{Limites à la Calculabilité}
- 
+
 \subsection{Preuves par réduction}
 \input{limits/computability/reductions/entscheidungsproblem}
 \input{limits/computability/reductions/incomplete}
@@ -300,7 +298,7 @@
 \input{limits/computability/pcp/pcpi_to_pcp}
 \input{limits/computability/pcp/ambiguity}
 \input{limits/computability/pcp/pcp_to_ambiguity}
- 
+
 \subsection{La carte de Post}
 \input{limits/computability/cartography/totality}
 \input{limits/computability/cartography/mortal}
@@ -314,7 +312,7 @@
 \input{limits/computability/reducibility/equivalence}
 \input{limits/computability/reducibility/recomplete}
 \input{limits/computability/reducibility/classes}
- 
+
 \section{Limites de Complexité}
  
 \subsection{Les ombres d'Hartmanis}
@@ -327,7 +325,7 @@
 \input{limits/complexity/reductions/sat}
 \input{limits/complexity/reductions/cook}
 \input{limits/complexity/reductions/cook_reckhow}
- 
+
 \subsection{La carte de Karp}
 \input{limits/complexity/cartography/3sat}
 \input{limits/complexity/cartography/grammar}

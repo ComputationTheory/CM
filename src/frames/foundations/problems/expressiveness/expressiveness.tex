@@ -7,35 +7,34 @@
 
 \begin{frame}{Expressivité des formalismes}
 
-  On veut un formalisme $\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle$ où tout langage est représentable :
+  \on[text, top=-2mm]{
+    On veut un formalisme $\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle$ où tout langage est représentable :
+    \vspace{-2mm}
+    $$\alert{\forall \PROBLEM \in \textsc{lang},~ \exists u \in \mathcal{L},~ \PROBLEM = \llbracket u \rrbracket}$$
+  }
 
-  \vspace{-2mm}
-  $$\alert{\forall \PROBLEM \in \textsc{lang},~ \exists u \in \mathcal{L},~ \PROBLEM = \llbracket u \rrbracket}$$
-  
-  \begin{block}{Théorème -- Corollaire du théorème de Cantor}
+  \onBlock[top=5mm]{Théorème -- Corollaire du théorème de Cantor}{
     Il n'existe pas de formalisme $\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle$
     où $\llbracket \cdot \rrbracket$ est surjective sur \textsc{lang}.
-  \end{block}
+  }
 
-  \vspace{-1mm}
-  \begin{alertblock}{Démonstration}
+  \onAlertBlock{Démonstration}{
     \begin{itemize}
     \item Supposons (par contradiction) qu'il existe un tel $\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle$.
     \item Posons $E = \{ x \in \mathcal{L} \mid x \notin \llbracket x \rrbracket\}$.
     \item Par surjectivité, il existe $y \in \mathcal{L}$ tel que $E = \llbracket y \rrbracket$.
     \item A-t-on $y \in \llbracket y \rrbracket$ ?
     \end{itemize}
-  \end{alertblock}
+  }
 
-  \vspace{-1mm}
-  \begin{block}{Remarques}
+  \onBlock[bottom=-1mm]{Remarques}{
     C'est encore le paradoxe du barbier, avec :
     \begin{itemize}
     \item La relation $x \bowtie y \eqdef x \in \llbracket y \rrbracket$ joue le rôle de ``est rasé par''.
     \item $y$ joue le rôle du barbier.
     \end{itemize}
     $\mathcal{L}$ est \structure{dénombrable} et $\textsc{lang}$ est \structure{indénombrable}.
-  \end{block}
+  }
   
 \end{frame}
 

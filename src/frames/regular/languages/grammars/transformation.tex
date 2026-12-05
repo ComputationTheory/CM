@@ -5,22 +5,24 @@
 
 \begin{frame}{Grammaires pour les langages rationnels}
 
-  Un langage $L$ est rationnel ssi $L$ est engendré par une grammaire :\\
-  \vspace{2mm}
-  \begin{minipage}{.5\textwidth}
-    \begin{itemize}
-    \item linéaire à gauche
-    \item rationnelle à gauche 
-    \end{itemize}
-  \end{minipage}%
-  \begin{minipage}{.5\textwidth}
-    \begin{itemize}
-    \item linéaire à droite 
-    \item rationnelle à droite 
-    \end{itemize}
-  \end{minipage}
-  
-  \begin{block}{De linéaire à droite à rationnelle à droite}
+  \on[text, top=-1mm]{
+    Un langage $L$ est rationnel ssi $L$ est engendré par une grammaire :\\
+    \vspace{2mm}
+    \begin{minipage}{.5\textwidth}
+      \begin{itemize}
+      \item linéaire à gauche
+      \item rationnelle à gauche 
+      \end{itemize}
+    \end{minipage}%
+    \begin{minipage}{.5\textwidth}
+      \begin{itemize}
+      \item linéaire à droite 
+      \item rationnelle à droite 
+      \end{itemize}
+    \end{minipage}
+  }
+
+  \onBlock[y=9mm]{De linéaire à droite à rationnelle à droite}{
     \begin{itemize}
     \item Transformation des règles similaire à la forme normale de Chomsky
     \end{itemize}
@@ -42,24 +44,28 @@
       B & bA
       \end{array}\right.
     }$$
-  \end{block}
+  }
 
-  \begin{block}{De rationnelle à gauche à rationnelle à droite}
+  \onBlock[bottom]{De rationnelle à gauche à rationnelle à droite}{
     \begin{itemize}
     \item On passe par le miroir : $\mathcal{L}(G)^{\textsc{r}} = \mathcal{L}(\langle \Sigma, \Gamma, S, \{ \langle g, d^{\textsc{r}} \rangle \mid g \rightarrow d\} \rangle)$.
     \end{itemize}
     
     \footnotesize $$\example{
-      \left\{\begin{array}{@{\,}r@{~\rightarrow~}l@{\,\mid\,}l@{\,}}
+      \left\{\begin{array}{@{\,}r@{~\rightarrow~}l@{\,}}
       S & Aa\\
-      A & Aa & Bb\\
-      B & Bb & \varepsilon
+      A & Aa\\
+      A & Bb\\
+      B & Bb\\
+      B & \varepsilon
       \end{array}\right.
       ~\xRightarrow{\textsc{r}}~
-      \left\{\begin{array}{@{\,}r@{~\rightarrow~}l@{\,\mid\,}l@{\,}}
+      \left\{\begin{array}{@{\,}r@{~\rightarrow~}l@{\,}}
       S & aA\\
-      A & aA & bB\\
-      B & bB & \varepsilon
+      A & aA\\
+      A & bB\\
+      B & bB\\
+      B & \varepsilon
       \end{array}\right.
       ~\Rightarrow~
       \begin{tikzpicture}[automaton, baseline=(c)]
@@ -82,13 +88,15 @@
         \path (B) edge[loop right] node {$b$} (B);
       \end{tikzpicture}
       ~\Rightarrow~
-      \left\{\begin{array}{@{\,}r@{~\rightarrow~}l@{\,\mid\,}l@{\,}}
-      B & bB & bA\\
-      A & aA & aS\\
+      \left\{\begin{array}{@{\,}r@{~\rightarrow~}l@{\,}}
+      B & bB\\
+      B & bA\\
+      A & aA\\
+      A & aS\\
       S & \varepsilon
       \end{array}\right.
     }$$
-  \end{block}
+  }
   
 \end{frame}
 

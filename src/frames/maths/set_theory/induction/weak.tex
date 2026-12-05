@@ -5,18 +5,14 @@
 
 \begin{frame}{Récurrence simple}
 
-  \begin{block}{Principe de la récurrence simple.}
-    
+  \onBlock[top=-4mm]{Principe de la récurrence simple}{
     Soit $P$ un prédicat s'appliquant sur tous les nombres entiers. On a : 
 
     $$\structure{(\alert{P(0)} \land \alert{\forall k\in \mathbb{N}, P(k) \Rightarrow P(k+1)}) \Rightarrow \alert{\forall n\in \mathbb{N}, P(n)}}$$
-  \end{block}
+  }
 
-  \pause
-
-
-  \begin{exampleblock}{Exemple :} 
-    considérons le prédicat $\example{\displaystyle P(n) \eqdef \sum_{i = 1}^n i = \frac{n(n+1)}{2}}$.\\
+  \onExampleBlock<2->[bottom=-1mm]{Exemple :}{
+    considérons le prédicat : $\example{\displaystyle P(n) \eqdef \sum_{i = 1}^n i = \frac{n(n+1)}{2}}$.\\
 
     \begin{description}
     \item[\example{Initialisation :}] Montrons \alert{$P(0)$}.
@@ -39,7 +35,7 @@
       }
     \item[\example{Conclusion :}] Donc par récurrence simple, on a bien $\alert{\forall n\in \mathbb{N}, P(n)}$
     \end{description}
-  \end{exampleblock}
+  }
   
 \end{frame}
 

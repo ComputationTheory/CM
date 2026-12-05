@@ -15,11 +15,11 @@
 
 \newcommand<>\cellBot[1]{%
   \uncover#2{%
-  \smsave{x}%
-  \begin{scope}[background]%
-    \node[fill=alert!30, fit=(x.south west)(x.east), inner sep=0pt] {};%
-    \node[fit=(x.south west)(x.east), anchor=mid] {\alert{#1}};%
-  \end{scope}%
+    \smsave{x}%
+    \begin{scope}[background]%
+      \node[fill=alert!30, fit=(x.south west)(x.east), inner sep=0pt] {};%
+      \node[fit=(x.south west)(x.east), anchor=mid] {\alert{#1}};%
+    \end{scope}%
   }
 }
 
@@ -48,36 +48,30 @@
   }
 
   \on<2>[y=-18mm, x=-27mm]{\footnotesize
-    \begin{tikzpicture}[tape, size=3.5mm]
-      \node{$1 :$};
-      \oldcell{}
-      \oldcell{}
-      \oldcell[structure]{$a$}
-      \oldcell[structure]{$b$}
-      \oldcell[structure]{$b$}
-      \oldcell[structure]{$a$} 
-      \oldcell[structure]{$b$} \smhead[structure]
-      \oldcell[structure]{$a$}
-      \oldcell[structure]{$b$}
-      \oldcell{}
-      \oldcell{}
+    \begin{tikzpicture}[tape={1:}, size=4.5mm]
+      \cell{};
+      \cell[structure]{$a$}; 
+      \cell[structure]{$b$}; 
+      \cell[structure]{$b$}; 
+      \cell[structure]{$a$}; 
+      \cell[structure]{$b$}; \smhead[structure]
+      \cell[structure]{$a$}; 
+      \cell[structure]{$b$}; 
+      \cell{}; 
     \end{tikzpicture}
   }
 
   \on<2>[y=-18mm, x=27mm]{\footnotesize
-    \begin{tikzpicture}[tape, size=3.5mm]
-      \node{$2 :$};
-      \oldcell{}
-      \oldcell{}
-      \oldcell[alert]{$b$}
-      \oldcell[alert]{$a$}
-      \oldcell[alert]{$a$}
-      \oldcell[alert]{$a$} \smhead[alert]
-      \oldcell[alert]{$a$}
-      \oldcell[alert]{$b$}
-      \oldcell[alert]{$b$}
-      \oldcell{}
-      \oldcell{}
+    \begin{tikzpicture}[tape={2:}, size=4.5mm]
+      \cell{}; 
+      \cell[alert]{$b$}; 
+      \cell[alert]{$a$}; 
+      \cell[alert]{$a$}; 
+      \cell[alert]{$a$}; \smhead[alert]
+      \cell[alert]{$a$}; 
+      \cell[alert]{$b$}; 
+      \cell[alert]{$b$}; 
+      \cell{}; 
     \end{tikzpicture}
   }
 

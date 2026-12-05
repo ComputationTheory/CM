@@ -106,38 +106,38 @@
     \end{minipage}
   }
 
-  \obExampleBlock<8-11>[right=.5\textwidth, y=-5mm, anchor=base]{Exemple : pour $N=2$, $u=aabb$}{
-    \begin{tikzpicture}[2Darray, x=11mm, y=5mm, all cells/.style={draw=structure!30}]
-      \footnotesize
-
+  \obExampleBlock<8-11>[y=-5mm, anchor=base, x=55mm]{Exemple : pour $N=2$, $u=aabb$}{
+    \begin{tikzpicture}[2Darray, x=11mm, y=5mm, every cell/.style={draw=structure!30, inner xsep=0pt}]
+      \scriptsize
+ 
       \cell[selected=<9-10>] {\only<-10>{$aabb        \!\cdot\! \varepsilon \!\cdot\! \varepsilon$}};
       \cell[selected=<10>]   {\only<-10>{$aab         \!\cdot\! b           \!\cdot\! \varepsilon$}};
       \cell[selected=<10>]   {\only<-10>{$aa          \!\cdot\! bb          \!\cdot\! \varepsilon$}};
       \cell[selected=<10>]   {\only<-10>{$a           \!\cdot\! abb         \!\cdot\! \varepsilon$}};
       \cell[selected=<10>]   {\only<-10>{$\varepsilon \!\cdot\! aabb        \!\cdot\! \varepsilon$}};
-
+ 
       \moverow
       \cell[selected=<9-10>] {\only<-10>{$aab         \!\cdot\! \varepsilon \!\cdot\! b$}};
       \cell[selected=<10>]   {\only<-10>{$aa          \!\cdot\! b           \!\cdot\! b$}};
       \cell[selected=<10>]   {\only<-10>{$a           \!\cdot\! ab          \!\cdot\! b$}};
       \cell[selected=<10>]   {\only<-10>{$\varepsilon \!\cdot\! aab         \!\cdot\! b$}};
-
+ 
       \moverow
       \cell[selected=<9>]    {\only<-9> {$aa          \!\cdot\! \varepsilon \!\cdot\! bb$}};
       \cell[selected=<11>]   {\only<-11>{$a           \!\cdot\! a           \!\cdot\! bb$}};
       \cell[selected=<11>]   {\only<-11>{$\varepsilon \!\cdot\! aa          \!\cdot\! bb$}};
-
+ 
       \moverow
       \cell[selected=<9>]    {\only<-9> {$a           \!\cdot\! \varepsilon \!\cdot\! abb$}};
       \cell[selected=<11>]   {\only<-11>{$\varepsilon \!\cdot\! a           \!\cdot\! abb$}};
-
+ 
       \moverow
       \cell[selected=<9>]    {\only<-9> {$\varepsilon \!\cdot\! \varepsilon \!\cdot\! abbb$}};
     \end{tikzpicture}
   }
 
-  \ob<10>[x=40mm, y=-35mm]{
-    \begin{tikzpicture}[2Darray, x=3mm, y=3mm, all cells/.style={draw=none, text=alert}]\small
+  \ob<10>[x=40mm, y=-37mm]{
+    \begin{tikzpicture}[2Darray, x=5mm, y=3mm, every cell/.style={draw=none, text=alert}]\small
       \cell (a1) {$a$};
       \cell      {$\cdots$};
       \cell (an) {$a$};

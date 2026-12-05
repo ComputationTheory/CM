@@ -1,7 +1,7 @@
 % SPDX-License-Identifier: CC-BY-SA-4.0
 % Author: Matthieu Perrin
 
-\documentclass[9pt]{beamer}
+\documentclass[9pt,usepdftitle=false]{beamer}
 \mode<beamer>{\PassOptionsToPackage{sectionpage}{beamerthemeNantes}}
 \usetheme{Nantes}
 
@@ -12,7 +12,7 @@
 
 \title[Rappels logiques et mathématiques]{Rappels logiques \\ et mathématiques}
 
-\author[Matthieu Perrin]{
+\author[Matthieu \textsc{Perrin}]{
   \structure{Matthieu \textsc{Perrin}}\\[2mm]
   Nantes Université\\
   Laboratoire des Sciences du Numérique de Nantes \\
@@ -30,8 +30,8 @@
 \newcommand\existsunique{\exists?}
 
 \hypersetup{
-  pdftitle  = {\insertshorttitle},
-  pdfauthor = {\insertshortauthor},
+  pdftitle  = {Rappels logiques et mathématiques},
+  pdfauthor = {Matthieu Perrin},
   pdfsubject  = {Rappel de cours sur les bases de la logique mathématique},
   pdfkeywords = {formules logiques, ensembles, relations, fonctions}
 }
@@ -54,7 +54,7 @@
 \subsection{Logique du premier ordre}
 \input{maths/logic/syntax/predicates}
 \input{maths/logic/syntax/operators}
-
+ 
 \subsection{Rédaction des démonstrations}
 \input{maths/logic/proof/state}
 \input{maths/logic/proof/cut}
@@ -69,7 +69,7 @@
 \input{maths/logic/proof/example}
  
 \section{Rappels de mathématiques}
-
+ 
 \subsection{Notion d’ensembles}
 \input{maths/set_theory/sets/sets}
 \input{maths/set_theory/sets/subsets}

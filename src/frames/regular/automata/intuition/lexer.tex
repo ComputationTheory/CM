@@ -26,7 +26,7 @@
       }
     \end{algorithm}
   }
-
+  
   \onBlock[text,y=-2.3]{Représentation graphique}{
     \begin{tikzpicture}[automaton, x=20mm, y=10mm]
       \uncover<2->{
@@ -64,7 +64,7 @@
   
   \obExampleBlock<3->[right=4cm,y=2,anchor=north]{Exemple d'exécution}{
     \centering
-    \begin{tikzpicture}[word, 2Darray, x=5mm, y=5mm, all cells/.style={text height=1.5ex, text depth=.25ex}]
+    \begin{tikzpicture}[word, x=6mm, y=6mm]
       \cell[open]                                    {\Mot :}; 
       \cell[example, structure ob=<4>, fade ob=<5->] {a}; \smheadb<4>
       \cell[example, structure ob=<5>, fade ob=<6->] {a}; \smheadb<5> 
@@ -83,7 +83,7 @@
       \state[alert ob=<4-5>, structure ob=<6>                  ] (10) at (1,1) {\alert{1}\example{0}}; 
       \state[alert ob=<6->, accepting on=<9>                   ] (11) at (1,0) {\alert{1}\example{1}};
       \state[                                                  ] (01) at (0,0) {\alert{0}\example{1}};
-
+      
       \path<4->[structure ob=<4>]   (00) edge             node {$a$} (10);
       \path<5->[structure ob=<5>]   (10) edge[loop above] node {$a$} (10); 
       \path<6->[structure ob=<6>]   (10) edge             node {$b$} (11); 

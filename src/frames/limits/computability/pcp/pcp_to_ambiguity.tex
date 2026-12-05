@@ -11,7 +11,7 @@
   
   \onBlock[y=7mm]{Démonstration}{
     La fonction $\varphi$ suivante est une réduction de \textsc{pcp} vers \textsc{Ambiguity} :
-    {\small
+    {\footnotesize
       $$
       \varphi : \left\{\begin{array}{@{}r@{~}c@{~}l@{}}
       \mathcal{I}(\textsc{pcp})
@@ -56,22 +56,25 @@
 
   \onExampleBlock[bottom=-3mm]{Exemple}{
     \begin{itemize}
-    \item\vspace{-2mm} $D = {\color{black}\left\{{\footnotesize \VDomino[.7]{a}{baa}, \VDomino[.7]{ab}{aa}, \VDomino[.7]{bba}{bb}} \right\}}$
-      a pour solution ${\footnotesize \VDomino{bba}{bb}\, \VDomino{ab}{aa}\, \VDomino{bba}{bb}\, \VDomino{a}{baa}}$.
+    \item\vspace{-2mm}
+      {\footnotesize $D = {\color{black}\left\{{\VDomino[.7]{a}{baa}, \VDomino[.7]{ab}{aa}, \VDomino[.7]{bba}{bb}} \right\}}$}
+      a pour solution
+      {\footnotesize ${\VDomino{bba}{bb}\, \VDomino{ab}{aa}\, \VDomino{bba}{bb}\, \VDomino{a}{baa}}$}.
     \item $\varphi(D)$ a deux dérivations pour : 
-      $bbaabbbaa\, \scriptsize
-      \VDomino{a}{baa}\, 
-      \VDomino{bba}{bb}\,
-      \VDomino{ab}{aa}\,
-      \VDomino{bba}{bb}
-      $.
+      {\footnotesize
+        $bbaabbbaa\,
+        \VDomino{a}{baa}\, 
+        \VDomino{bba}{bb}\,
+        \VDomino{ab}{aa}\,
+        \VDomino{bba}{bb}
+      $}.
       \begin{itemize}
-      \item $S \vdash A \vdash^\star \structure{bba}\cdot \structure{ab} \cdot \structure{bba} \cdot \structure{a} \cdot \scriptsize
+      \item \scriptsize $S \vdash A \vdash^\star \structure{bba}\cdot \structure{ab} \cdot \structure{bba} \cdot \structure{a} \cdot
         \VDomino{a}{baa}\cdot
         \VDomino{bba}{bb}\cdot
         \VDomino{ab}{aa}\cdot
         \VDomino{bba}{bb}$
-      \item $S \vdash B \vdash^\star \example{bb}\cdot \example{aa} \cdot \example{bb} \cdot \example{baa} \cdot\hspace{-.2mm} \scriptsize
+      \item \scriptsize $S \vdash B \vdash^\star \example{bb}\cdot \example{aa} \cdot \example{bb} \cdot \example{baa} \cdot\hspace{-.2mm}
         \VDomino{a}{baa}\cdot
         \VDomino{bba}{bb}\cdot
         \VDomino{ab}{aa}\cdot

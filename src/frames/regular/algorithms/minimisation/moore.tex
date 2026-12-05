@@ -46,7 +46,7 @@
     \end{itemize}
   }
   
-  \onExampleBlock[top=-5mm, right=.29\textwidth]{Exemple}{
+  \onExampleBlock[top=-5mm, width=.35\textwidth, x=40mm]{Exemple}{
     \begin{tikzpicture}[automaton, grid size=8mm]
       \state[example, structure ob=<2-3>, initial] (0) at (0,1) {$0$};
       \state[example, structure on=<2>           ] (1) at (1,2) {$1$};
@@ -62,15 +62,15 @@
       \path                   (3) edge[loop right] node       {$a, b$} (3);
     \end{tikzpicture}
   }
-  
-  \onExampleBlock[y=-3mm, right=.29\textwidth]{Automate minimal}{\scriptsize
+ 
+  \onExampleBlock[y=-3mm, width=.35\textwidth, x=40mm]{Automate minimal}{\scriptsize
     \begin{tikzpicture}[automaton, grid size=10mm]
       \state[initial, example, structure ob=<2-3>] (D) at (0.0,0.0) {\alt<4->{$D$}{\alt<1>{$A$}{$B$}}};
       \uncover<2->{
         \state[accepting, alert] (C) at (2.0,0.0) {$C$};
       }
       \uncover<3->{
-        \path                (C) edge[loop right] node[right] {$a, b$} (C);
+        \path                (C) edge[loop below] node[below] {$a, b$} (C);
       }
       \uncoverb<3>{
         \path[structure]  (D) edge[loop right] node[above] {$b$?}    (D);
@@ -86,7 +86,7 @@
     \end{tikzpicture}
   }
   
-  \onExampleBlock[y=-10mm, anchor=north, right=.29\textwidth]{Partitionnement}{
+  \onExampleBlock[y=-10mm, anchor=north, width=.35\textwidth, x=40mm]{Partitionnement}{
     \begin{tikzpicture}[tree,x=15mm,y=8mm]
       \tree    [node=example,   name=a,               ]{$A = \{0,1,2, 3\}$}{
         \tree  [node=structure, name=b,        on=<2->]{$B = \{0,1,2\}$}{

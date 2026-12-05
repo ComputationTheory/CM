@@ -51,26 +51,24 @@
   \onExampleBlock[y=-4mm]{Exemple -- Reconnaissance de $\left\{v \cdot v^{\textsc{r}} \mid v \in \{a, b\}^\star \right\}$}{}
 
   \on[x=-25mm, y=-12mm]{
-    \begin{tikzpicture}[tape, x=5mm, y=5mm]
-      \node{\textsc{u}};
-      \oldcell{}    
-      \oldcell{a} \smhead<-3>
-      \oldcell{b} 
-      \oldcell{b} \smheadfromb<4>{-2}
-      \oldcell{a} \smheadb<6>
-      \oldcell{}  \smheadfromb<5>{-2}
+    \begin{tikzpicture}[tape={\textsc{u}:}, x=5mm, y=5mm]
+      \cell{};    
+      \cell{a}; \smhead<-3>
+      \cell{b}; 
+      \cell{b}; \smheadfromb<4>{-2}
+      \cell{a}; \smheadb<6>
+      \cell{};  \smheadfromb<5>{-2}
     \end{tikzpicture}
   }
 
   \on[x=25mm, y=-12mm]{
-    \begin{tikzpicture}[tape, x=5mm, y=5mm]
-      \node{\textsc{c}};
-      \oldcell{}                           
-      \oldcell{}              \smheadb<3>  \smheadfromb<5>{2}
-      \oldcell{\onlyb<3->{a}} \smheadb<2,6>
-      \oldcell{\onlyb<2->{b}} \smhead<1>
-      \oldcell{}                           \smheadfromb<4>{-2}
-      \oldcell{}  
+    \begin{tikzpicture}[tape={\textsc{c}:}, x=5mm, y=5mm]
+      \cell{};                           
+      \cell{};              \smheadb<3>  \smheadfromb<5>{2}
+      \cell{\onlyb<3->{a}}; \smheadb<2,6>
+      \cell{\onlyb<2->{b}}; \smhead<1>
+      \cell{};                           \smheadfromb<4>{-2}
+      \cell{};  
     \end{tikzpicture}
   }
 

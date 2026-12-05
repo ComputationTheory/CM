@@ -9,7 +9,6 @@
 \begin{frame}{L'argument de Strachey}
 
   \onBlock[text,top=-5mm]{Les langages universels sont indécidables}{
-
     \vspace{-1mm}
     \begin{itemize}
     \item Soit $\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle$ un encodage effectif.
@@ -21,8 +20,8 @@
           \Return $\lnot \Decide(\F, u)$;
         }
       \end{algorithm}
-
-    \item<3-> On a : \quad $\structure{\langle f, \varepsilon\rangle \in \textsc{Universal}_{\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle} \quad \Leftrightarrow \quad \lnot \Decide(\F, \varepsilon)}$ 
+    \item<3-> On a : \quad
+      $\structure{\langle f, \varepsilon\rangle \in \textsc{Universal}_{\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle} \quad \Leftrightarrow \quad \lnot \Decide(\F, \varepsilon)}$ 
     \item<3-> Absurde, donc \alert{$\Decide$ n'existe pas}. 
     \end{itemize}
   }

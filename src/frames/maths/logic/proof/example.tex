@@ -5,7 +5,7 @@
 
 \begin{frame}{Exemple -- Une preuve par étude de cas}
 
-  \begin{block}{Propriété à démontrer}
+  \onBlock[top=-2mm]{Propriété à démontrer}{
     \vspace{-4mm}
     $$
     \structure{
@@ -14,10 +14,9 @@
       \bigl((\varphi\lor\psi)\Rightarrow\theta\bigr)
     }
     $$
-  \end{block}
+  }
   
-  \vspace{-2mm}
-  \begin{block}{Démonstration}
+  \onBlock[bottom=-2mm]{Démonstration}{
     \begin{algorithm}[H]
       \tcp{On veut démontrer :\hfill $\vdash ((\varphi\Rightarrow\theta)\land(\psi\Rightarrow\theta)) \Rightarrow ((\varphi\lor\psi)\Rightarrow\theta)$}
       \Supposons(\tcp*[f]{\footnotesize $\alert{((\varphi\Rightarrow\theta)\land(\psi\Rightarrow\theta))} \vdash \alert{((\varphi\lor\psi)\Rightarrow\theta)}$}){
@@ -48,56 +47,9 @@
       \tcp{\footnotesize $((\varphi\Rightarrow\theta)\land(\psi\Rightarrow\theta)) \Rightarrow ((\varphi\lor\psi)\Rightarrow\theta)
         \vdash ((\varphi\Rightarrow\theta)\land(\psi\Rightarrow\theta)) \Rightarrow ((\varphi\lor\psi)\Rightarrow\theta)$}
     \end{algorithm}
-  \end{block}
+  }
   
 \end{frame}
 
 \endgroup
 \endinput
-
-\begin{frame}{Exemple -- Une preuve par étude de cas}
-
-  \begin{block}{Propriété à démontrer}
-    \vspace{-4mm}
-    $$
-    \structure{
-      \bigl((\varphi\Rightarrow\theta)\land(\psi\Rightarrow\theta)\bigr)
-      \Rightarrow
-      \bigl((\varphi\lor\psi)\Rightarrow\theta\bigr)
-    }
-    $$
-  \end{block}
-  
-  \vspace{-2mm}
-  \begin{block}{Démonstration}
-    \begin{algorithm}[H]
-      \tcp*[r]{\small $\emptyset$}
-      \Supposons(\tcp*[f]{\small $\alert{(\varphi\Rightarrow\theta)\land(\psi\Rightarrow\theta)}$}){
-        $(\varphi\Rightarrow\theta)\land(\psi\Rightarrow\theta)$
-      }{{
-          \small $((\varphi\Rightarrow\theta)\land(\psi\Rightarrow\theta))\Rightarrow((\varphi\lor\psi)\Rightarrow\theta)$
-      }}{
-        \Supposons(\tcp*[f]{\small $(\varphi\Rightarrow\theta)\land(\psi\Rightarrow\theta), \alert{\varphi\lor\psi}$}){
-          $\varphi\lor\psi$}{$(\varphi\lor\psi)\Rightarrow\theta$}{
-          \Par \EtudeDeCasSur $\varphi\lor\psi$ :\\
-          \DistinguonsLesCas{$\theta$}{
-            \Cas(\tcp*[f]{\small $(\varphi\Rightarrow\theta)\land(\psi\Rightarrow\theta), \varphi\lor\psi, \alert{\varphi}$}){$\varphi$}{
-              \Par $(\varphi\Rightarrow\theta)\land(\psi\Rightarrow\theta)$, \Ona $\varphi\Rightarrow\theta$.
-              \tcp*[r]{\small $..., \varphi, \alert{\varphi \Rightarrow \theta}$}
-              \Par $\varphi\Rightarrow\theta$, \Comme $\varphi$, \Ona $\theta$.
-              \tcp*[r]{\small $..., \varphi, \varphi \Rightarrow \theta, \alert{\theta}$}
-            }
-            \Cas(\tcp*[f]{\small $(\varphi\Rightarrow\theta)\land(\psi\Rightarrow\theta), \varphi\lor\psi, \alert{\psi}$}){$\psi$}{
-              \Par $(\varphi\Rightarrow\theta)\land(\psi\Rightarrow\theta)$, \Ona $\psi\Rightarrow\theta$.
-              \tcp*[r]{\small $..., \psi, \alert{\psi \Rightarrow \theta}$}
-              \Par $\psi\Rightarrow\theta$, \Comme $\psi$, \Ona $\theta$.
-              \tcp*[r]{\small $..., \psi, \psi \Rightarrow \theta, \alert{\theta}$}
-            }
-          }\tcp*[r]{\small $(\varphi\Rightarrow\theta)\land(\psi\Rightarrow\theta), \varphi\lor\psi, \alert{\theta}$}
-        }.\tcp*[r]{\small $(\varphi\Rightarrow\theta)\land(\psi\Rightarrow\theta), \alert{\varphi\lor\psi \Rightarrow \theta}$}
-      }.\\
-      \tcp*[r]{\small \alert{$((\varphi\Rightarrow\theta)\land(\psi\Rightarrow\theta)) \Rightarrow ((\varphi\lor\psi)\Rightarrow\theta)$}}
-    \end{algorithm}
-  \end{block}
-  
-\end{frame}

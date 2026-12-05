@@ -9,7 +9,7 @@
     Soit $\Sigma \eqdef \{a, b, c\}$.%
     \only<2-|handout>{
       Si $L$ est algébrique, $L$ vérifie le lemme de pompage :
-
+ 
       \vspace{-4mm}
       $$
       \begin{array}{c}
@@ -29,29 +29,29 @@
   }
   
   \on<4->[y=-10mm]{
-    \begin{tikzpicture}[word, x=4mm, y=3mm]
-      \oldcell[open]{\alert{$a$}}      \smsave{a1}
-      \oldcell[open]{\alert{$\cdots$}}             
-      \oldcell[open]{\alert{$a$}}      \smsave{an}
-      \oldcell[open]{\alert{$\cdot$}}             
-      \oldcell[open]{\alert{$b$}}      \smsave{b1}
-      \oldcell[open]{\alert{$\cdots$}}             
-      \oldcell[open]{\alert{$b$}}      \smsave{bn}
-      \oldcell[open]{\alert{$\cdot$}}             
-      \oldcell[open]{\alert{$c$}}      \smsave{c1}
-      \oldcell[open]{\alert{$\cdots$}}             
-      \oldcell[open]{\alert{$c$}}      \smsave{cn}
+    \begin{tikzpicture}[word, x=5.5mm, y=3mm]
+      \cell[open] (a1) {\alert{$a$}};
+      \cell[open]      {\alert{$\cdots$}};
+      \cell[open] (an) {\alert{$a$}};
+      \cell[open]      {\alert{$\cdot$}};
+      \cell[open] (b1) {\alert{$b$}};
+      \cell[open]      {\alert{$\cdots$}};
+      \cell[open] (bn) {\alert{$b$}};
+      \cell[open]      {\alert{$\cdot$}};
+      \cell[open] (c1) {\alert{$c$}};
+      \cell[open]      {\alert{$\cdots$}};
+      \cell[open] (cn) {\alert{$c$}};
       
       \draw [decorate, decoration={brace, amplitude=5pt}] ([xshift=1mm]a1.north west) -- ([xshift=-1mm]an.north east) node[midway,yshift=4mm]{$N$};
       \draw [decorate, decoration={brace, amplitude=5pt}] ([xshift=1mm]b1.north west) -- ([xshift=-1mm]bn.north east) node[midway,yshift=4mm]{$N$};
       \draw [decorate, decoration={brace, amplitude=5pt}] ([xshift=1mm]c1.north west) -- ([xshift=-1mm]cn.north east) node[midway,yshift=4mm]{$N$};
-
+ 
       \draw [decorate, decoration={brace, amplitude=5pt, mirror}] ([xshift=1mm]an.south west) -- ([xshift=-1mm]b1.south east) node[midway,yshift=-4mm]{$|wxy|\le N$};
       \draw [decorate, decoration={brace, amplitude=5pt, mirror}] ([xshift=1mm]bn.south west) -- ([xshift=-1mm]c1.south east) node[midway,yshift=-4mm]{$|wxy|\le N$};
       \node [anchor=east] at (a1.west) {$u=$};
     \end{tikzpicture}       
   }
-
+ 
   \on<5->[text, bottom=-1mm]{
     \begin{itemize}
     \item Comme $wy \neq \varepsilon$, $\alpha = wy[1] \in \Sigma$ est une lettre de $wy$.
@@ -60,9 +60,9 @@
     \end{itemize}
     Absurde ! Donc $L$ n'est pas algébrique. 
   }
-
+ 
   \obExampleBlock<-4>[y=-25mm]{On sait}{}
-
+ 
   \ob<1>[y=-25mm, anchor=north, text]{
     \begin{itemize}
     \item $\begin{array}[t]{l}
@@ -71,7 +71,7 @@
     \end{array}$
     \end{itemize}
   }
-
+ 
   \ob<2-4>[y=-25mm, anchor=north, left=.35\textwidth]{
     \begin{itemize}
     \item $L \in \textsc{alg}_\Sigma$
@@ -92,7 +92,7 @@
     \item $\alert{|wxy| \le N}$
     \end{itemize}
   }
-  
+ 
 \end{frame}
 
 \endgroup

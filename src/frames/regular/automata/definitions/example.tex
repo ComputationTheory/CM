@@ -33,7 +33,7 @@
       \state[accepting] (s3) at (2,1) {$3$}; 
       \state[initial]   (s4) at (0,0)  {$4$}; 
       \state            (s5) at (1,0)  {$5$}; 
-
+ 
       \path (s1) edge             node        {$a$}           (s2);
       \path (s1) edge[loop above] node        {$a$}           (s1);
       \path (s2) edge[loop above] node        {$a$}           (s2);
@@ -46,13 +46,13 @@
     \end{tikzpicture}
   }
 
-  \onBlock[right=.45\textwidth, y=-1mm, anchor=north]{Représentation matricielle}{
+  \onBlock[right=.5\textwidth, y=-1mm, anchor=north]{Représentation matricielle}{
     \centering
     \begin{tikzpicture}[2Darray, x=8mm, y=5mm, all cells/.style={draw=structure}]
       \newrow   [cell=header north]
-      \newcolumn[width=5mm, cell=header west]
+      \newcolumn[width=6mm, cell=header west]
       \newcolumn[repeat=4]
-      \newcolumn[width=5mm, cell={fill=structure!15}, repeat=2]
+      \newcolumn[width=6mm, cell={fill=structure!15}, repeat=2]
       \movefront
       \arrayrow{    $a$    ,$b$    ,$c$,$\varepsilon$,I,F}
       \arrayrow{$1$,{$1,2$},       ,   ,             ,\cmark,\xmark}

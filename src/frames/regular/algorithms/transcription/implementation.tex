@@ -22,7 +22,7 @@
     \end{description}
     Les états sont des entiers, l'état initial est $0$.
   }
-
+ 
   \on[y=0mm]{\small
     \begin{algorithm}[H]
       \Fun{\Decider($u \in \Sigma^\star$, $A$ : AFD) : booléen}{
@@ -32,17 +32,17 @@
       }
     \end{algorithm}
   }
-
+ 
   \on[width=30mm,y=2mm, x=35mm]{\small
     \structure{Complexité temporelle}\vspace{-1mm}
     $$\mathcal{O}(n)$$\\\vspace{-1mm}
     \structure{Complexité spatiale}\vspace{-1mm}
     $$\mathcal{O}(|Q| \times |\Sigma|)$$
   }  
-
+ 
   
   \onExampleBlock[y=-15mm]{Exemple}{}
-
+ 
   \on[x=-30mm, y=-29mm]{\footnotesize
     \begin{tikzpicture}[automaton, x=10mm, y=6mm]
       \node[state, initial left]   (0) at (0,2) {$0$}; 
@@ -66,22 +66,22 @@
       \path[fade] (4) edge[loop left]  (4);
     \end{tikzpicture}
   }
-
+ 
   \on[x=25mm, y=-25mm]{
     \tikzset{memory array/.style={2Darray,y=3.5mm,baseline={([yshift=-.8mm]cell-1-0.center)},all cells/.style={draw=structure, font=\scriptsize}}}
     \begin{tabular}{r@{~$\leftarrow$~}l}
       \Symbols &
-      \begin{tikzpicture}[memory array, x=4.5mm]
+      \begin{tikzpicture}[memory array, x=5mm]\footnotesize
         \newrow[cell=header north]
         \arrayrow{\ldots,.,\ldots,@,\ldots,a,\ldots,z,\ldots}
         \arrayrow{3,2,3,1,3,0,0,0,3}
       \end{tikzpicture}
       \\\noalign{\vskip 1mm}
-
+ 
       \Transition &
-      \begin{tikzpicture}[memory array, x=6mm]
+      \begin{tikzpicture}[memory array, x=7mm]\footnotesize
         \newcolumn[repeat=5]
-        \newcolumn[width=10.5mm, cell={header east, align=left}]
+        \newcolumn[width=10mm, cell={header east, align=left, inner xsep=2pt}]
         \newrow   [cell=header north]
         \arrayrow{0,1,2,3,4}
         \arrayrow{1,1,3,3,4,0 : a-z}
@@ -90,9 +90,9 @@
         \arrayrow{4,4,4,4,4,3 : \ldots}
       \end{tikzpicture}
       \\\noalign{\vskip 1mm}
-
+ 
       \Final &
-      \begin{tikzpicture}[memory array, x=6mm]
+      \begin{tikzpicture}[memory array, x=7mm]\footnotesize
         \newrow[cell=header north]
         \arrayrow{0,1,2,3,4}
         \arrayrow{\xmark,\xmark,\xmark,\cmark,\xmark}

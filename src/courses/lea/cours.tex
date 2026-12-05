@@ -1,7 +1,7 @@
 % SPDX-License-Identifier: CC-BY-SA-4.0
 % Author: Matthieu Perrin
 
-\documentclass[9pt]{beamer}
+\documentclass[9pt,usepdftitle=false]{beamer}
 \mode<beamer>{\PassOptionsToPackage{sectionpage}{beamerthemeNantes}}
 \usetheme{Nantes}
 
@@ -10,7 +10,7 @@
 
 \title[Langages et Automates]{Langages et Automates}
 
-\author[Matthieu Perrin]{
+\author[Matthieu \textsc{Perrin}]{
   \structure{Matthieu \textsc{Perrin}}\\[2mm]
   Nantes Université\\
   Laboratoire des Sciences du Numérique de Nantes \\
@@ -26,8 +26,8 @@
 
 
 \hypersetup{
-  pdftitle  = {\insertshorttitle},
-  pdfauthor = {\insertshortauthor},
+  pdftitle  = {Langages et Automates},
+  pdfauthor = {Matthieu Perrin},
   pdfsubject  = {Cours de L2 sur les langages formels et les automates},
   pdfkeywords = {automates finis, expressions régulières, grammaires, analyse lexicale}
 }
@@ -130,7 +130,7 @@
 \input{regular/automata/arden/proof}
 \input{regular/automata/arden/solution}
 \input{regular/automata/arden/application}
-
+ 
 \section{Des expressions rationnelles aux automates}
  
 \subsection{Génération d'un automate fini non-déterministe}

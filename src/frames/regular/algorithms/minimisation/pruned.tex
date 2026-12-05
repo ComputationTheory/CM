@@ -5,8 +5,7 @@
 
 \begin{frame}{Automate émondé}
 
-  \vspace{-2mm}
-  \begin{block}{Définition -- Propriétés des états}
+  \onBlock[top=-4mm]{Définition -- Propriétés des états}{
     Soit $A=\langle \Sigma, Q, I, F, \rightarrow \rangle$ un AFN. Un état $q \in Q$ est dit
     \begin{description}[co-accessible]
     \item[accessible] s'il peut être atteint à partir d'un état initial \hspace\fill  \example{ex : 2, 3, 4, 5, 6}
@@ -26,15 +25,15 @@
     \item[utile] s'il est accessible et co-accessible  \hspace\fill  \example{ex : 3, 6}
     \item[inutile] s'il n'est pas utile  \hspace\fill  \example{ex : 0, 1, 4, 5}
     \end{description}
-  \end{block}
+  }
   
-  \begin{block}{Définition -- Automate émondé}
+  \onBlock[y=-20mm]{Définition -- Automate émondé}{
     Un AFN est dit \structure{émondé} si tous ses états sont utiles. 
-  \end{block}
+  }
 
-  \begin{block}{Théorème -- Émondage}
+  \onBlock[bottom=-1mm]{Théorème -- Émondage}{
     Tout AFN est équivalent à un automate émondé.
-  \end{block}
+  }
 
   \on[bottom, x=.35\textwidth]{
     \begin{tikzpicture}[automaton, example, y=10mm]

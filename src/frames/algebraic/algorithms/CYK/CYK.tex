@@ -27,7 +27,7 @@
       }
     \end{algorithm}
   }
-
+ 
   \onExampleBlock[bottom]{Exemple}{
     \vspace{2mm}
     $\begin{array}{@{}l@{~=~}l@{}}
@@ -41,11 +41,11 @@
       u & aabb
     \end{array}$
   }
-
+ 
   \on[x=17mm, y=-2cm]{
     \begin{tikzpicture}[2Darray=T, x=15mm, y=8mm, text=structure, all cells/.style={fill=structure!15}]
       \newrow   [height=3mm, cell={header north, font=\scriptsize}]
-      \newcolumn[width=7mm,  cell={header west,  font=\scriptsize}]
+      \newcolumn[width=9mm,  cell={header west,  font=\scriptsize}]
       
       \cell[draw=none, fill=none] {$T[i,j]$};
       \cell {$j=1$};
@@ -75,14 +75,14 @@
         \draw[-latex,example] (T-3-2.center) -- (T-1-2.center);
         \draw[-latex,example] (T-3-2.center) -- (T-1-4.center);
       }
-
+ 
       \onlyb<2>{
         \foreach \i in {1,2,3}{\foreach \j in {1,...,\the\numexpr5-\i\relax}{
             \node at (T-\i-\j) {$\{...\}$};
         }}
         \node at (T-4-1) {$\{...\alert{S?}...\}$};
       }
-
+ 
       \onlyb<7>{
         \draw[alert] (T-1-1.center) -- (T-2-2.center);
         \draw[alert] (T-2-1.center) -- (T-1-3.center);
@@ -96,7 +96,7 @@
       }
     \end{tikzpicture}
   }
-
+ 
   \on[width=40mm, x=43mm, y=-23mm, anchor=north]{\small%
     \only<-2>{%
       \example{%
@@ -153,6 +153,7 @@
       \end{array}$
     }%
   }
+
 \end{frame}
 
 \endgroup

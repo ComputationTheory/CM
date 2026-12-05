@@ -8,7 +8,7 @@
 
 \begin{frame}{Méthode des sous-ensembles de Rabin et Scott}
 
-  \onExampleBlock[right=3.3cm, top=-5mm]{Exemple}{\vspace{-3mm}
+  \onExampleBlock[x=40mm, width=40mm, top=-5mm]{Exemple}{\vspace{-3mm}
     \begin{tikzpicture}[automaton, grid size=10mm]
       \state[initial, example on=<2-4>         ] (0) at (0,1) {$0$};
       \state[accepting, alert ob=<5>           ] (1) at (1,1) {$1$};
@@ -31,14 +31,14 @@
     \end{tikzpicture}
   }
  
-  \onExampleBlock<2->[right=3.3cm,y=-1mm]{Calcul de $s_0$}{
+  \onExampleBlock<2->[x=40mm, width=40mm,y=-1mm]{Calcul de $s_0$}{
     $\begin{array}{r@{\,=\,}l}
       s_0 & \Fermeture_A(\{0,3\}) \\
           & \{\example{0}, \example{3}, \structure{4}, \structure{5}\}
     \end{array}$
   }  
   
-  \on[top=-2mm]{\small
+  \on[top=-2mm, width=1.05\textwidth]{\small
     \begin{algorithm}[H]
       \Fun{\RabinScott($A = \langle \Sigma, Q, I, F, \rightarrow \rangle$ : AFN) : AFD}{
         $\begin{array}{@{}l@{\,\gets\,}l@{}}
@@ -63,8 +63,8 @@
     \end{algorithm}
   }
  
-  \on<2->[bottom=2mm, x=-33mm] {
-    \begin{tikzpicture}[automaton, y=8mm, x=4mm]
+  \on<2->[bottom=4mm, x=-33mm] {
+    \begin{tikzpicture}[automaton, y=6.6mm, x=3.3mm]
       \useasboundingbox (-.5,-.5) rectangle (11.5,2.5);
       
       \state    [initial               ] (a) at (0,1) {$s_0$}; 
@@ -101,11 +101,11 @@
     \end{tikzpicture}
   }
 
-  \on<2->[bottom, x=.27\textwidth]{\scriptsize
-    \begin{tikzpicture}[2Darray, x=18mm, y=3.4mm, all cells/.style={draw=structure, inner ysep=-1mm}]
+  \on<2->[bottom=-3mm, x=30mm]{\scriptsize
+    \begin{tikzpicture}[2Darray, x=19mm, y=3.6mm, all cells/.style={draw=structure, inner ysep=-1mm}]
       \newcolumn[cell={fill=structure!15, align=left}]
       \newcolumn[repeat=2,cell={align=left}]
-      \newcolumn[width=4mm, cell={fill=structure!15}, repeat=2]
+      \newcolumn[width=5mm, cell={fill=structure!15}, repeat=2]
  
       \cell[header north]{État de $S$};
       \cell[header north]{$a$};
