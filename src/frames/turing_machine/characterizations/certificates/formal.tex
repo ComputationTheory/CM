@@ -5,29 +5,28 @@
 
 \begin{frame}{Exemple -- Système de preuves formel}
 
-  \onBlock[top=-4mm]{Rappel -- Deux problèmes mathématiques}{
+  \onBlock[top=-2mm]{Rappel -- Deux problèmes mathématiques}{
     Soit $\langle \Phi, \Pi, \valid \rangle$ un système de preuve. On s'intéresse aux problèmes : 
 
-    \hspace\fill%
+    \vspace{2mm}%
     \begin{minipage}[t]{.45\textwidth}
-      \begin{problembox}
-        \textsc{Vérification des preuves}\\
-        \structure{Instance :} $\langle \pi, \varphi \rangle \in \Pi \times \Phi$ \\
-        \structure{Question :} $\pi \valid \varphi$ ?
-      \end{problembox}
+      \Probleme{Vérification des preuves}{
+        $\langle \pi, \varphi \rangle \in \Pi \times \Phi$
+      }{
+        $\pi \valid \varphi$ ?
+      }
     \end{minipage}%
     \hspace\fill%
     \begin{minipage}[t]{.5\textwidth}
-      \begin{problembox}
-        \textsc{Entscheidungsproblem}\\
-        \structure{Instance :} $\varphi \in \Phi$ \\
-        \structure{Question :} $\exists \pi \in \Pi, \pi \valid \varphi$ ?
-      \end{problembox}
+      \Probleme{Entscheidungsproblem}{
+        $\varphi \in \Phi$
+      }{
+        $\exists \pi \in \Pi, \pi \valid \varphi$ ?
+      }
     \end{minipage}%
-    \hspace\fill%
   }
 
-  \onBlock[bottom=-3mm]{Corollaire du théorème -- Système formel}{
+  \onBlock[bottom]{Corollaire du théorème -- Système formel}{
     Les deux énoncés suivants sont équivalents :
     \begin{enumerate}
     \item On peut énumérer les propositions démontrables

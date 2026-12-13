@@ -6,24 +6,23 @@
 \begin{frame}{Contrainte sur la Satisfaisabilité}
 
   \on[text, top=-4mm]{
-    \Probleme{\normalfont{3}-sat}{
-      Une formule $\varphi \in \mathit{FNC}$ dont
+    \ProblemeR{{\normalfont 3}-sat}{
+      Une formule $\varphi \in \mathit{FNC}$
       \begin{itemize}
-      \item toute clause est composée d'au plus 3 littéraux
+      \item dont toute clause est composée d'au plus 3 littéraux
       \end{itemize}
     }{
-      Existe-t-il une valuation $\nu$ telle que $\hat{\nu}(\varphi)$ est vraie ?
+      Une valuation $\nu$ telle que $\hat{\nu}(\varphi)$ est vraie ?
     }
   }
   
-  \onBlock<2->[y=14mm, anchor=north]{Théorème -- 3\textsc{-sat} est \textsc{np}-complet}{
+  \onBlock<2->[y=18mm, anchor=north]{Théorème -- 3\textsc{-sat} est \textsc{np}-complet}{
 
     \begin{description}[$3\textsc{-sat} \leq_p \textsc{sat}$.]
-    \item[$3\textsc{-sat} \leq_p \textsc{sat}$] \vspace{-3mm}  par la réduction $\mathit{id} : \varphi \mapsto \varphi$
+    \item[$3\textsc{-sat} \leq_p \textsc{sat}$] par la réduction $\mathit{id} : \varphi \mapsto \varphi$
     \item[$\textsc{sat} \leq_p 3\textsc{-sat}$] par la réduction $f$
     \end{description}
 
-    \vspace{-2mm}
     $$
     f : \left\{\begin{array}{@{~}r@{~}c@{~}l@{}}
     \mathcal{I}(\textsc{sat}) & \rightarrow & \mathcal{I}(\textsc{3-sat})\\
@@ -34,7 +33,7 @@
     $$
   }
 
-  \onExampleBlock[y=-29mm]{Exemple -- $\varphi \in \textsc{sat} \setminus 3\textsc{-sat}$}{}
+  \onExampleBlock[y=-28mm]{Exemple -- $\varphi \in \textsc{sat} \setminus 3\textsc{-sat}$}{}
 
   \on[y=-37mm]{\footnotesize
     $\begin{array}{@{}r@{~~}c@{~~}l@{~}c@{~}l@{~}c@{~}l@{~}c@{~}l@{~}c@{~}l@{}}

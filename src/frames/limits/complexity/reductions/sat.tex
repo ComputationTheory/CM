@@ -24,16 +24,16 @@
   }
 
   \on<3->[text, y=-13mm]{
-    \Probleme{sat}{
+    \ProblemeR{sat}{
       Une formule $\varphi \in \mathit{FNC}$
     }{
-      Existe-t-il une valuation $\nu$ telle que $\hat{\nu}(\varphi)$ est vraie ?
+      Une valuation $\nu$ telle que $\hat{\nu}(\varphi)$ est vraie
     }
   }
   
   \onExampleBlock[bottom=-2mm]{Exemple -- $\varphi = (x_1 \lor \neg x_2) \land (\neg x_1 \lor x_3) \land (x_2 \lor \neg x_3)$}{
     \begin{itemize}
-    \item<2->\vspace{-1mm} $\nu_1 = [x_1 \mapsto \False, x_2 \mapsto \True, x_3 \mapsto \False]$
+    \item<2-> $\nu_1 = [x_1 \mapsto \False, x_2 \mapsto \True, x_3 \mapsto \False]$
       ~~ $\hat{\nu_1}(\varphi) = \False$
     \item<2-> $\nu_2 = [x_1 \mapsto \True, x_2 \mapsto \True, x_3 \mapsto \True]$
       ~~~ $\hat{\nu_2}(\varphi) = \True$\uncover<3->{, donc \example{$\varphi \in \textsc{pos}(\textsc{sat})$}}

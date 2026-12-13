@@ -11,10 +11,11 @@
     Soit $\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle$ un encodage effectif.
 
     \Probleme{$\textsc{Universal}_{\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle}$}{
-      \begin{itemize}
-      \item un \structure{programme} $P \in \mathcal{L}$
-      \item un mot $u$
-      \end{itemize}
+      Un couple $\langle P, u \rangle \in \mathcal{L} \times u$
+      \begin{description}[xxx]
+      \item[$P$ :] un \structure{programme} à simuler
+      \item[$u$ :] l'\structure{entrée} à utiliser dans la simulation de $P$
+      \end{description}
     }{
       Est-ce que $u \in \llbracket P \rrbracket$ ?
     }

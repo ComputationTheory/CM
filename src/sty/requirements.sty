@@ -28,6 +28,10 @@
 \RequirePackage{chat}
 \RequirePackage{trees}
 
+\RequirePackage{decisionproblem}
+\providecommand\Probleme {\NewProblemType{Instance,Question}}
+\providecommand\ProblemeR{\NewProblemType{Instance,Solution}}
+
 \RequirePackage{dominos}
 \tikzset{
   domino top/.style={fill=structure!20},
@@ -49,32 +53,20 @@
 \usetikzlibrary{decorations.pathmorphing}
 \usetikzlibrary{decorations.pathreplacing}
 
-\newmdenv[linewidth=.5pt,
-  innerleftmargin=8pt,
-  innerrightmargin=8pt,
-  innertopmargin=8pt,
-  innerbottommargin=8pt]{problembox}
-
-\providecommand\Probleme[3]{
-  \begin{center}
-    \begin{minipage}{.9\textwidth}
-      \begin{problembox}
-        \textsc{#1}
-        \begin{description}[Question :]
-        \item[Instance :]#2
-        \item[Question :]#3
-        \end{description}
-      \end{problembox}
-    \end{minipage}
-  \end{center}
-}
-
+%\newmdenv[linewidth=.5pt,
+%  innerleftmargin=8pt,
+%  innerrightmargin=8pt,
+%  innertopmargin=8pt,
+%  innerbottommargin=8pt]{problembox}
+ 
 \DeclareMathOperator\eqdef{\stackrel{\text{def}}{=}}
 \DeclareMathOperator\valid{valid}
 \DeclareMathOperator\dom{dom}
 
 \providecommand\cmark{\example{\text{\ding{51}}}}
 \providecommand\xmark{\alert{\text{\ding{55}}}\,}
+
+
 
 \tikzset{
   default cell/.append style=highlighted,
@@ -85,7 +77,26 @@
   default cloud path path/.append style=fg highlighted,
   default configuration/.append style=fg highlighted,
   default operation/.append style={highlighted},
+  every problem title/.append style={fill highlighted, draw highlighted, structure,},
+  every problem body/.append style={draw highlighted, structure,},
 }
+\renewcommand\ProblemeLabelStyle{\color{structure}}
+
+
+\providecommand\problem@color[1]{%
+  \tikzset{
+    every problem title/.append style={
+      fill highlighted, draw highlighted, #1,
+    },
+    every problem body/.append style={
+      draw highlighted, #1,
+    },
+  }%
+  \renewcommand\ProblemeLabelStyle{\color{#1}}%
+}
+
+\AddToHook{env/exampleblock/begin}{\problem@color{example}}
+\AddToHook{env/alertblock/begin}{\problem@color{alert}}
 
 
 \pdfstringdefDisableCommands{%

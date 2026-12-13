@@ -9,8 +9,24 @@
     Soit $\Sigma$ un alphabet contenant au moins deux symboles. 
   }
 
+  \on[text, top]{
+    \ProblemeR{pcpi}{
+      Un couple $\langle D, d_0 \rangle \in \mathscr{P}\left(\Sigma^+ \times \Sigma^+\right) \times \left(\Sigma^+ \times \Sigma^+\right)$ :
+      \begin{itemize}
+      \item \vspace{-1mm} Un ensemble fini $D$ de \structure{sortes de dominos} de la forme \VDomino{$\alpha$}{$\beta$}
+      \item \vspace{-2mm} Un \structure{domino initial} $d_0 = \VDomino{\gamma}{\delta} \in D$
+      \end{itemize}
+    }{
+      Un mot\footnote[frame]{On peut utiliser chaque domino autant de fois qu'on veut}
+      $\VDomino{\alpha_1}{\beta_1} \,\cdots\, \VDomino{\alpha_k}{\beta_k} \in D^+$ tel que :\par
+      \begin{itemize}
+      \item\vspace{-1mm} $\VDomino{\alpha_1}{\beta_1} = \VDomino{\gamma}{\delta}$
+      \item $\structure{\alpha_{1} \cdots \alpha_{k}} = \example{\beta_{1} \cdots \beta_{k}}$
+      \end{itemize}
+    }
+  }
+  
   \onExampleBlock[bottom=4mm] {Exemples -- Les instances suivantes sont-elles positives ?} {\footnotesize
-    \vspace{-2mm}
     \begin{itemize}
     \item $\left\langle\, \left\{
       \VDomino{a}{ab}, 
@@ -34,34 +50,7 @@
     \end{itemize}
   }
   
-  \on[text, top=0mm, width=1.15\textwidth]{
-    \Probleme{pcpi}{
-      \begin{itemize}
-      \item Un ensemble fini de \structure{sortes de dominos} {\small $D \in \mathscr{P}(\Sigma^+ \times \Sigma^+)$}
-        \begin{itemize}
-        \item Dominos de la forme \VDomino{$\alpha$}{$\beta$}, avec $\alpha$ et $\beta$ des mots sur $\Sigma$
-        \end{itemize}
-      \item Un \structure{domino initial} $d_0 = \VDomino{\gamma}{\delta} \in D$
-      \end{itemize}
-    }{
-      Existe-t-il un mot\footnote[frame]{On peut utiliser chaque domino autant de fois qu'on veut}
-      $\VDomino{\alpha_1}{\beta_1} \,\cdots\, \VDomino{\alpha_k}{\beta_k} \in D^+$ tel que :
-
-      \vspace{1mm}
-      \begin{minipage}{.3\textwidth}
-        \begin{itemize}
-        \item $\VDomino{\alpha_1}{\beta_1} = \VDomino{\gamma}{\delta}$
-        \end{itemize}
-      \end{minipage}%
-      \begin{minipage}{.3\textwidth}
-        \begin{itemize}
-        \item $\structure{\alpha_{1} \cdots \alpha_{k}} = \example{\beta_{1} \cdots \beta_{k}}$
-        \end{itemize}
-      \end{minipage}
-    }
-  }
-
-  \onImage[y=-2mm, x=40mm]{%
+  \onImage[x=30mm]{%
     width=1.8cm,
     title={Emil Post},
     licenselogo={\ccPublicDomain},

@@ -9,20 +9,22 @@
 
   \on[top, text]{
     Un problème de décision \PROBLEM{} est décrit par :
-    \begin{description}
-    \item[Instance :] une entrée possible de \PROBLEM
-    \item[Question :] une question fermée (oui/non) sur les instances
+
+    \Probleme{\PROBLEM}{
+      une entrée possible de \PROBLEM
+    }{
+      une question fermée (oui/non) sur les instances
       \begin{itemize}
       \item Une instance est \alert{positive} si la réponse est ``\structure{oui}''
       \item Une instance est \alert{négative} si la réponse est ``\structure{non}''
       \end{itemize}
-    \end{description}
+    }
   }
 
-  \onExampleBlock[left=.5\textwidth, y=10mm, anchor=north]{Exemple : langage}{
+  \onExampleBlock[left=.47\textwidth, bottom=2mm]{Exemple : langage}{
     Soit $L = a^+ b^+$
-    
-    \Probleme{\example{Decision$_L$}}{
+
+    \Probleme{Decision$_L$}{
       Un mot $u \in \{a, b\}^\star$
     }{
       Est-ce que $u \in L$ ?
@@ -34,10 +36,10 @@
     \end{itemize}
   }
 
-  \onExampleBlock[right=.5\textwidth, y=10mm, anchor=north]{Exemple : test de primalité}{
-    ~
+  \onExampleBlock[right=.47\textwidth, bottom=2mm]{Exemple : test de primalité}{
+    \phantom{Soit $L = a^+ b^+$}
     
-    \Probleme{\example{Primalité}}{
+    \Probleme{Primalité}{
       Un entier $n \in \mathbb{N}$
     }{
       $n$ est-il premier ?

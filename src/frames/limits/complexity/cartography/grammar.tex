@@ -5,26 +5,27 @@
 
 \begin{frame}{Compression par grammaires}
 
-  \on[width=1.1\textwidth, top=-3mm]{
-    \Probleme{SmallestGrammar}{
-      \begin{itemize}
-      \item Un mot $w \in \Sigma^\star$
-      \item Un entier $k$
-      \end{itemize}
+  \on[top=-3mm, text]{
+    \ProblemeR{SmallestGrammar}{
+      Un couple $\langle w, k \rangle \in \Sigma^\star \times k$, tel que :
+      \begin{description}[xxx]
+      \item[$w$ :] un mot à compresser
+      \item[$k$ :] une borne sur la taille de l'encodage
+      \end{description}
     }{
-      Existe-t-il une grammaire algébrique  $G = \langle \Sigma, \Gamma, S, \rightarrow \rangle$ tq :
+      Une grammaire algébrique  $G = \langle \Sigma, \Gamma, S, \rightarrow \rangle$ tq :
       \begin{itemize}
       \item \structure{$\mathcal{L}(G) = \{ w \}$}, et
-      \item la taille de $G$ est au plus $k$ : \structure{$\displaystyle\sum_{A \rightarrow \beta} |\beta| \le k$} ?
+      \item la taille de $G$ est au plus $k$ : \structure{$\displaystyle\sum_{A \rightarrow \beta} |\beta| \le k$}
       \end{itemize}
     }
   }
 
-  \onBlock[y=2mm, anchor=north]{Théorème (admis)}{
+  \onBlock[y=-1mm, anchor=north]{Théorème (admis)}{
     \textsc{SmallestGrammar} est \textsc{np}-complet.
   }
 
-  \onExampleBlock[bottom=3mm]{Exemple pour $w = \texttt{ababababab}$}{
+  \onExampleBlock[bottom=4mm]{Exemple pour $w = \texttt{ababababab}$}{
     Une grammaire minimale pour $w$ est $G_w$ :
     
     \quad\quad$G : \left\{\begin{array}{@{~}r@{~}c@{~}l@{~}}

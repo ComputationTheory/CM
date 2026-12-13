@@ -5,28 +5,29 @@
 
 \begin{frame}{Normalisation d'une base de données}
 
-  \on[width=1.05\textwidth, top=-4mm]{
-    \Probleme{MinimalKey}{
+  \on[top=-4mm, text]{
+    \ProblemeR{MinimalKey}{
+      Un triplet $\langle R, DF, k \rangle$, formé de :
       \begin{itemize}
       \item Un schéma relationnel $R(A_1, \ldots, A_m)$
       \item Un ensemble de dépendances fonctionnelles $DF$
       \item Un entier $k$
       \end{itemize}
     }{
-      Existe-t-il une clé de taille au plus $k$ ? 
+      Une clé de taille au plus $k$
       \begin{itemize}
       \item Ensemble minimal d'attributs $C \subseteq R$ tel que $C^+ = R$
       \end{itemize}
     }
   }
   
-  \onBlock[y=7.5mm, anchor=north]{Théorème (admis)}{
+  \onBlock[y=4mm, anchor=north]{Théorème (admis)}{
     \textsc{MinimalKey} est \textsc{np}-complet.
   }
 
   \onExampleBlock[bottom=2mm]{Exemple}{
     \begin{itemize}
-    \item\vspace{-1mm} Ce schéma a-t-il une clé de taille $\le$ 2 ? ~\uncover<2>{\cmark une seule clé : \example{$\{A\}$} }
+    \item Ce schéma a-t-il une clé de taille $\le$ 2 ? ~\uncover<2>{\cmark une seule clé : \example{$\{A\}$} }
       \begin{itemize}
       \item $R(A,B,C,D)$
       \item $\{A \rightarrow B,\quad B \rightarrow C,\quad C \rightarrow D \}$

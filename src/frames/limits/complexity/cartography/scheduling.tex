@@ -6,7 +6,7 @@
 \begin{frame}{Système d'exploitation temps-réel}
 
   \on[text, top=-3mm]{
-    \Probleme{RT-Scheduling}{
+    \ProblemeR{RT-Scheduling}{
       Un ensemble fini de tâches $J \subseteq \mathbb{N}^3$
       \begin{itemize}
       \item Chaque tâche est un triplet $j = \langle d_j, s_j, e_j \rangle \in J$ :
@@ -17,7 +17,7 @@
         \end{description}
       \end{itemize}
     }{
-      Existe-t-il un ordonnancement $o : J \rightarrow \mathcal{P}(\mathbb{N})$ tel que :
+      Un ordonnancement $o : J \rightarrow \mathcal{P}(\mathbb{N})$ tel que :
       \begin{itemize}
       \item $\forall j \in J,\exists t\in\mathbb{N},~ \structure{o(j) = [t, t + d_j - 1]}$
       \item $\forall j \in J,~\quad\quad\quad         \structure{o(j) \subseteq [s_j, e_j]}$
@@ -26,7 +26,7 @@
     }
   }
 
-  \onBlock[y=-13mm, anchor=north]{Théorème (admis)}{
+  \onBlock[y=-14mm, anchor=north]{Théorème (admis)}{
     \begin{itemize}
     \item \textsc{RT-Scheduling} est \textsc{np}-complet
     \item Version \structure{préemptive} dans \textsc{p}.

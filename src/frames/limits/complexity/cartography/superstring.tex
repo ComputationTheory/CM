@@ -6,25 +6,27 @@
 \begin{frame}{Séquençage du génome}
 
   \on[text, top=-4mm]{
-    \Probleme{ShortestSuperstring}{
-      \begin{itemize}
-      \item Un langage fini $S = \{s_1, ..., s_k\} \subset \Sigma^\star$ 
-      \item Un entier $\ell$
-      \end{itemize}
+    \ProblemeR{ShortestSuperstring}{
+      Un couple $\langle S, \ell \rangle \in \mathscr{P}(\Sigma^\star) \times \mathbb{N}$ tel que :
+      \begin{description}[xxx]
+      \item[$S$ :] un ensemble fini de mots $\{s_1, ..., s_k\}$ 
+      \item[$\ell$ :] une borne sur la super-chaîne à construire
+      \end{description}
     }{
-      Existe-t-il un mot $w \in \Sigma^\star$ tel que :
+      Un mot $w \in \Sigma^\star$ tel que :
       \begin{itemize}
       \item $|w| \le \ell$, et
-      \item pour tout $s_i\in S$, $s_i$ est un facteur de $w$ ?
+      \item pour tout $s_i\in S$, $s_i$ est un facteur de $w$
       \end{itemize}
     }
   }
   
-  \onBlock[y=6mm, anchor=north]{Théorème (admis)}{
+  \onBlock[y=-5mm]{Théorème (admis)}{
     \textsc{ShortestSuperstring} est \textsc{np}-complet.
   }
 
-  \onExampleBlock[y=-7mm, anchor=north]{Exemple : $S = \{ \textsc{tagcg}, \textsc{gcgat}, \textsc{acagt}, \textsc{agtag} \}, \ell = 11$}{
+  \onExampleBlock[y=-10mm, anchor=north]{Exemple : $S = \{ \textsc{tagcg}, \textsc{gcgat}, \textsc{acagt}, \textsc{agtag} \}, \ell = 11$}{
+    \vspace{2mm}
     \centering
     \begin{tikzpicture}[word, size=7mm]
       \cell (c1) {\textsc{a}};

@@ -5,42 +5,45 @@
 
 \begin{frame}{Jeu du Démineur}
 
-  \on[y=7mm, width=1.1\textwidth]{
-    \Probleme{Minesweeper-Consistency}{
-      \begin{itemize}
-      \item Une grille finie $G \subset \mathbb{Z}^2$
-      \item Une fonction partielle $\ell : G \rightharpoonup \{0, \ldots, 8\}$
-      \end{itemize}
-      \centering
-      \begin{tikzpicture}[symbol array, size=3mm]\scriptsize
-        \symbolstyle[draw=black!50, fill=black!25, text=black!40]{0}{0}
-        \symbolstyle[structure]{1}{1}
-        \symbolstyle[example  ]{2}{2}
-        \symbolstyle[alert    ]{3}{3}
-        \symbolmatrix{
-          {0,0,0,0,0,0,0,0,0},
-          {0,0,0,0,0,0,1,1,1},
-          {0,0,0,0,1,1,2,.,.},
-          {1,1,0,0,1,.,2,1,1},
-          {.,3,1,1,1,1,1,0,0},
-          {.,.,.,2,0,0,0,0,0},
-          {.,.,.,3,0,0,0,1,1},
-          {.,.,.,2,1,1,1,1,.},
-          {.,.,.,.,.,.,.,.,.}}
-      \end{tikzpicture}
+  \on[top=-2mm, text]{
+    \ProblemeR{Minesweeper-Consistency}{
+      Un couple $\langle G, \ell \rangle$ :
+      \begin{description}[xxx]
+      \item[$G$] $\subset \mathbb{Z}^2$ : une grille finie 
+      \item[$\ell$] $\in G \rightharpoonup \{0, \ldots, 8\}$ : une fonction partielle
+      \end{description}
     }{
-      Existe-t-il un ensemble $M \subseteq G$ (positions de mines) tel que
+      Un ensemble $M \subseteq G$ de positions de mines tel que :
       \begin{itemize}
       \item $M \cap \dom(\ell) = \emptyset$, et
-      \item $\forall c \in \dom(\ell), \ell(c) = |\{d \in M \mid d \text{ est adjacent à } c\}|$ ?
+      \item $\forall c \in \dom(\ell), \ell(c) = |\{d \in M \mid d \text{ est adjacent à } c\}|$
       \end{itemize}
     }
   }  
 
-  \onBlock[bottom=3mm]{Théorème (admis)}{
+  \onBlock[bottom=15mm]{Théorème (admis)}{
     \textsc{Minesweeper-Consistency} est \textsc{np-}complet.
   }
 
+  \on[bottom=2mm, x=35mm]{
+    \begin{tikzpicture}[symbol array, size=3.5mm]\scriptsize
+      \symbolstyle[draw=black!50, fill=black!25, text=black!40]{0}{0}
+      \symbolstyle[structure]{1}{1}
+      \symbolstyle[example  ]{2}{2}
+      \symbolstyle[alert    ]{3}{3}
+      \symbolmatrix{
+        {0,0,0,0,0,0,0,0,0},
+        {0,0,0,0,0,0,1,1,1},
+        {0,0,0,0,1,1,2,.,.},
+        {1,1,0,0,1,.,2,1,1},
+        {.,3,1,1,1,1,1,0,0},
+        {.,.,.,2,0,0,0,0,0},
+        {.,.,.,3,0,0,0,1,1},
+        {.,.,.,2,1,1,1,1,.},
+        {.,.,.,.,.,.,.,.,.}}
+    \end{tikzpicture}
+  }
+  
   \footnoteref{R. Kaye. \emph{Minesweeper is NP-complete}. The Mathematical Intelligencer (2000)}
   
 \end{frame}
