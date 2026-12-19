@@ -1,0 +1,102 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\begin{frame}{Définitions -- Reconnaissance par automate à pile}
+
+  \on[text, top=-3mm]{
+    Soit $A=\langle \Sigma, \Gamma, \blank, Q, q_0, F, \rightarrow \rangle$ un automate à pile. 
+    \begin{itemize}
+    \item Une \structure{configuration} de $A$ est un triplet \alert{$\langle u, q, \pi \rangle \in \Sigma^\star \times Q \times \Gamma^\star$}
+    \item La \structure{relation d'actions} \alert{$\leadsto_A$} sur les configurations est définie par :\\
+      \vspace{-2mm}\hspace\fill{\footnotesize$\alert{
+          \langle v \cdot u, q, p \pi \rangle \leadsto_A \langle u, q', p' \pi \rangle \hspace{3mm} \Leftrightarrow \hspace{3mm} q\xrightarrow{\smPAtrans{v}{p}{p'}}q'
+        }$}
+    \end{itemize}
+    \begin{description}[xxxxxx]
+    \item[$\mathcal{L}_F(A)$] \vspace{-2mm} est le langage des mots reconnus \alert{par état final}\\
+      \hspace\fill{\footnotesize$\alert{
+          \mathcal{L}_F(A) = \{u \in \Sigma^\star \mid
+          \exists \structure{f\in F}, \exists \structure{\pi\in\Gamma^\star}, \langle u, q_0, \blank \rangle
+          \leadsto_A^\star \langle \varepsilon, \structure{f}, \structure{\pi} \rangle\}
+        }$}
+    \item[$\mathcal{L}_\varepsilon(A)$] \vspace{-1mm} est le langage des mots reconnus \alert{par pile vide}\\
+      \hspace\fill{\footnotesize$\alert{
+          \mathcal{L}_\varepsilon(A) = \{u \in \Sigma^\star \mid
+          \exists \structure{q\in Q}, \langle u, q_0, \blank \rangle \leadsto_A^\star \langle \varepsilon, \structure{q}, \structure{\varepsilon} \rangle\}
+        }$}
+    \item[$\mathcal{L}(A)$] \vspace{-1mm} est le langage des mots reconnus \alert{par état final et pile vide}\\
+      \hspace\fill{\footnotesize$\alert{
+          \mathcal{L}(A) = \{u \in \Sigma^\star \mid
+          \exists \structure{f\in F}, \langle u, q_0, \blank \rangle \leadsto_A^\star \langle \varepsilon, \structure{f}, \structure{\varepsilon} \rangle\}
+        }$}
+    \end{description}
+  }
+  
+  \onExampleBlock[bottom=10mm, text]{Exemple}{
+    \begin{itemize}
+    \item $aabb$ est reconnu par \example{état final} : $\structure{\langle aabb, 0, \blank \rangle} \leadsto^\star \example{\langle \varepsilon, 1, \blank \rangle}$
+    \item $aabb$ est reconnu par \alert{pile vide} : $\structure{\langle aabb, 0, \blank \rangle} \leadsto^\star \alert{\langle \varepsilon, 2, \varepsilon \rangle}$
+    \item $aabb$ n'est pas reconnu par \structure{état final et pile vide} 
+    \end{itemize}
+  }
+
+  \on[bottom=-2mm]{
+    \begin{tikzpicture}[x=23mm, y=7mm]\footnotesize
+      \node[example ob=<1>, structure on=<7>] (c1) at (0,0) {$\langle aabb,        0,   \blank   \rangle$};
+      \node                                   (c2) at (0,1) {$\langle aabb,        1,   \blank   \rangle$};
+      \node[example ob=<2>                  ] (c3) at (1,0) {$\langle abb,         0,  A\blank   \rangle$};
+      \node                                   (c4) at (1,1) {$\langle abb,         1,  A\blank   \rangle$};
+      \node[example ob=<3>                  ] (c5) at (2,0) {$\langle bb,          0, AA\blank   \rangle$};
+      \node[example ob=<4>                  ] (c6) at (2,1) {$\langle bb,          1, AA\blank   \rangle$};
+      \node[example ob=<5>                  ] (c7) at (3,1) {$\langle b,           1,  A\blank   \rangle$};
+      \node[example ob=<6>, example on=<7>  ] (c8) at (3,0) {$\langle \varepsilon, 1,   \blank   \rangle$};
+      \node[alert on=<7>                    ] (c9) at (4,0) {$\langle \varepsilon, 2, \varepsilon\rangle$};
+      
+      \path[example ob=<1>] (c1) edge[leadsto] (c2);
+      \path[example ob=<1>] (c1) edge[leadsto] (c3);
+      \path[example ob=<2>] (c3) edge[leadsto] (c4);
+      \path[example ob=<2>] (c3) edge[leadsto] (c5);
+      \path[example ob=<3>] (c5) edge[leadsto] (c6);
+      \path[example ob=<4>] (c6) edge[leadsto] (c7);
+      \path[example ob=<5>] (c7) edge[leadsto] (c8);
+      \path[example ob=<6>] (c8) edge[leadsto] (c9);
+    \end{tikzpicture}
+  }
+
+  \on[y=-8mm, x=-14mm]{
+    \begin{tikzpicture}[pushdown, x=14mm]\small
+      \state[example ob=<-3>,structure on=<7>,initial ] (a) at (0,0) {$0$}; 
+      \state[example ob=<4-6>,example on=<7>,accepting] (b) at (1,0) {$1$}; 
+      \state[alert on=<7>                           ] (c) at (2,0) {$2$}; 
+      
+      \path[example ob=<1-2>] (a) edge[loop above, looseness=4pt] node        {\smPAtrans{a}{\varepsilon}{A}}                     (a);
+      \path[example ob=<3>]   (a) edge                            node[above] {\smPAtrans{\varepsilon}{\varepsilon}{\varepsilon}} (b);
+      \path[example ob=<4-5>] (b) edge[loop above, looseness=4pt] node        {\smPAtrans{b}{A}{\varepsilon}}                     (b);
+      \path[example ob=<6>]   (b) edge                            node[above] {\smPAtrans{\varepsilon}{\blank}{\varepsilon}}      (c);
+    \end{tikzpicture}
+  }
+
+  \on[y=-10mm, x=30mm]{
+    \begin{tikzpicture}[word, size=6mm]
+      \cell[example on=<-1>, fade ob=<2->]{$a$};    \smhead [on=<1>,   example]
+      \cell[example ob=<-2>, fade ob=<3->]{$a$};    \smhead [ob=<2>,   example]
+      \cell[example ob=<-4>, fade ob=<5->]{$b$};    \smhead [ob=<3-4>, example]
+      \cell[example ob=<-5>, fade ob=<6->]{$b$};    \smhead [ob=<5>,   example]
+      \cell[open before, open after, open sides]{}; \smheadb[ob=<6->,  example]
+    \end{tikzpicture}
+  }
+
+  \on[y=-22mm, x=50mm]{
+    \begin{tikzpicture}[stack, size=6mm]
+      \cell[example on=<1-6>]{\only<1-6>{$\blank$}};  \smhead[on=<{1,6}>, example]
+      \cell[example ob=<2-5>]{\onlyb<2-5>{$A$}};      \smhead[ob=<{2,5}>, example]
+      \cell[example ob=<3-4>]{\onlyb<3-4>{$A$}};      \smhead[ob=<{3,4}>, example]
+    \end{tikzpicture}
+  }
+
+\end{frame}
+
+\endgroup
+\endinput

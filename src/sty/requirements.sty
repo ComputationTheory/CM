@@ -60,7 +60,7 @@
 %  innerbottommargin=8pt]{problembox}
  
 \DeclareMathOperator\eqdef{\stackrel{\text{def}}{=}}
-\DeclareMathOperator\valid{valid}
+\DeclareMathOperator\valid{\vdash}
 \DeclareMathOperator\dom{dom}
 
 \providecommand\cmark{\example{\text{\ding{51}}}}
@@ -108,6 +108,10 @@
 
 \RequirePackage{silence}
 \WarningFilter{latex}{Label(s) may have changed}
+
+\newcommand\unique{\exists?}
+\newcommand\existsunique{\exists!}
+
 
 \mode<all>
 \endinput

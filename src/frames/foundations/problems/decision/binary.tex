@@ -3,28 +3,33 @@
 
 \begingroup
 
-\begin{frame}{Problème binaire et problème de décision}
+\begin{frame}{Problème de décision}
 
-  Un \structure{problème binaire} est une question dont la réponse est \alert{oui} ou \alert{non} en fonction de ses \structure{entrées}.
+  \onBlock[top=-2mm]{Définition -- Problème de décision}{
+    \vspace{1mm}
+    Un \structure{problème de décision} est une question dont la réponse est \alert{oui} ou \alert{non}.
+  }
+  
+  \onExampleBlock{Exemples}{
+    \begin{description}[Données :]
+    \item[Primalité :] un entier est-il premier ?  
+    \item[Vision :] une image donnée contient-elle un chat ? 
+    \item[Données :] une requête donnée retourne-t-elle des résultats ?  
+    \item[Sudoku :] une grille donnée peut-elle être remplie ? 
+    \item[SAT :] une formule en forme normale conjonctive est-elle satisfiable ? 
+    \item[Preuve :] une proposition est-elle démontrable dans une théorie ? 
+    \item[Langage :] étant donnés un mot $u$ et un langage $L$, a-t-on $u\in L$ ? 
+    \end{description}
+  }
 
-  \begin{exampleblock}{Exemples}
-    \begin{itemize}
-    \item \example{Primalité :} un entier est-il premier ?  
-    \item \example{Classification :} une image donnée contient-elle un chat ? 
-    \item \example{Base de données :} une requête donnée retourne-t-elle des résultats ?  
-    \item \example{Sudoku :} une grille donnée peut-elle être remplie ? 
-    \item \example{SAT :} une formule en forme normale conjonctive est-elle satisfiable ? 
-    \item \example{Preuve :} un énoncé de théorème est-il démontrable dans une théorie ? 
-    \item \example{Décision :} étant donnés un mot $u$ et un langage $L$, a-t-on $u\in L$ ? 
-    \end{itemize}
-  \end{exampleblock}
   \pause
-  \begin{alertblock}{Observations}
+
+  \onAlertBlock<2->[bottom]{Observations}{
     \begin{itemize}
     \item En informatique, les entrées sont toujours encodables par des mots
-    \item \alert{Les problèmes binaires sont encodés par des langages}
+    \item \alert{Les problèmes de décision sont encodés par des langages}
     \end{itemize}
-  \end{alertblock}
+  }
   
 \end{frame}
 

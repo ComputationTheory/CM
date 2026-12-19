@@ -5,41 +5,40 @@
 
 \begin{frame}{Décision de l'appartenance à un langage contextuel}
 
-  \vspace{-1mm}
-  \begin{block}{Problème de décision}
-    Soit $L$ un langage de type 0 ou 1.
-    
-    \Probleme{\structure{Decision$_L$}}{
-      Un mot \structure{$u \in \Sigma^\star$}
+  \onBlock[top=-3mm]{Problème universel pour les langages contextuels}{
+    \Probleme{\structure{Universal$_{\textsc{cs}}$}}{
+      \begin{itemize}
+      \item Une grammaire contextuelle \structure{$G = \langle \Sigma, \Gamma, S, \rightarrow \rangle$}
+        \begin{itemize}
+        \item Sans la règle $S \rightarrow \varepsilon$, traitée séparément
+        \end{itemize}
+      \item Un mot \structure{$u \in \Sigma^\star$}
+      \end{itemize}
     }{
-      Est-ce que \structure{$u \in L$} ?
+      Est-ce que \structure{$u \in \mathcal{L}(G)$} ?
     }
-  \end{block}
-
-  \vspace{-2mm}
-  \begin{block}{Algorithme de recherche ascendante par force brute} 
-  \vspace{-1mm}
-
-    \begin{description}
-    \item [Entrées :]
-      \begin{itemize}
-      \item Une grammaire $G$, si possible contextuelle
-      \item Un mot $u$
-      \end{itemize}
-    \item [Sortie :] \example{$u \in \mathcal{L}(G)$}, \structure{$u \notin \mathcal{L}(G)$}, ou \alert{boucle infinie}
-    \item [Teminaison :] 
-      \begin{itemize}
-      \item garantie si $G$ est contextuelle (décision)
-      \item garantie si $G$ est générale et $u \in L$ (semi-décision)
-      \end{itemize}
-    \item [Complexité :] 
-      \begin{itemize}
-      \item exponentielle par rapport à $|u|$ si $G$ est contextuelle
-      \item non bornée si $G$ est générale (même si $u \in L$)
-      \end{itemize}
-    \end{description}
-  \end{block}
+  }
   
+  \onBlock[y=-10mm]{Deux stratégies de recherche d'une génération}{
+    \begin{itemize}
+    \item \structure{Recherche descendante} : partir de $S$ pour atteindre $u$
+      \begin{itemize}
+      \item Appliquer les règles de production de gauche à droite
+      \end{itemize}
+    \item \structure{Recherche ascendante} : partir de $u$ pour atteindre $S$
+      \begin{itemize}
+      \item Appliquer les règles de production de droite à gauche
+      \end{itemize}
+    \end{itemize}
+  }
+
+  \onBlock[bottom]{Algorithme de recherche ascendante par force brute}{
+    \begin{itemize}
+    \item Explorer en largeur le graphe des dérivations inverses
+    \item Ne jamais explorer deux fois le même mot
+    \end{itemize}
+  }
+
 \end{frame}
 
 \endgroup

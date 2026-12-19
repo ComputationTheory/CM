@@ -3,43 +3,51 @@
 
 \begingroup
 
-\begin{frame}[fragile]{Terminaison de l'algorithme}
+\begin{frame}[fragile]{Analyse de l'algorithme}
 
-  \begin{block}{Grammaires contextuelles}
+  \onBlock[top=-3mm]{Grammaires contextuelles}{
     \begin{itemize}
-    \item L'algorithme donne une \structure{réponse} :
-      \begin{itemize}
-      \item \alert{\True} si le mot appartient au langage
-      \item \alert{\False} si le mot n'appartient pas au langage
-      \end{itemize}
-    \item \structure{Démonstration :}
+    \item\vspace{1mm} L'algorithme donne une \structure{réponse} :
+      \begin{description}
+      \item[Si $u \in \mathcal{L}(G)$ :] $\cmark$
+      \item[Si $u \notin \mathcal{L}(G)$ :] $\xmark$ 
+      \end{description}
+    \item\vspace{1mm} \structure{Complexité :} exponentielle par rapport à $|u|$
+    \item\vspace{1mm} \structure{Démonstration :}
       \begin{itemize}
       \item Si $v \vdash w$, alors $|v| \le |w|$, car les règles sont $\alpha A \beta \rightarrow \alpha \gamma \beta$, avec $\gamma\neq \varepsilon$
       \item Il y a un nombre fini de mots de $(\Sigma \cup \Gamma)^\star$ de taille au plus $|u|$
       \end{itemize}
-      \begin{center}
-        Les langages contextuels sont \alert{décidables}.
-      \end{center}
     \end{itemize}
-  \end{block}
-  \pause
-  \begin{block}{Grammaires non-restreintes}
+  }
+    
+  \onBlock<2->[bottom=-6mm]{Grammaires non-restreintes}{
     \begin{itemize}
-    \item L'algorithme donne une \structure{semi-réponse} :
-      \begin{itemize}
-      \item \alert{\True} si le mot appartient au langage
-      \item \alert{\False} ou \alert{boucle infiniment} si le mot n'appartient pas au langage
-      \end{itemize}
-    \item \structure{Contre-exemple :} {\footnotesize$G = \langle \{a\}, \{S\}, S, \{S \rightarrow a, SS \rightarrow S\}\rangle$\\
-      $\{aa\} \leftarrow \{aS, Sa\} \leftarrow \{SS\} \leftarrow \{SSS\} \leftarrow \{SSSS\} \leftarrow ...$}
-      \begin{center}
-        Ces langages sont \alert{semi-décidable}, mais \alert{indécidables} en général.\\
-        \alert{Comment le démontrer ?}
-      \end{center}
+    \item\vspace{1mm} L'algorithme donne une \structure{semi-réponse} :
+      \begin{description}
+      \item[Si $u \in \mathcal{L}(G)$ :] $\cmark$
+      \item[Si $u \notin \mathcal{L}(G)$ :] $\xmark$ ou \alert{boucle infinie}
+      \end{description}
+    \item\vspace{1mm} \example{Contre-exemple : $G = \langle \{a\}, \{S\}, S, \{S \rightarrow a, SS \rightarrow S\}\rangle$
+      $$
+      aa\leftarrow aS\leftarrow SS\leftarrow SSS\leftarrow SSSS\leftarrow\cdots
+      $$
+      }
     \end{itemize}      
-  \end{block}
+  }
 
+  \on<3->[right=.4\textwidth, y=27mm]{
+    Les langages contextuels\\ sont \alert{décidables}.
+  }
+
+  \on<3->[right=.4\textwidth, y=-15mm]{
+    Langages \alert{semi-décidables}, \\
+    mais \alert{indécidables} en général.\\
+    \alert{Comment le démontrer ?}
+  }
+  
 \end{frame}
 
 \endgroup
 \endinput
+

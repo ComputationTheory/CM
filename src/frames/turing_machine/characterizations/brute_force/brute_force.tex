@@ -25,6 +25,7 @@
   }
 
   \onExampleBlock[y=-2mm]{$abc \in L$}{
+    \vspace{1mm}
     $\begin{array}{@{}l@{~~~~}l@{~~}l@{~~}l@{~~}l@{~~}l@{~~}l@{}}
       \alert<1>{\{\alertb<2>{ab}\structureb<2>{c}\}}
       \uncover<2->{&\leftarrow & \{\alertb<2>{aB}\structureb<3>{c}, \alertb<3>{ab}\structureb<2>{C}\}}
@@ -37,12 +38,13 @@
   }
 
   \onExampleBlock<5->[bottom]{$abbc \notin L$}{
+    \vspace{1mm}
     $\begin{array}{@{}l@{~~}c@{~~}l@{~~}c@{~~}l@{}}
       \alert{\{abbc\}} & \leftarrow & \{aBbc, abBc, abbC\} & \leftarrow & \{aBBc, aBbC, abBC\} \\
       & \leftarrow & \{aBBC, abBX\} & \leftarrow & \{aBBX, abCX\} \\
       & \leftarrow & \{aBCX, abCB\} & \leftarrow & \{aBXX, aBCB\} \\
       & \leftarrow & \{aCXX, aBXB\} & \leftarrow & \{aCBX, aCXB\} \\
-      & \leftarrow & \{aCCX, aCBB\} & \leftarrow & \{aCCB, aCBB\} \\
+      & \leftarrow & \{aCCX, aCBB,SX\} & \leftarrow & \{aCCB, SB\} \\
       & \leftarrow & \alert{\emptyset} \\
     \end{array}$
   }

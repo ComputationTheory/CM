@@ -1,0 +1,85 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\begin{frame}{Définitions -- Reconnaissance par un AFN}
+  
+  \on[text, top=-1mm]{
+    Soit $A=\langle \Sigma, Q, I, F, \rightarrow \rangle$ un AFN.
+
+    \begin{itemize}
+
+    \item Une \structure{configuration} de $A$ est un couple \alert{$\langle u, q \rangle \in \Sigma^\star \times Q$}
+
+    \item La \structure{relation d'actions} \alert{$\leadsto_A$} sur les configurations est définie par :\\
+      
+      \vspace{-2mm}
+      $$\alert{
+        \langle a \cdot u, q \rangle \leadsto_A \langle u, q' \rangle \hspace{3mm} \Leftrightarrow \hspace{3mm} q\xrightarrow{a}q'
+      }$$
+      
+    \item Le langage \structure{reconnu} par $A$ est l'ensemble des mots reconnus par $A$\\
+
+      \vspace{-2mm}
+      $$\alert{
+        \mathcal{L}(A) \eqdef \left\{u \in \Sigma^\star \,\middle\mid\, \exists i\in I, \exists f\in F,  \langle u, i \rangle \leadsto_A^\star \langle \varepsilon, f\rangle\right\}
+      }$$
+    \item La classe des langages \structure{reconnaissables} par un AFN est notée $\alert{\textsc{rec}}$.
+
+    \end{itemize}
+  }
+  
+  \onExampleBlock[bottom]{Exemple : $bbc \in \mathcal{L}(A)$}{
+
+    \vspace{2mm}
+    \begin{tikzpicture}
+      \node[example on=<1>] (c1) at (0,1) {$\langle bbc,         3\rangle$};
+      \node                 (c2) at (1,2) {$\langle bc,          3\rangle$};
+      \node[example ob=<2>] (c3) at (1,0) {$\langle bc,          4\rangle$};
+      \node                 (c4) at (3,2) {$\langle c,           3\rangle$};
+      \node[example ob=<3>] (c5) at (2,1) {$\langle c,           4\rangle$};
+      \node[example ob=<4>] (c6) at (3,0) {$\langle c,           2\rangle$};
+      \node[example ob=<5>] (c7) at (5,0) {$\langle \varepsilon, 2\rangle$};
+      
+      \path[              ] (c1) edge[leadsto] (c2);
+      \path[example on=<1>] (c1) edge[leadsto] (c3);
+      \path[              ] (c2) edge[leadsto] (c4);
+      \path[              ] (c2) edge[leadsto] (c5);
+      \path[example ob=<2>] (c3) edge[leadsto] (c5);
+      \path[example ob=<3>] (c5) edge[leadsto] (c6);
+      \path[example ob=<4>] (c6) edge[leadsto] (c7);
+    \end{tikzpicture}
+  }
+  
+  \on[y=-25mm, x=10mm]{
+    \begin{tikzpicture}[word, size=7mm]
+      \oldcell[open]{}
+      \oldcell[fade, example on=<1> ]{b} \smhead[on=<1>,   example]
+      \oldcell[fade, example on=<-2>]{b} \smhead[ob=<2>,   example]
+      \oldcell[fade, example on=<-4>]{c} \smhead[ob=<3-4>, example]
+      \oldcell[open]{}             \smhead[ob=<5>,   example]
+    \end{tikzpicture}
+  }
+  
+  \on[y=-25mm, x=.4\textwidth]{
+    \begin{tikzpicture}[automaton, size=15mm]
+      \state[initial                   ] (1) at (0,1) {$1$}; 
+      \state[example ob=<4->, accepting] (2) at (1,1) {$2$}; 
+      \state[example on=<1>,  initial  ] (3) at (0,0) {$3$}; 
+      \state[example ob=<2-3>          ] (4) at (1,0) {$4$};
+      
+      \path                 (1) edge             node       {$a$}           (2);
+      \path                 (1) edge[loop above] node       {$a$}           (1);
+      \path[example on=<1>] (3) edge             node[swap] {$b$}           (4);
+      \path                 (3) edge[loop below] node       {$b$}           (3);
+      \path[example ob=<2>] (4) edge[loop below] node       {$b$}           (4);
+      \path[example ob=<4>] (2) edge[loop above] node       {$c$}           (2);
+      \path[example ob=<3>] (4) edge             node[swap] {$\varepsilon$} (2);
+    \end{tikzpicture}
+  }
+
+\end{frame}
+
+\endgroup
+\endinput

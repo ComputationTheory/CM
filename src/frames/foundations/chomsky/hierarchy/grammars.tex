@@ -5,35 +5,117 @@
 
 \begin{frame}{Classification des grammaires}
 
-  On dit qu'une grammaire $G = \langle \Sigma, \Gamma, S, \rightarrow \rangle$ \structure{est de type} $i \in \{0, 1, 2, 3\}$ si :
-  \begin{description}[xType 0 :]
-  \item[Type 0 :] \vspace{2mm} $G$ est grammaire \alert{non-containte} si pour toute règle $\structure{\alpha \rightarrow \beta}$ \\
-    \begin{itemize}
-    \item \structure{$\alpha$} contient au moins un non-terminal de $\Gamma$
-    \item[\example{Exemple :}] $a B c \rightarrow B a$
-    \end{itemize}
-  \item[Type 1 :] \vspace{2mm}$G$ est grammaire \alert{contextuelle} si pour toute règle $\structure{\alpha \rightarrow \beta}$ \\
-    \begin{itemize}
-    \item \structure{$\alpha = g A d$} et \structure{$\beta = g \gamma d$} avec \structure{$A \in \Gamma$} et \structure{$\gamma \neq \varepsilon$}
-    \item[\example{Exemple :}] $a B c \rightarrow ac B ac \mid acac$ 
-    \end{itemize}
-  \item[Type 2 :] \vspace{2mm}$G$ est grammaire \alert{algébrique} si pour toute règle $\structure{\alpha \rightarrow \beta}$ \\
-    \begin{itemize}
-    \item \structure{$\alpha \in \Gamma$}
-    \item[\example{Exemple :}] $S \rightarrow a S b \mid \varepsilon$ 
-    \end{itemize}
+  \on[top=-2mm, text]{
+    On dit qu'une grammaire $G = \langle \Sigma, \Gamma, S, \rightarrow \rangle$ \structure{est de type} $i \in \{0, 1, 2, 3\}$ si \\
+    ses règles sont de la forme :
+  }
 
-  \item[Type 3 :] \vspace{2mm}$G$ est grammaire \alert{rationnelle} si $G$ est dans l'un des deux cas :
-    \begin{itemize}
-    \item \alert{rationnelle droite :} $\forall \structure{\alpha \rightarrow \beta}$,  \structure{$\alpha \in \Gamma$} et \structure{$\beta \in (\Sigma \cdot \Gamma^?)^?$}
-    \item[\example{Exemple :}] $S \rightarrow aS \mid b \mid \varepsilon$ 
-    \end{itemize}
-    \begin{itemize}
-    \item \alert{rationnelle gauche :} $\forall \structure{\alpha \rightarrow \beta}$,  \structure{$\alpha \in \Gamma$} et \structure{$\beta \in (\Gamma^? \cdot \Sigma)^?$}
-    \item[\example{Exemple :}] $S \rightarrow Sa \mid b \mid \varepsilon$ 
-    \end{itemize}
-  \end{description}
+  \on[y=-3mm]{
+    \begin{tikzpicture}[2Darray, y=11mm, all cells/.style={draw=structure}, all headers/.append style={rounded corners=3mm}]
+      \newcolumn[width=.23\linewidth,  cell=header west]
+      \newcolumn[width=.76\linewidth, cell={align=left, inner sep=5pt}]
+      
+      \cell{
+        Type 0 :\\
+        Non-restreinte
+      };
+      \cell{
+        \vspace{-2mm}
+        $$\structure{\alpha A \beta \rightarrow \gamma}$$
 
+        \vspace{-2mm}
+        \example{Exemple :} $a B c \rightarrow B a$
+      };
+      
+      \moverow[height=18mm]
+      \cell{
+        Type 1 :\\
+        Contextuelle
+      };
+      \cell{
+        \begin{minipage}{\linewidth/2}
+          \begin{itemize}\small
+          \item Contextuelle stricte :
+          \end{itemize}
+          $$\structure{
+            \alpha A \beta \rightarrow \alpha \delta \beta
+          }$$
+        \end{minipage}%
+        \begin{minipage}{\linewidth/2}
+          \begin{itemize}\small
+          \item Contextuelle étendue :
+          \end{itemize}
+          $$\structure{
+            S \rightarrow \varepsilon
+            \quad
+            \alpha A \beta \rightarrow \alpha \zeta \beta
+          }$$
+        \end{minipage}
+
+        \vspace{2mm}
+        \example{Exemple :} $a B c \rightarrow ac B ac \mid acac$ 
+      };
+      
+      \moverow
+      \cell{
+        Type 2 :\\
+        Algébrique
+      };
+      \cell{
+        \vspace{-2mm}
+        $$\structure{A \rightarrow \gamma}$$
+
+        \vspace{-2mm}
+        \example{Exemple :} $S \rightarrow a S b \mid \varepsilon$ 
+      };
+      
+      \moverow[height=18mm]
+      \cell{
+        Type 3 :\\
+        Rationnelle
+      };
+      \cell{
+        \begin{minipage}{\linewidth/2}
+          \begin{itemize}\small
+          \item Rationnelle droite :
+          \end{itemize}
+          $$\structure{
+            A \rightarrow aB
+            \quad
+            A \rightarrow a
+            \quad
+            A \rightarrow \varepsilon
+          }$$
+          \example{Exemple :} $S \rightarrow aS \mid b \mid \varepsilon$ 
+        \end{minipage}%
+        \begin{minipage}{\linewidth/2}
+          \begin{itemize}\small
+          \item Rationnelle gauche :
+          \end{itemize}
+          $$\structure{
+            A \rightarrow Ba
+            \quad
+            A \rightarrow a
+            \quad
+            A \rightarrow \varepsilon
+          }$$
+          \example{Exemple :} $S \rightarrow Sa \mid b \mid \varepsilon$ 
+        \end{minipage}
+      };
+    \end{tikzpicture}
+  }
+
+  \on[bottom=3mm, text]{
+    Avec \quad
+    $a \in \Sigma$, \quad
+    $A,B \in \Gamma$, \quad
+    $\alpha, \beta, \gamma \in (\Sigma \cup \Gamma)^\star$, \quad
+    $\delta \in (\Sigma \cup \Gamma)^+$, \quad
+    $\zeta \in (\Sigma \cup \Gamma \setminus \{S\})^+$
+  }
+
+  \footnoteref{N. Chomsky. \emph{Three models for the description of language}. IRE Transactions on information theory (1956)}
+  
 \end{frame}
 
 \endgroup

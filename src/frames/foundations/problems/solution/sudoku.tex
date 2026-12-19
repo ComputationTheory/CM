@@ -1,0 +1,45 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\begin{frame}{Exemple : Remplissage d'une grille de Sudoku}
+
+  \on[text, y=-2mm]{
+    \ProblemeR{Generalized-Sudoku} {
+      Une grille partiellement remplie :
+      \begin{itemize}
+      \item Un entier $n \in \mathbb{N}$
+      \item Une fonction partielle $G : \left\{1, \ldots, n^2\right\}^2 \rightharpoonup \left\{1, \ldots, n^2 \right\}$
+      \end{itemize}
+
+      \centering
+      \begin{tikzpicture}[2Darray, size=3mm]\footnotesize
+        \newcolumn[repeat=3] \newcolumn[skip=1pt] \newcolumn[repeat=2] \newcolumn[skip=1pt] \newcolumn[repeat=2]
+        \newrow   [repeat=3] \newrow   [skip=1pt] \newrow   [repeat=2] \newrow   [skip=1pt] \newrow   [repeat=2]
+        \arraymatrix{
+          { ,5,3, , ,8,4,7, },
+          { ,4,9, ,6, , , ,3},
+          { , , , , ,3, ,6, },
+          { , , ,2,1, , , ,9},
+          { , ,8, , , ,2, , },
+          {9, , , ,7,4, , , },
+          { ,2, ,4, , , , , },
+          {7, , , ,2, ,8,3, },
+          { ,8,5,9, , ,1,2, }}
+      \end{tikzpicture}
+    }{
+      Une grille complètement remplie $S : \left\{1, \ldots, n^2\right\}^2 \rightarrow \left\{1, \ldots, n^2 \right\}$
+      \begin{itemize}
+      \item $\forall c \in \dom(G), S(c) = G(c)$
+      \item chaque nombre apparaît une fois par \structure{ligne} de $S$
+      \item chaque nombre apparaît une fois par \structure{colonne} de $S$
+      \item chaque nombre apparaît une fois par \structure{bloc de $n\times n$ cases} de $S$
+      \end{itemize}
+    }
+  }
+  
+\end{frame}
+
+\endgroup
+\endinput

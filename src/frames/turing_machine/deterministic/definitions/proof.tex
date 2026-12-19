@@ -1,0 +1,84 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\begin{frame}{Démonstration}
+  
+  \on[top=-2mm, text]{
+    \begin{description}[$\supseteq$ :]
+    \item[$\textsc{r} \subseteq \textsc{re} \cap \textsc{co-re}$ :]
+      Si $L$ est décidable, son complémentaire l'est aussi.
+      \begin{itemize}
+      \item Il suffit d'inverser les réponses de la machine.
+      \end{itemize}
+    \item[$\textsc{r} \supseteq \textsc{re} \cap \textsc{co-re}$ :]
+      On exécute un \structure{produit} des deux machines.
+      \begin{itemize}
+      \item L'une des deux finit nécessairement par accepter.
+      \end{itemize}
+    \end{description}
+    $$
+    \alert{
+      \left\langle \structure{q_1}, \example{q_2} \right\rangle
+      \xrightarrow{\smGroup{
+          \smTMtrans[\structure{\textsc{l}}]{\structure{a_1}}{\structure{b_1}}{\structure{d_1}}
+          \smTMtrans[\example{\overline{\textsc{l}}}]{\example{a_2}}{\example{b_2}}{\example{d_2}}
+      }}_{1\times 2}
+      \left\langle \structure{q'_1}, \example{q'_2} \right\rangle
+    }
+    \quad\Leftrightarrow\quad
+    \structure{q_1 \xrightarrow{\smTMtrans{a_1}{b_1}{d_1}}_1 q'_1}
+    \land
+    \example{q_2 \xrightarrow{\smTMtrans{a_2}{b_2}{d_2}}_2 q'_2}
+    $$
+  }
+  
+  \on<4->[x=-25mm, y=-20mm]{
+    \begin{tikzpicture}[turingMachine, x=15mm, y=15mm]\scriptsize
+      \begin{scope}[draw=structure, text=structure]
+        \state[structure on=<-5>, initial above] (0) at (0,2) {$0$}; 
+        \state[structure ob=<6>,accepting      ] (1) at (1,2) {$1$}; 
+        \path     (0) edge[loop left]   node         {\smAlign{\smTMtransR[\textsc{l}]{b}{\blank}\smTMtransL[\textsc{l}]{\blank}{\blank}}}  (0);
+        \path     (0) edge              node         {\smTMtransL[\textsc{l}]{a}{a}}      (1);
+      \end{scope}
+      
+      \begin{scope}[draw=example, text=example]
+        \state[example, initial right] (a) at (2,1) {$a$}; 
+        \state[accepting]              (b) at (2,0) {$b$}; 
+        \path                  (a) edge[loop above]   node         {\smAlign{\smTMtransR[\overline{\textsc{l}}]{b}{b}\smTMtransS[\overline{\textsc{l}}]{a}{a}}}           (a);
+        \path                  (a) edge               node         {\smTMtransL[\overline{\textsc{l}}]{\blank}{\blank}}      (b);
+      \end{scope}
+      
+      \begin{scope}[draw=alert, text=alert]
+        \state[rectangle,alert on=<-5>,  initial] (a0) at (0,1) {$\langle 0, a \rangle$}; 
+        \state[rectangle,                       ] (b0) at (0,0) {$\langle 0, b \rangle$}; 
+        \state[rectangle,alert ob=<6>, accepting] (a1) at (1,1) {$\langle 1, a \rangle$}; 
+        \state[rectangle,                       ] (b1) at (1,0) {$\langle 1, b \rangle$}; 
+        \path (a0) edge[loop above] (a0);
+        \path (a0) edge             (b0);
+        \path (a0) edge             (a1);
+      \end{scope}
+    \end{tikzpicture}
+  }
+
+  \on<4->[x=30mm, y=-18mm]{
+    \begin{tikzpicture}[tape={\textsc{l}:}, draw=structure, text=structure, size=7mm]
+      \oldcell{\only<4>{b}} \smhead<4,6> 
+      \oldcell{a} \smheadb<5> 
+      \oldcell{b} 
+    \end{tikzpicture}
+  }
+
+  \on<4->[x=30mm, y=-33mm]{
+    \begin{tikzpicture}[tape={$\overline{\textsc{l}}$:}, draw=example, text=example, size=7mm]
+      \oldcell{b} \smhead<4>
+      \oldcell{a} \smheadb<5->
+      \oldcell{b}
+    \end{tikzpicture}
+  }
+
+\end{frame}
+
+\endgroup
+\endinput

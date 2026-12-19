@@ -7,23 +7,29 @@
 
 \begin{frame}{Problème de décision}
 
-  \begin{block}{Définition -- Problème de décision formel}
-    Un \structure{problème de décision formel} est un langage \alert{$\PROBLEM{} \in \textsc{lang}$}. 
-  \end{block}
+  \onAlertBlock[top=-3mm]{Encodage d'un problème de décision par un langage}{
+    \begin{itemize}
+    \item En informatique, toute instance peut être encodée par un mot.
+    \item L'ensemble des instances positives forme alors un langage.
+    \end{itemize}
+  }
+  
+  \onBlock[bottom=1mm]{Définition -- Problème de décision formel}{
+    \begin{itemize}
+    \item\vspace{.5mm} Un \structure{problème de décision formel} est un langage \alert{$\PROBLEM{} \in \textsc{lang}$}. 
+    \item Un \structure{problème de décision contraint} est un couple \alert{$\PROBLEM{} = \langle I, P \rangle$} :
+      \begin{description}
+      \item[$I \in \textsc{lang}$] est le langage des \structure{instances} de \PROBLEM{}
+      \item[$P \subseteq I$] est le langage des \structure{instances positives} de \PROBLEM{}
+      \end{description}
+    \end{itemize}
 
-  \begin{block}{Définition -- Problème de décision (à domaine) contraint}
-    Un \structure{problème de décision contraint} est un couple \alert{$\PROBLEM{} = \langle I, P \rangle$}, où :
-    \begin{description}
-    \item[$I \in \textsc{lang}$] est le langage des \structure{instances} de \PROBLEM{}
-    \item[$P \subseteq I$] est le langage des \structure{instances positives} de \PROBLEM{}
-    \end{description}
-  \end{block}
-
-  \begin{block}{Notations}
+    \vspace{1mm}
     \begin{tikzpicture}[2Darray, x=25mm, y=6mm]
       \newrow   [cell=header north]
       \newcolumn[width=33mm, cell=header west]
-      \movefront
+
+      \cell[draw=none, fill=none]{\Large Notations};
       \arrayrow{
         $L \in \textsc{lang}$,
         {$\langle I,P\rangle \in \textsc{lang}^2$},
@@ -54,7 +60,7 @@
         $\textsc{neg}(\PROBLEM)$
       }
     \end{tikzpicture}
-  \end{block}
+  }
 
 \end{frame}
 

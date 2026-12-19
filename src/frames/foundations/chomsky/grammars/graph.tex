@@ -5,18 +5,20 @@
 
 \begin{frame}{Graphe de dérivation}
 
-  \on[top=-2mm, text]{
+  \on[top, text]{
     Soit \alert{$G = \langle \Sigma, \Gamma, S, \rightarrow \rangle$} une grammaire non-restreinte.
   }
   
-  \onBlock[y=24mm]{Graphe de dérivation}{
+  \onBlock[y=21mm]{Graphe de dérivation}{
     \begin{itemize}
     \item En général, une dérivation ne peut plus être représentée par un arbre.
     \item Dans ce cas, on représente parfois une génération par un graphe.
     \end{itemize}
   }
   
-  \onExampleBlock[y=0mm]{Exemple : génération de $\{a^n b^n c^n \mid n>0\}$}{
+  \onExampleBlock[y=6mm]{Exemple : génération de $\{a^n b^n c^n \mid n>0\}$}{}
+
+  \on[y=-20mm, x=-30mm]{
     $\left\{\begin{array}{rcl}
     S  & \rightarrow & \structure<2>{aSBC} \mid \example<2>{aBC}  \\
     CB & \rightarrow & \alert<3>{BC}   \\
@@ -26,7 +28,7 @@
     \end{array}\right.$
   }
   
-  \on[bottom=0mm, x=20mm]{
+  \on[y=-20mm, x=20mm]{
     \begin{tikzpicture}
       \node (40) at (2,4.0) {$S$};
       \uncover<2->{

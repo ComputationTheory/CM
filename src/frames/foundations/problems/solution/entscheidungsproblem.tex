@@ -1,0 +1,60 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\begin{frame}{De la décision à la recherche de solutions}
+
+  \onBlock[top=-3mm]{Retour sur le programme de Hilbert}{
+
+    \begin{itemize}
+    \item Deux \structure{problèmes de décision} relatifs aux preuves mathématiques.  
+    \end{itemize}
+
+    \vspace{1mm}
+    \begin{minipage}[t]{.45\textwidth}
+      \Probleme{Vérification des preuves}{~
+        \begin{itemize}
+        \item Une proposition $\varphi \in \Phi$ 
+        \item Une preuve $\pi \in \Pi$ 
+        \end{itemize}        
+      }{~
+        \begin{itemize}
+        \item Est-ce que $\pi \valid \varphi$ ?
+        \end{itemize}        
+      }
+    \end{minipage}
+    \hspace\fill
+    \begin{minipage}[t]{.5\textwidth}
+      \Probleme{Entscheidungsproblem}{~
+        \begin{itemize}
+        \item Une proposition $\varphi \in \Phi$ 
+        \item[] ~
+        \end{itemize}        
+      }{~
+        \begin{itemize}
+        \item Est-ce que $\exists \pi \in \Pi,   \pi \valid \varphi$ ?
+        \end{itemize}        
+      }
+    \end{minipage}
+  }
+
+  \onAlertBlock[bottom]{Un même problème de recherche de solutions}{
+
+    \begin{itemize}
+    \item On souhaite généralement \alert{construire une preuve} d'une proposition.
+    \end{itemize}
+    
+    \vspace{.5mm}
+    \ProblemeR{Preuve d'une proposition}{
+      Une proposition $\varphi \in \Phi$ 
+    }{
+      Une preuve $\pi \in \Pi$ telle que $\pi \valid \varphi$
+    }
+
+  }
+
+\end{frame}
+
+\endgroup
+\endinput

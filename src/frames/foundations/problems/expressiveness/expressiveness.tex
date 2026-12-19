@@ -3,22 +3,20 @@
 
 \begingroup
 
-\newcommand\PROBLEM{\textsc{problem}}
-
 \begin{frame}{Expressivité des formalismes}
 
-  \on[text, top=-2mm]{
+  \on[text, top]{
     On veut un formalisme $\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle$ où tout langage est représentable :
-    \vspace{-2mm}
-    $$\alert{\forall \PROBLEM \in \textsc{lang},~ \exists u \in \mathcal{L},~ \PROBLEM = \llbracket u \rrbracket}$$
+    \vspace{-1mm}
+    $$\alert{\forall L \in \textsc{lang},~ \exists u \in \mathcal{L},~ L = \llbracket u \rrbracket}$$
   }
 
-  \onBlock[top=5mm]{Théorème -- Corollaire du théorème de Cantor}{
+  \onBlock[y=20mm]{Théorème -- Corollaire du théorème de Cantor}{
     Il n'existe pas de formalisme $\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle$
     où $\llbracket \cdot \rrbracket$ est surjective sur \textsc{lang}.
   }
 
-  \onAlertBlock{Démonstration}{
+  \onAlertBlock[y=-1mm]{Démonstration}{
     \begin{itemize}
     \item Supposons (par contradiction) qu'il existe un tel $\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle$.
     \item Posons $E = \{ x \in \mathcal{L} \mid x \notin \llbracket x \rrbracket\}$.
@@ -27,7 +25,7 @@
     \end{itemize}
   }
 
-  \onBlock[bottom=-1mm]{Remarques}{
+  \onBlock[bottom]{Remarques}{
     C'est encore le paradoxe du barbier, avec :
     \begin{itemize}
     \item La relation $x \bowtie y \eqdef x \in \llbracket y \rrbracket$ joue le rôle de ``est rasé par''.

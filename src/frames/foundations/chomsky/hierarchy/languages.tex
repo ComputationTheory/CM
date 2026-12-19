@@ -5,6 +5,93 @@
 
 \begin{frame}{Classification des langages}
 
+  \on[text, top=-2mm]{
+    Le \structure{type d'un langage $L$} est le plus grand $i \in \{0, 1, 2, 3\}$ (si un tel $i$ existe) \\
+    tel qu'il existe une grammaire de type $i$ qui engendre $L$. 
+  }
+
+  \onBlock[left=.5\textwidth, y=12mm]{Types de grammaires}{
+    \centering
+    \begin{tikzpicture}[x=8mm, y=1.7mm]
+      \def\general  {(0,3) ellipse (3 and 8)}
+      \def\context  {(0,4) ellipse (2 and 4)}
+      \def\algebraic{(0,0) ellipse (2 and 4)}
+      \def\rational {(0,1) ellipse (1 and 2)}
+
+      \fill[structure!20] \general;
+      \fill[alert!10]     \context;
+      \fill[structure!10] \algebraic;
+      \fill[structure!20] \rational;
+
+      \begin{scope}
+        \clip \context;
+        \fill[structure!40!alert!15] \algebraic;
+        \fill[structure!50!alert!25] \rational;
+      \end{scope}
+
+      \draw[structure] \general;
+      \draw[alert]     \context;
+      \draw[structure] \algebraic;
+      \draw[structure] \rational;
+
+      \scriptsize
+      \node at (0, 9) {0 : non-restreinte};
+      \node at (0, 6) {1 : contextuelle};
+      \node at (0,-2) {2 : algébrique};
+      \node at (0, 1) {3 : rationnelle};
+    \end{tikzpicture}
+  }
+
+  \onBlock[right=.5\textwidth, y=12mm]{Types de langages}{
+    \centering
+    \begin{tikzpicture}[x=6mm, y=1.7mm]
+      \def\general  {(0,3) ellipse (4 and 8)}
+      \def\context  {(0,2) ellipse (3 and 6)}
+      \def\algebraic{(0,1) ellipse (2 and 4)}
+      \def\rational {(0,0) ellipse (1 and 2)}
+
+      \draw[structure, fill=structure!10] \general;
+      \draw[structure, fill=structure!20] \context;
+      \draw[structure, fill=structure!10] \algebraic;
+      \draw[structure, fill=structure!20] \rational;
+
+      \scriptsize
+      \node at (0,9) {0 : récursivement énumérable};
+      \node at (0,6) {1 : contextuel};
+      \node at (0,3) {2 : algébrique};
+      \node at (0,0) {3 : rationnel};
+    \end{tikzpicture}
+  }
+
+  \onExampleBlock[bottom]{Exemple}{
+    \begin{enumerate}
+    \item $G_1 = \langle \{a,b\}, \{S,A\}, S, \{ S \rightarrow  bA  \;|\;  a, bA \rightarrow a\}\rangle$\\
+      \begin{itemize}
+      \item  \example{pas type 3 ni 2} à cause de la règle $bA \rightarrow a$
+      \item  \example{pas type 1} à cause de la règle $bA \rightarrow a$
+      \item  \example{type 0}
+      \end{itemize}
+    \item $G_2 = \langle \{a,b\},\{S\},S,\{S \rightarrow a\}\rangle$
+      \begin{itemize}
+      \item \example{type 3} car $S\in \Gamma$ et $a\in \Sigma^+$
+      \end{itemize}
+    \end{enumerate}
+    $\mathcal{L}(G_1) = \mathcal{L}(G_2) = \{a\}$ est de \example{type 3}.
+  }
+
+\end{frame}
+
+\endgroup
+\endinput
+
+
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\begin{frame}{Classification des langages}
+
   Le \structure{type d'un langage $L$} est le plus grand $i \in \{0, 1, 2, 3\}$ (si un tel $i$ existe) \\
   tel qu'il existe une grammaire de type $i$ qui engendre $L$. 
 
@@ -64,7 +151,7 @@
       \end{itemize}
     \item $G_2 = \langle \{a,b\},\{S\},S,\{S \rightarrow a\}\rangle$
       \begin{itemize}
-      \item \example{type 3} car $S\in \Gamma$ et $a\in \Sigma^+$
+      \item \example{type 3} car $S\in \Gamma$ et $a\in \Sigma^\star$
       \end{itemize}
     \end{enumerate}
     $\mathcal{L}(G_1) = \mathcal{L}(G_2) = \{a\}$ est de \example{type 3}.

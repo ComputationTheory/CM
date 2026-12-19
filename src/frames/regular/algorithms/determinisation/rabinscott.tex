@@ -1,0 +1,43 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\begin{frame}{Théorème d'équivalence entre AFN et AFD}
+
+  \onBlock[top, left=55mm]{Théorème}{
+    Tout langage reconnaissable par un automate fini  non-déterministe 
+    est reconnaissable par un automate fini \alert{déterministe} et \alert{complet}
+  }
+
+  \onBlock[y=-17mm]{Le non-déterminisme comme de l'ubiquité}{
+    \begin{itemize}
+    \item L'automate se trouve simultanément dans plusieurs états
+    \item Le mot est reconnu si l'un de ces états est final
+    \item Chaque ensemble d'états devient un état d'un nouvel automate
+    \item Ce nouvel automate est déterministe et complet
+    \end{itemize}
+  }
+
+  \onImage[x=12mm,y=16mm]{%
+    height=30mm,
+    title={Michael O. Rabin},
+    licenselogo={\ccbysa},
+    license*={{\href{https://creativecommons.org/licenses/by-sa/2.0/}{CC BY-SA-2.0}} Konrad Jacobs -- (\href{https://commons.wikimedia.org/wiki/File:M_O_Rabin.jpg}{Wikimedia})},
+    img={Rabin.jpg}
+  }
+
+  \onImage[x=42mm,y=16mm]{%
+    height=30mm,
+    title={Dana S. Scott},
+    licenselogo={\ccbysa},
+    license*={{\href{https://creativecommons.org/licenses/by-sa/2.5/}{CC BY-SA-2.5}} -- Andrej Bauer, 2003 (\href{https://commons.wikimedia.org/wiki/File:Scott_Dana_small.jpg}{Wikimedia})},
+    img={Scott.jpg}
+  }
+
+  \footnoteref{Rabin, Scott. \emph{Finite Automata and Their Decision Problems}. IBM Journal of Research and Development (1959)}
+  
+\end{frame}
+
+\endgroup
+\endinput

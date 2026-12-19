@@ -1,0 +1,40 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\begin{frame}{Automates déterministes}
+
+  \begin{block}{Plusieurs formes de non-déterminisme}
+    \begin{description}
+    \item[Aléatoire :] assigner \structure{une probabilité} à chaque transition possible
+      \begin{itemize}
+      \item Arrivée dans un état final \structure{avec grande probabilité}
+      \end{itemize}
+    \item[Adversaire :] la transition à emprunter est décidée par \structure{l'environnement}
+      \begin{itemize}
+      \item Arrivée dans un état final \structure{quel que soit le chemin}
+      \end{itemize}
+    \item[\alert{Existentiel :}] la transition à emprunter est décidée par \alert{un oracle}
+      \begin{itemize}
+      \item Arrivée dans un état final \alert{pour au moins un chemin}
+      \end{itemize}
+    \end{description}
+  \end{block}
+
+  \begin{block}{Définition -- Automate fini déterministe (AFD)}
+    On dit qu'un AFN $A = \langle \Sigma, Q, I, F, \rightarrow \rangle$ est \structure{déterministe} si :
+    \begin{description}[fonction partielle :]
+    \item[$\varepsilon$-libre :] $A$ ne possède pas d'$\varepsilon$-transition \hfill
+      $\alert{\rightarrow\, \subseteq Q \times \Sigma \times Q}$
+    \item[unitaire :] $A$ possède un unique état initial \hfill $\alert{\exists q_0\in Q, I = \{q_0\}}$
+    \item[fonction partielle :] pour chaque état $q$ et chaque symbole $a$, il existe au plus une transition sortant de $q$ étiquetée $a$
+      \vspace{-2mm}
+      $$\alert{\forall q\in Q, \forall a\in \Sigma, \unique q' \in Q, q\xrightarrow{a} q'}$$
+    \end{description}
+  \end{block}
+  
+\end{frame}
+
+\endgroup
+\endinput

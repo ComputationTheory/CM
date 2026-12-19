@@ -1,0 +1,65 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\begin{frame}{Hiérarchie de Chomsky et automates}
+  
+  \on[top]{
+    \begin{tikzpicture}[2Darray, x=26mm, y=10mm, all cells/.style={draw=structure}, all headers/.append style={rounded corners=3mm}]
+      \newcolumn[width=5mm,  cell=header west]
+      \newcolumn[width=28mm]
+      \newcolumn[width=26mm]
+      \newcolumn[width=28mm]
+      \newcolumn[width=24mm]
+      \newrow   [height=5mm, cell=header north]
+      
+      \moveeast
+      \cell{Grammaire};
+      \cell{Langage};
+      \cell{Automate};
+      \cell{Limites};
+
+      \moverow[cell={fill=alert!15}]
+      \cell{0};
+      \cell{Non-restreinte\\ $\alpha A \beta \rightarrow \gamma$};
+      \cell{Récursivement\\ énumérable};
+      \cell{\alert{Machine\\de Turing}};
+      \cell{\alert{Thèse de \\Church-Turing}};
+      
+      \moverow[]
+      \cell{1};
+      \cell{Contextuelle\\ $\alpha A \beta \rightarrow \alpha \gamma \beta, \gamma\neq\varepsilon$};
+      \cell{Contextuel};
+      \cell{\fade{Automate\\linéairement borné}};
+      \cell{\fade{Complexité\\ en espace}};
+      
+      \moverow[cell={fill=example!15}]
+      \cell{2};
+      \cell{Algébrique\\ $A \rightarrow \beta$};
+      \cell{Algébrique};
+      \cell{Automate à pile\\non déterministe};
+      \cell{Lemme de\\ pompage};
+      
+      \moverow[cell={fill=example!15}]
+      \cell{3};
+      \cell{Rationnelle\\ $A \rightarrow a B \mid b \mid \varepsilon$};
+      \cell{Rationnel};
+      \cell{Automate fini};
+      \cell{Lemme de \\l'étoile};
+    \end{tikzpicture}
+  }
+
+  \onBlock[bottom]{Automates finis généralisés}{
+    Si un automate fini n'est pas suffisant, ajouter une structure de données
+    \begin{description}[Tableau de taille $|u|$ :]
+    \item[Pile :] automate à pile
+    \item[Tableau de taille $|u|$ :] automate linéairement borné
+    \item[Ruban infini :] \alert{machine de Turing}
+    \end{description}
+  }
+  
+\end{frame}
+
+\endgroup
+\endinput

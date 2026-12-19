@@ -5,7 +5,7 @@
 
 \begin{frame}{Un automate à ruban}
 
-  \on[text,top]{
+  \on[text,top=-2mm]{
     \begin{itemize}
     \item Une \structure{machine de Turing} est un \alert{automate} à \alert{ruban}.
       \begin{itemize}
@@ -15,14 +15,27 @@
     \end{itemize}
   }
 
-  \onImage[y=4mm]{%
+  \onImage[y=6mm, x=-25mm]{%
     height=2.2cm,
     title={Cassette VHS},
-    license={{}\ccbysa{} \href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0} -- Toby Hudson 2012 -- \href{https://commons.wikimedia.org/wiki/File:VHS_cassette_tape_12.JPG}{Wikimedia}},
+    license={{}\ccbysa{} \href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0} -- Toby Hudson 2012
+      -- \href{https://commons.wikimedia.org/wiki/File:VHS_cassette_tape_12.JPG}{Wikimedia}},
     img={vhs.jpg}
   }
+
+  \on[y=6mm, x=25mm] {
+    \begin{tikzpicture}[tape, size=7mm]
+      \cell (1) {0}; 
+      \cell (2) {1}; 
+      \cell (3) {1}; \smhead
+      \cell (4) {0}; 
+      \cell (5) {1};
+      \node[anchor=north, structure, outer sep=5mm] at (3.south) {Ruban infini};
+    \end{tikzpicture}
+  }
+
   
-  \on[text,bottom=3mm]{
+  \on[text,bottom=5mm]{
     \begin{itemize}
     \item Exécution du \structure{contrôleur} :
       \begin{itemize}

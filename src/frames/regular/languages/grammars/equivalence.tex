@@ -7,7 +7,7 @@
 
   \onBlock[top]{Théorème}{
     Soit $\Sigma$ un alphabet et $L \in \mathscr{P}(\Sigma^\star)$ un langage. \\
-    $L$ est généré par une grammaire rationnelle à droite ssi L est rationnel. 
+    $L$ est engendré par une grammaire rationnelle à droite si et seulement s'il est reconnu par un automate fini.
   }
 
   \onBlock[y=0mm]{Démonstration}{
@@ -23,10 +23,10 @@
   }
 
   \onExampleBlock[y=-25mm]{Exemple}{\vspace{-6mm}
-    $$\left\{\begin{array}{@{\,}r@{~\rightarrow~}l@{\,\mid\,}l@{\,}}
+    $$\left\{\begin{array}{@{\,}r@{~\rightarrow~}l@{~}l@{~}l@{\,}}
         S & aA\\
-        A & aA & bB\\
-        B & bB & \varepsilon
+        A & aA &\mid& bB\\
+        B & bB &\mid& \varepsilon
       \end{array}\right.
     \quad\quad\Leftrightarrow\quad\quad
     \begin{tikzpicture}[automaton, baseline=(S)]

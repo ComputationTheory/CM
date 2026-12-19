@@ -3,61 +3,48 @@
 
 \begingroup
 
-\begin{frame}{Caractérisation des problèmes semi-décidables}
+\begin{frame}{Caractérisation des classes \textsc{re} et \textsc{np}}
 
-  \vspace{-2mm}
-  \begin{block}{Théorème -- Projection et semi-décidabilité}
-    Un langage $\structure{L \subseteq \Sigma^\star}$ est \alert{semi-décidable}
-    si, et seulement s'il existe\\
-    un alphabet $\Gamma$ et un \structure{langage de couples $R \subseteq \Sigma^\star \times \Gamma^\star$} \alert{décidable}
-    tels que :
+  \on[text, top]{
+    Soit $L$ un problème de décision.
+  }
 
-    \vspace{-2mm}
-    $$
-    \forall u \in \Sigma^\star,
-    \quad
-    \alert{u\in L}
-    \quad \Leftrightarrow \quad
-    \alert{\exists c} \in \Gamma^\star, \alert{\langle u,c \rangle \in R}
-    $$
-
-    \vspace{-2mm}
+  \onBlock[top=4mm]{Théorème -- Caractérisation de \textsc{re} par vérificateur}{
     \begin{itemize}
-    \item On dit alors que $c$ est un \structure{certificat} d'appartenance de $u$ à $L$ 
-    \item Une MTD qui décide $R$ est appelée un \structure{vérificateur} de $L$
-    \end{itemize}
-  \end{block}
+    \item $L \in \alert{\textsc{re}}$ si, et seulement s'il existe un espace de recherche $\mathcal{E}$ tel que :
+      $$\structure{L = \textsc{find}_{\mathcal{E}}} \qquad \land \qquad \structure{\textsc{verify}_{\mathcal{E}} \in \alert{\textsc{r}}}$$
+    \end{itemize}    
+  }
 
-  \vspace{-1mm}
-  \begin{block}{Interprétation algorithmique -- Recherche de solution}
-
-    Les problèmes \alert{semi-décidables} sont les problèmes d'existence de solution
-
+  \onBlock<2->[y=-5mm]{Théorème -- Caractérisation de \textsc{np} par vérificateur polynomial}{
     \begin{itemize}
-    \item L'\structure{instance} est un mot de $\Sigma^\star$, la \structure{solution} un certificat de $\Gamma^\star$
-    \item La \structure{question} est : \alert{\og Existe-t-il une solution pour l'instance ? \fg}
-    \item \structure{Vérifier} qu'un candidat de solution est bien une solution est \alert{décidable}
-    \end{itemize}
+    \item
+      $L \in \alert{\textsc{np}}$ si, et seulement s'il existe $\mathcal{E}$ et un polynôme $p$ tels que :
+      $$
+      \begin{array}{lr@{\qquad}c@{\qquad}l}
+        &
+        \structure{L = \textsc{find}_{\mathcal{E}}}
+        & \land &
+        \structure{\textsc{verify}_{\mathcal{E}} \in \alert{\textsc{p}}}
+        \\[1mm]
+        \land \forall u\in L, \exists c,
+        &
+        \structure{|c| \leq p(|u|)}
+        &\land&
+        \structure{\langle u,c\rangle\in\textsc{verify}_\mathcal{E}}
+      \end{array}
+      $$
+    \end{itemize}    
+  }
 
-    \hspace\fill%
-    \begin{minipage}[c]{.45\textwidth}
-      \Probleme{Trouver une solution $\alert{\in \textsc{re}}$}{
-        $u \in \Sigma^\star$
-      }{
-        $\exists c \in \Gamma^\star, \langle u, c \rangle \in R$ ?
-      }
-    \end{minipage}%
-    $\alert{\quad\Leftrightarrow\quad}$%
-    \begin{minipage}[c]{.45\textwidth}
-      \Probleme{Vérifier une solution $\alert{\in \textsc{r}}$}{
-        $\langle u, c \rangle \in \Sigma^\star \times \Gamma^\star$
-      }{
-        $\langle u, c \rangle \in R$ ?
-      }
-    \end{minipage}%
-    \hspace\fill
-  \end{block}
-  
+  \onAlertBlock[bottom]{Vocabulaire}{
+    \begin{itemize}
+    \item Une MTD qui décide $\textsc{verify}_{\mathcal{E}}$ est appelée un \alert{vérificateur} de $L$
+    \item \textsc{re} : existence de \alert{certificats} vérifiables algorithmiquement
+    \item<2-> \textsc{np} : existence de \alert{certificats polynomiaux} vérifiables efficacement
+    \end{itemize}
+  }
+    
 \end{frame}
 
 \endgroup

@@ -40,16 +40,16 @@
       \node[structure, anchor=north west] at (ab.north west) {$\{a, b\}^\star$};
       
       \node[language, text width=25mm, minimum height=10mm, anchor=north] (anbnan) at ($(ab.north)+(0mm, -5mm)$) {};
-      \node[structure, anchor=north west] at (anbnan.north west) {$\{a^n b^n a^n \mid n>0\}$};
+      \node[structure, anchor=north west] at (anbnan.north west) {$\{a^n b^n a^n \mid n \ge 0\}$};
 
       \node[language, text width=25mm, minimum height=5mm, anchor=north] (ba) at ($(ab)+(0mm, 7.5mm)$) {};
       \node[structure, anchor=north west] at (ba.north west) {$\{ba\}$};
       
       \node[language, text width=25mm, minimum height=20mm, anchor=south] (asbs) at ($(ab.south)+(0mm, 5mm)$) {};
-      \node[structure, anchor=south west] at (asbs.south west) {$\{a^m b^n \mid m, n>0\}$};
+      \node[structure, anchor=south west] at (asbs.south west) {$\{a^m b^n \mid m, n \ge 0\}$};
 
       \node[language, text width=20mm, minimum height=10mm, anchor=south, fill=structure!15] (anbn) at ($(asbs.south)+(0mm, 5mm)$) {};
-      \node[structure, anchor=south west] at (anbn.south west) {$\{a^n b^n \mid n>0\}$};
+      \node[structure, anchor=south west] at (anbn.south west) {$\{a^n b^n \mid n \ge 0\}$};
 
       \uncover<3->{
         \node[language, text width=40mm, minimum height=27.5mm, anchor=north east] (gram) at ($(all.north east)+(-5mm,-5mm)$) {};

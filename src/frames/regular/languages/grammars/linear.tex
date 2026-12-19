@@ -5,10 +5,14 @@
 
 \begin{frame}{Grammaires linéaires et rationnelles}
 
-  Soit \alert{$G = \langle \Sigma, \Gamma, S, \rightarrow \rangle$} une grammaire linéaire. 
+  Soit \alert{$G = \langle \Sigma, \Gamma, S, \rightarrow \rangle$} une grammaire non restreinte. 
 
-  \begin{block}{Définition -- Grammaires linéaires à droite ou à gauche}
+  \begin{block}{Définition -- Grammaires linéaires}
     \begin{itemize}
+    \item $G$ est dite \structure{linéaire} si ses règles sont de la forme :
+      \begin{center}
+        $\alert{A \rightarrow u \cdot B \cdot v}$ \quad ou\quad $\alert{A \rightarrow u}$ \quad avec \structure{$A, B \in \Gamma$} et \structure{$u, v\in \Sigma^\star$}
+      \end{center}
     \item $G$ est dite \structure{linéaire à droite} si ses règles sont de la forme :
       \begin{center}
         $\alert{A \rightarrow u \cdot B}$ \quad ou\quad $\alert{A \rightarrow u}$ \quad avec \structure{$A, B \in \Gamma$} et \structure{$u\in \Sigma^\star$}
@@ -20,7 +24,7 @@
     \end{itemize}
   \end{block}
 
-  \begin{block}{Cas particulier -- Grammaire rationnelles}
+  \begin{block}{Cas particulier -- Grammaires rationnelles}
     \begin{itemize}
     \item $G$ est dite \structure{rationnelle à droite} si ses règles sont de la forme :
       \begin{center}
