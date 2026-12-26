@@ -5,34 +5,71 @@
 
 \begin{frame}{Complexité non-déterministe d'un problème}
 
-  \begin{block}{Classes de complexité \alert{non-déterministe} d'un problème}
-    Soit $f$ une suite de $\mathbb{N}$ dans $\mathbb{R}^+$. 
-    On définit les \structure{classes de complexité} : 
+  \onBlock[top=-4mm]{Classes de complexité \alert{non-déterministe} d'un problème}{
+    
+    Soit $f$ une suite de $\mathbb{N}$ dans $\mathbb{N}$.
+    On définit les \structure{classes de complexité} :
+    
     \begin{description}[$\textsc{co-nspace}(f)$ :]
     \item[$\textsc{\alert{n}time}(f)$ :] langages reconnaissables en temps $\mathcal{O}(f)$ \structure{par une MT\alert{N}D} :
-      
-      \vspace{-2mm}
       $$\structure{\textsc{\alert{n}time}(f) \eqdef \left\{L \in \textsc{lang} \mid \exists M, L = \mathcal{L}(M) \land \alert{N}T_M \in \mathcal{O}(f) \right\}}$$
     \item[$\textsc{\alert{n}space}(f)$ :] langages reconnaissables en espace $\mathcal{O}(f)$ \structure{par une MT\alert{N}D} :
-
-      \vspace{-2mm}
       $$\structure{\textsc{\alert{n}space}(f) \eqdef \left\{L \in \textsc{lang} \mid \exists M, L = \mathcal{L}(M) \land \alert{N}S_M \in \mathcal{O}(f) \right\}}$$
     \end{description}
+  }
 
-    On s'intéresse aussi à la complexité de reconnaissance du complémentaire :
+  \onBlock<2->[bottom=-1mm]{Classes importantes}{
     \begin{description}[$\textsc{co-nspace}(f)$ :]
-    \item[$\textsc{\alert{co}-\alert{n}time}(f)$ :] langages dont le complémentaire est dans $\textsc{\alert{n}time}(f)$
-      
-      \vspace{-2mm}
-      $$\structure{\textsc{\alert{co}-\alert{n}time}(f) \eqdef \left\{L \in \textsc{lang} \mid \overline{L} \in \textsc{\alert{n}time}(f)\right\}}$$
-
-    \item[$\textsc{\alert{co}-\alert{n}space}(f)$ :] langages dont le complémentaire est dans $\textsc{\alert{n}space}(f)$
-      
-      \vspace{-2mm}
-      $$\structure{\textsc{\alert{co}-\alert{n}space}(f) \eqdef \left\{L \in \textsc{lang} \mid \overline{L} \in \textsc{\alert{n}space}(f)\right\}}$$
+    \item[Remarque :] classes stables pour les extensions du modèle de MTND
     \end{description}
-  \end{block}
 
+    \centering
+    \vspace{1mm}
+    \begin{tikzpicture}[2Darray, y=10mm, x=43mm]\small
+      \newcolumn[cell=header west, width=20mm]
+      \newrow   [cell=header north, height=6mm]
+
+      \movefront
+      \cell{Complexité polynomiale};
+      \cell{Complexité exponentielle};
+      
+      \moverow
+      \cell {Complexité\\ temporelle};
+      \cell {
+        $\displaystyle\alert{
+          \textsc{np}
+          ~\eqdef~
+          \bigcup_{k\in \mathbb{N}} \textsc{ntime}\left(n^k\right)
+        }$
+      };
+      \cell {
+        $\displaystyle\alert{
+          \textsc{nexptime}
+          ~\eqdef~
+          \bigcup_{k\in \mathbb{N}} \textsc{ntime}\left(2^{n^k}\right)
+        }$
+      };
+
+      \moverow
+      \cell {Complexité\\ spatiale};
+      \cell {
+        $\displaystyle\alert{
+          \textsc{npspace}
+          ~\eqdef~
+          \bigcup_{k\in \mathbb{N}} \textsc{nspace}\left(n^k\right)
+        }$
+      };
+      \cell {
+        $\displaystyle\alert{
+          \textsc{nexpspace}
+          ~\eqdef~
+          \bigcup_{k\in \mathbb{N}} \textsc{nspace}\left(2^{n^k}\right)
+        }$
+      };
+    \end{tikzpicture}
+  }
+
+  
 \end{frame}
 
 \endgroup

@@ -7,7 +7,7 @@
 
 \begin{frame}{Exemple : test de primalité}
 
-  \on[top=-4mm, text]{
+  \on[top=-3mm, text]{
     \Probleme{Primes}{
       Un entier $N\in \mathbb{N}$
     }{
@@ -15,22 +15,21 @@
     }
   }
   
-  \onBlock[left=.6\textwidth, y=-2mm]{Un problème non-trivial}{
-    \vspace{-1mm}
+  \onBlock[left=.6\textwidth]{Un problème non-trivial}{
     \begin{itemize}
     \item La complexité doit être exprimée en fonction du nombre de chiffres de :
 
       \vspace{-2mm}
-      $$n = |(N)_b| = \lceil \log_b(N) \rceil$$
+      $$n \quad=\quad |(N)_b| \quad\in\quad \Theta(\log_b(N))$$
 
     \item L'algorithme de droite est exponentiel
 
       \vspace{-2mm}
-      $$\Omega\left(\sqrt{N}\right) = \Omega\left(2^{\frac{n}{2}}\right)$$
+      $$\Omega\left(\sqrt{N}\right) \quad=\quad \Omega\left(2^{\frac{n}{2}}\right)$$
     \end{itemize}
   }
 
-  \on[right=.43\textwidth, y=-2mm]{
+  \on[right=.42\textwidth, y=-2mm]{
     \begin{algorithm}[H]
       \Fun{$\IsPrime\left(N\in \mathbb{N}\right)$}{
         \For{$k$ \From $2$ \To $\sqrt{N}$}{
@@ -41,8 +40,7 @@
     \end{algorithm}
   }  
 
-  \onBlock[bottom=2mm]{Algorithme d'Agrawal, Kayal et Saxena (2004)}{
-    \vspace{-1mm}
+  \onBlock[bottom=3mm]{Algorithme d'Agrawal, Kayal et Saxena (2004)}{
     \begin{itemize}
     \item Décide \textsc{Prime} en $\mathcal{O}(n^{12})$ 
     \item Donc $\textsc{Prime} \in \textsc{p}$ 

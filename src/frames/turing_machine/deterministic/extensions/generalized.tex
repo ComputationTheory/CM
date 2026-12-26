@@ -6,6 +6,7 @@
 \begin{frame}{Modèle étendu de machines de Turing}
  
   \onBlock[top=-4mm]{Nouvelles fonctionnalités}{
+    \vspace{1mm}
     Pour simplifier la conception de machines de Turing, on s'autorise :
     \begin{description}[Multi-ruban :]
     \item[Multi-ruban :] \(k\) rubans parallèles, une tête/opération par ruban (simultané).
@@ -23,33 +24,31 @@
     \end{description}
   }
  
-  \onExampleBlock[y=-10mm]{Exemple : $\{ a^{3n} b^{2n} \mid n\in \mathbb{N} \}$}{}
+  \onExampleBlock[y=-10mm]{Exemple : $\{ a^{3n} b^{2n} \mid n > 0 \}$}{}
   
   \on[y=-20mm, x=-20mm]{
-    \begin{tikzpicture}[tape, x=5mm, y=5mm]
-      \node{\textsc{i} :};
-      \oldcell{} 
-      \oldcell[alert ob=<1>]{\only<-1>{$a$}} \smhead<1> 
-      \oldcell[alert ob=<1>]{\only<-1>{$a$}} 
-      \oldcell[alert ob=<1>]{\only<-1>{$a$}} 
-      \oldcell[alert ob=<2>]{\only<-2>{$a$}} \smheadb<2> 
-      \oldcell[alert ob=<2>]{\only<-2>{$a$}} 
-      \oldcell[alert ob=<2>]{\only<-2>{$a$}} 
-      \oldcell[alert ob=<4>]{\only<-4>{$b$}} \smheadb<3,4> 
-      \oldcell[alert ob=<4>]{\only<-4>{$b$}} 
-      \oldcell[alert ob=<5>]{\only<-5>{$b$}} \smheadb<5> 
-      \oldcell[alert ob=<5>]{\only<-5>{$b$}} 
-      \oldcell{}                             \smheadb<6-> 
+    \begin{tikzpicture}[tape={\textsc{i} :}, x=5mm, y=5mm]
+      \cell{}; 
+      \cell[alert ob=<1>]{\only<-1>{$a$}}; \smhead<1> 
+      \cell[alert ob=<1>]{\only<-1>{$a$}}; 
+      \cell[alert ob=<1>]{\only<-1>{$a$}}; 
+      \cell[alert ob=<2>]{\only<-2>{$a$}}; \smheadb<2> 
+      \cell[alert ob=<2>]{\only<-2>{$a$}}; 
+      \cell[alert ob=<2>]{\only<-2>{$a$}}; 
+      \cell[alert ob=<4>]{\only<-4>{$b$}}; \smheadb<3,4> 
+      \cell[alert ob=<4>]{\only<-4>{$b$}}; 
+      \cell[alert ob=<5>]{\only<-5>{$b$}}; \smheadb<5> 
+      \cell[alert ob=<5>]{\only<-5>{$b$}}; 
+      \cell{};                             \smheadb<6-> 
     \end{tikzpicture}
   }
  
   \on[y=-20mm, x=40mm]{
-    \begin{tikzpicture}[tape, x=5mm, y=5mm]
-      \node{\textsc{n} :};
-      \oldcell{}                  \smheadb<6->
-      \oldcell{\onlyb<2-5>{$1$}}  \smhead<1,5>
-      \oldcell{\onlyb<3-4>{$1$}}  \smheadb<2,4>
-      \oldcell{}                  \smheadb<3>
+    \begin{tikzpicture}[tape={\textsc{n} :}, x=5mm, y=5mm]
+      \cell{};                  \smheadb<6->
+      \cell{\onlyb<2-5>{$1$}};  \smhead<1,5>
+      \cell{\onlyb<3-4>{$1$}};  \smheadb<2,4>
+      \cell{};                  \smheadb<3>
     \end{tikzpicture}
   }
   

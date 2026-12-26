@@ -3,81 +3,55 @@
 
 \begingroup
 
-\begin{frame}{Complexité de la MT déterminisée}
+\begin{frame}{Complexité de la déterminisation}
 
-  \on[top=-1mm,text]{
-    \begin{itemize}
-    \item Soit $M = \langle \Sigma, \Gamma, \blank, Q, q_0, F, \rightarrow \rangle$ une MTND.
-      \begin{itemize}
-      \item $M$ reconnaît $\mathcal{L}(M)$ en temps \structure{$NT_M(n)$}
-      \item $M$ possède au plus \structure{$|\rightarrow|$}
-      \end{itemize}
-    \item $M_D$ explore jusqu'à $\mathcal{O}\left(|\rightarrow|^{NT_M(n)}\right)$ n\oe uds
-    \item Autres complexités de $M_D$ polynomiales
-      \begin{itemize}
-      \item Gestion de la file et des configurations
-      \end{itemize}
-    \item Donc \alert{$T_{M_D}(n) \in \mathcal{O}\left(|\rightarrow|^{NT_M(n)} \times \textsc{poly}\right)$}
-    \end{itemize}
-
-    \vspace{2mm}
-    En particulier, on a :
-    \Alert{$\alert{\textsc{p} \subseteq \textsc{np} \subseteq \textsc{exptime}}$}
-    
-    \begin{description}[$\textsc{np} \subseteq \textsc{exptime}$ : ]
-    \item[$\textsc{p} \subseteq \textsc{np}$ : ] Toute MTD est une MTND.
-    \item[$\textsc{np} \subseteq \textsc{exptime}$ : ]
-      Si \structure{$NT_M(n) \in \mathcal{O}\left(n^k\right)$}, alors \structure{$T_{M_D}(n) \in \mathcal{O}\left(|\rightarrow|^{n^k} \times \textsc{poly}\right)$}
-    \end{description}
-  }
-  
-  \onAlertBlock[bottom=-2mm]{Peut-on faire mieux ?}{
-    \begin{itemize}
-    \item La machine déterminisée n'est peut-être pas optimale
-      \begin{itemize}
-      \item Pour l'exemple, le même langage peut être décidé en $\mathcal{O}(1)$
-      \end{itemize}
-    \item Peut-on décider \textsc{Subset-sum} en temps polynomial ? 
-    \end{itemize}
-    \begin{center}
-      \Large
-      \alert{A-t-on $\textsc{p} = \textsc{np}$ ?}
-    \end{center}
+  \onBlock[top=-4mm]{Théorème -- Inclusion des classes de complexité}{
+    \vspace{-3mm}\large
+    $$
+    \alert{\textsc{p} \subseteq \textsc{np} \subseteq \textsc{exptime}}
+    $$
   }
 
-  \on[x=50mm,y=-28mm] {
-    \begin{tikzpicture}[turingMachine, example, y=14mm]
-      \state[initial above] (0) at (0,1) {$0$}; 
-      \state[accepting]     (2) at (0,0) {$2$}; 
-      \path (0) edge node {$\smTMtransR{a}{a}$} (2);
-    \end{tikzpicture}
-  }
-
-  \on[x=33mm,y=15mm] {
-    \begin{tikzpicture}[tree, x=4.5mm, y=15mm, draw=example, text=example]\small
-      \tikzset{thebrace/.style={decorate, decoration={brace, amplitude=5pt, raise=3pt, mirror}},}
-      \tree[edges=leadsto]{$C_0$}{
-        \tree[edges=leadsto]{$C_1$}{
-          \tree{$C_4$}{}
-          \tree{$C_5$}{}
-          \tree{$C_6$}{}
-        }
-        \tree[edges=leadsto]{$C_2$}{
-          \tree{$C_7$}{}
-          \tree{$C_8$}{}
-          \tree{$C_9$}{}
-        }
-        \tree[edges=leadsto]{$C_3$}{
-          \tree{$C_{10}$}{}
-          \tree{$C_{11}$}{}
-          \tree{$C_{12}$}{}
-        }
+  \onBlock[bottom=-3mm]{Démonstration}{
+    \begin{structuredargument}
+      \OnA \Relation{\textsc{p}}{\subseteq}{\textsc{np}} \Justification{\Car* toute MTD est une MTND.}
+      \Soitx{$L \in \textsc{np}$}{$\textsc{np} \subseteq \textsc{exptime}$.}{
+        \Notons $M$ (MTND), $p$ (polynome) \TelsQue* $L = \mathcal{L}(M) \land NT_M(n) \leq p(n)$.\;
+        \Posons $d = \max(2, |\rightarrow_M|)$.\;
+        \Notons $M_D$ la déterminisation de $M$, en limitant la profondeur à $p(n)$.\;
+        L'arbre d'exploration possède au plus $\mathcal{O}(d^{p(n)})$ nœuds :
+        \begin{center}
+          \begin{tikzpicture}[tree, x=7mm, y=7mm, draw=structure, text=structure]
+          \tikzset{thebrace/.style={decorate, decoration={brace, amplitude=5pt, raise=3pt, mirror}},}
+          \tree[edges=leadsto]{$C_0$}{
+            \tree[edges=leadsto]{$C_1$}{
+              \tree{$C_4$}{}
+              \tree{$C_5$}{}
+              \tree{$C_6$}{}
+            }
+            \tree[edges=leadsto]{$C_2$}{
+              \tree{$C_7$}{}
+              \tree{$C_8$}{}
+              \tree{$C_9$}{}
+            }
+            \tree[edges=leadsto]{$C_3$}{
+              \tree{$C_{10}$}{}
+              \tree{$C_{11}$}{}
+              \tree{$C_{12}$}{}
+            }
+          }
+          \draw[alert, thebrace] (3.5,-3) -- node[midway,below=7pt]{$d$} (6.5,-3);
+          \draw[alert, <->] (9.7,-3.1) -- (9.7,-.9);
+          \node[alert, right] at (9.7,-1.2) {$p(n)$};
+        \end{tikzpicture}
+        \end{center}
+        \vspace{-2mm}
+        \Donc $T_{M_D}(n) \in \mathcal{O}\left(d^{p(n)} \times \textsc{poly}\right)$
+        \Justification{\Car* coût polynomial par nœud.}
+        \Donc $L \in \textsc{exptime}$
+        \Justification{\Car* $M_D$ décide $L$.}
       }
-      \draw[thebrace] (3.5,-3) -- node[midway,below=7pt]{$|\rightarrow|$} (6.5,-3);
-      \draw[<->] (9.7,-3.1) -- (9.7,-.9);
-      \node[left] at (9.7,-1.2) {$NT_M(n)$};
-      
-    \end{tikzpicture}
+    \end{structuredargument}
   }
 
 \end{frame}

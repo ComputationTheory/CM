@@ -1,0 +1,41 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\begin{frame}{Caractérisation des langages reconnaissables}
+
+  \onBlock[top=-3mm]{Théorème -- Caractérisation par vérificateurs}{
+    Soient $L$ un langage et $f : \mathbb{N} \rightarrow \mathbb{N}$.
+
+    \vspace{.5mm}
+    Les deux propositions suivantes sont équivalentes :
+    \begin{enumerate}
+    \item\vspace{2mm} Il existe une \structure{MTND $M$} telle que :
+      \begin{itemize}
+      \item $M$ \alert{reconnait $L$}
+      \item Tout $u \in L$ est accepté par $M$ en $\alert{\mathcal{O}\left(f \left(|u| \right)\right)}$ étapes
+      \end{itemize}
+
+    \item\vspace{2mm} Il existe une \structure{MTD $M$} et un \structure{espace de recherche $\mathcal{E}$} tels que :
+      \begin{itemize}
+      \item $L = \textsc{find}_{\mathcal{E}}$
+      \item $M$ \alert{décide $\textsc{verify}_{\mathcal{E}}$}
+      \item Tout $u \in L$ admet une solution $c$ telle que $\alert{T_M(u,c) \in \mathcal{O}\left(f \left(|u| \right)\right)}$
+      \end{itemize}
+    \end{enumerate}
+  }
+
+  \onAlertBlock[bottom=-2mm]{Remarques}{
+    \begin{itemize}
+    \item Une MTD qui décide $\textsc{verify}_{\mathcal{E}}$ est appelée un \alert{vérificateur} de $\textsc{find}_{\mathcal{E}}$.
+    \item Dans (2), on peut imposer $|c| \in \mathcal{O}\left(f \left(|u| \right)\right)$
+    \item La classe des langages \structure{reconnaissables} par MTND est 
+      $$\alert{\left\{ \textsc{find}_{\mathcal{E}} \mid \textsc{verify}_{\mathcal{E}} \in \textsc{r} \right\}}$$
+    \end{itemize}
+  }
+  
+\end{frame}
+
+\endgroup
+\endinput

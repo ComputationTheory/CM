@@ -1,0 +1,52 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\SetKwFunction{DecideG}{decide$_0$}
+\SetKwFunction{DecideU}{decide$_U$}
+\SetKwFunction{Reduction}{reduction}
+\SetKwFunction{Grammaire}{gram}
+
+\begin{frame}{Indécidabilité pour les grammaires de type 0}
+
+  \onBlock[top=-5mm]{Théorème -- \textsc{Universal}$_0$ est indécidable}{
+    \Probleme{Universal$_0$}{
+      Une grammaire non-restreinte \structure{$G = \langle \Sigma, \Gamma, S, \rightarrow \rangle$}
+      et un mot \structure{$u \in \Sigma^\star$}
+    }{
+      Est-ce que \structure{$u \in \mathcal{L}(G)$} ?
+    }
+  }
+
+  \onBlock<2->[bottom=-2mm]{Démonstration}{
+    \begin{structuredargument}
+      \SupposonsParContradiction{$\textsc{Universal}_0$ décidable}{$\textsc{Universal}_0$ est indécidable.}{
+        \Notons $\DecideG(G,u)$ une MTD qui décide $\textsc{Universal}_0$. \Posons :\;
+        \Alert<3->{
+          \begin{minipage}{.75\linewidth}
+            \begin{algorithm}[H]
+              \Fun(\uncover<3->{\tcp*[f]{\alert{réduction de Turing}}}){$\DecideU(M, u)$}{
+                \Return $\DecideG( \Reduction(M,u) )$\;
+              }
+            \end{algorithm}
+        \end{minipage}}\;
+        \Example<3->{
+          \begin{minipage}{.75\linewidth}
+            \begin{algorithm}[H]
+              \Fun(\uncover<3->{\tcp*[f]{réduction par mappage}}){$\Reduction(M, u)$}{
+                \Let $G$ \St $\mathcal{L}(G) = \mathcal{L}(M)$ \tcp*[r]{voir p.~\ref{frame/grammar_TM}}
+                \Return $\langle G, u\rangle$\;
+              }
+            \end{algorithm}
+        \end{minipage}}\;
+        \OnA $\Reduction(M, u) \in \textsc{pos}(\textsc{Universal}_0) \Leftrightarrow \langle M, u\rangle \in \textsc{pos}(\textsc{Universal})$.\;
+        \Donc $\DecideU$ décide \textsc{Universal}.\;
+        \Contradiction : $\textsc{Universal}$ est indécidable.
+      }
+    \end{structuredargument}
+  }
+\end{frame}
+
+\endgroup
+\endinput

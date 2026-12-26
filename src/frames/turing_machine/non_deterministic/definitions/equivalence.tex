@@ -9,65 +9,46 @@
 
 \begin{frame}{Reconnaissance et génération}
 
-  \onBlock[top=-5mm]{Théorème -- Langages reconnaissables et générés}{
-    Soient $\Sigma$ un alphabet et $L \subseteq \Sigma^\star$ un langage.\\
-    $L$ est \structure{reconnaissable} si, et seulement si, $L$ est \structure{généré} par une MTND.
-
-    \pause
-    
-    \vspace{3mm}
-    \structure{Transformations.}
-    Soit $M=\langle \Sigma, \Gamma, \blank, Q, q_0, F, \rightarrow \rangle$ une MTND sur un ruban $\textsc{m}$. 
-    
-    \vspace{3mm}
-    \structure{Reconnaissable $\Rightarrow$ généré. } \alert{$\mathcal{L}(M)$ est généré} par :
-    
-    \begin{algorithm}[H]
-      \Fun{$\Generer_{\mathcal{L}(M)}()$}{
-        \Let $u \in \Sigma^\star$; \tcp*[l]{Choix non déterministe}
-        \lIf{$M.\Reconnait(u)$}{\Return $u$;}
-      }
-    \end{algorithm}
-
-    \pause
-
-    \vspace{3mm}
-    \structure{Généré $\Rightarrow$ reconnaissable. } \alert{$\mathcal{L}_{G}(M)$ est reconnu} par :
-    
-    \begin{algorithm}[H]
-      \Fun{$\Reconnait_{\mathcal{L}_G(M)}(u \in \Sigma^\star)$}{
-        \Let $\textsc{m} \leftarrow M.\Generer()$; \tcp*[l]{Choix non déterministe dans $\mathcal{L}_G(M)$}
-        \Return $u=\textsc{m}$;
-      }
-    \end{algorithm}
+  \onBlock[top=-4mm]{Théorème -- Langages de type 0}{
+    Soit $L$ un langage. Les trois assertions suivantes sont équivalentes :
+    \begin{enumerate}
+    \item $L$ est \structure{reconnaissable} par une MTND
+    \item $L$ est \structure{généré} par une MTND
+    \item $L$ est \structure{engendré} par une grammaire non-restreinte 
+    \end{enumerate}
   }
 
-  \on<2->[x=30mm, y=-00mm]{\scriptsize
-    \begin{tikzpicture}[turingMachine, size=6mm]
-      \state[initial]              (A)  at (0,0) {$u$};
-      \state[structure]            (M0) at (3,0) {$M_0$};
-      \state[accepting, structure] (Mf) at (5,0) {$M_f$};
-      \cloudPath[structure] {M0}{Mf}
-      \path (A) edge[loop below] node {\smGroup{\smTMtransL[\textsc{u}]{\blank}{x}\smTMtransL[\textsc{m}]{\blank}{x}} $\forall x \in \Sigma$} (A);
-      \path (A) edge             node {\smGroup{\smTMtransR[\textsc{u}]{\blank}{\blank}\smTMtransR[\textsc{m}]{\blank}{\blank}}} (M0);
-      \node[structure] at (4,0) {\textsc{m}};
-    \end{tikzpicture}
+  \onBlock<2->[bottom=-1mm]{Démonstration}{
+    \begin{structuredargument}
+        \Soitx{$L$ un langage reconnaissable}{\Relation{(1)}{\Rightarrow}{(2)}.}{
+          \Notons $M$ une MTND \TelQue* $\mathcal{L}(M) = L$.\;
+          \Posons $G$ la MTND suivante : 
+          \begin{minipage}{.9\linewidth}
+            \begin{algorithm}[H]
+              \Fun{$\Generer_{\mathcal{L}(M)}()$}{
+                \Let $u \in \Sigma^\star$; \tcp*[l]{Choix non déterministe}
+                \lIf{$M.\Reconnait(u)$}{\Return $u$;}
+              }
+              \OnA $\mathcal{L}_G(G) = \mathcal{L}(M) = L$.\;
+              \Donc $L$ est généré par une MTND.
+            \end{algorithm}
+          \end{minipage}
+          
+        }
+        \OnA \Relation{(2)}{\Rightarrow}{(3)} \Justification{\Par* page \ref{frame/grammar_TM}.}
+        \OnA \Relation{(3)}{\Rightarrow}{(1)} \Justification{\Par* page \ref{frame/ND_brute_force}.}
+    \end{structuredargument}
   }
 
-  \on<3->[y=-33mm]{\scriptsize
-    \begin{tikzpicture}[turingMachine, size=6mm]
-      \state[structure, initial]            (M0) at (0,0) {$M_0$};
-      \state[structure] (Mf) at (2,0) {$M_f$};
-      \state[]              (A)  at (5,0) {\faBackward};
-      \state[]              (B)  at (8,0) {$=$};
-      \state[accepting]              (C)  at (11,0) {\faCheck};
+  \on<2->[x=35mm, y=-15mm]{
+    \begin{tikzpicture}[turingMachine, y=15mm]
+      \state[initial]              (A)  at (0,2) {\faRandom};
+      \state[structure]            (M0) at (0,1) {$M_0$};
+      \state[accepting, structure] (Mf) at (0,0) {$M_f$};
       \cloudPath[structure] {M0}{Mf}
-      \path (Mf) edge             node[swap] {\smTMtransS{\varepsilon}{\varepsilon}}  (A);
-      \path (A)  edge             node[swap] {\smTMtransR[\textsc{m}]{\blank}{\blank}} (B);
-      \path (B)  edge             node[swap] {\smGroup{\smTMtransL[\textsc{u}]{\blank}{\blank}\smTMtransL[\textsc{m}]{\blank}{\blank}}} (C);
-      \path (A)  edge[loop above] node       {\smAlign{\smTMtransR[\textsc{m}]{x}{x}\smTMtransL[\textsc{m}]{x}{x}}} (A);
-      \path (B)  edge[loop above] node       {\smGroup{\smTMtransR[\textsc{u}]{x}{x}\smTMtransR[\textsc{m}]{x}{x}}} (B);
-      \node[structure] at (1,0) {\textsc{v}};
+      \path (A) edge[loop above] node[align=center] {\smGroup{\smTMtransL[\textsc{u}]{\blank}{x}\smTMtransL[\textsc{m}]{\blank}{x}}\\ $\forall x \in \Sigma$} (A);
+      \path (A) edge             node               {\smGroup{\smTMtransR[\textsc{u}]{\blank}{\blank}\smTMtransR[\textsc{m}]{\blank}{\blank}}}                (M0);
+      \node[structure] at (0,.5) {$M$};
     \end{tikzpicture}
   }
 

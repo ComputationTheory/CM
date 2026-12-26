@@ -3,19 +3,22 @@
 
 \begingroup
 
-\begin{frame}{Encodage effectif et langage universel}
+\begin{frame}{Langages de programmation et langage universel}
 
-  \onBlock[top=-4mm]{Définition -- Encodage effectif des MTD}{
-    Un \structure{encodage effectif} des MTD est un formalisme 
-    \alert{$\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle$} tel que :
+  \onBlock[top=-4mm]{Langages de programmation}{
+    On modélise les \structure{langages de programmation} (restreints aux problèmes de décision)
+    par des formalismes
+    \alert{$\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle$}
+    tels que :
+
     \begin{description}[Turing-complet :]
-    \item[Turing-complet :] $\alert{\operatorname{Im}(\llbracket \cdot \rrbracket) = \textsc{re}}$
+    \item[Turing-complet :]\vspace{1mm} $\alert{\operatorname{Im}(\llbracket \cdot \rrbracket) = \textsc{re}}$
       \begin{itemize}\small
       \item Tout problème semi-décidable est \structure{encodable} dans $\mathcal{L}$
       \item Les MTDs sont encodées à \structure{équivalence sémantique} près
       \item $\llbracket \cdot \rrbracket$ n'est pas forcément bijective
       \end{itemize}
-    \item[Effectif :] $\alert{\left\{ \langle P, u \rangle \mid P \in \mathcal{L} \land u \in \llbracket P \rrbracket \right\} \in \textsc{re}}$
+    \item[Effectif :]\vspace{1mm} $\alert{\left\{ \langle P, u \rangle \mid P \in \mathcal{L} \land u \in \llbracket P \rrbracket \right\} \in \textsc{re}}$
       \begin{itemize}\small
       \item On peut décoder les MTD et les simuler
       \item Il s'agit du langage universel :
@@ -27,18 +30,18 @@
     }$$
   }
 
-  \onAlertBlock[bottom=-3mm]{Remarques -- Langage de programmation}{
-    Un \alert{langage de programmation} est un encodage effectif des MTD
+  \onAlertBlock<2->[bottom=-3mm]{Conventions pour la suite du cours}{
+    On fixe un langage de pseudo-code
+    $\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle$
+    Turing-complet et effectif.
     \begin{itemize}
     \item On appellera les mots de $\mathcal{L}$ des \alert{programmes}
-    \item L'effectivité signifie qu'il existe un \alert{interpréteur} pour le langage
+    \item On omettra la référence au formalisme dans le nom des problèmes
+    \item Un \alert{interpréteur} permet de semi-décider \textsc{Universal}
+    \item \alert{\textsc{Universal} est-il décidable ?}
     \end{itemize}
-
-    \begin{center}
-      \alert{$\textsc{Universal}_{\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle}$ est-il décidable ?}
-    \end{center}
   }
-  
+
 \end{frame}
 
 \endgroup

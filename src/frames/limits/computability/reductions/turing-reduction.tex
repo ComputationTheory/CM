@@ -1,0 +1,44 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\SetKwFunction{Decide}{decide}
+
+\begin{frame}{Réduction de Turing}
+
+  \onBlock[top=-3mm]{Définition -- Réduction de Turing}{
+    Soient $A$ et $B$ deux problèmes de décision.
+
+    Une \structure{réduction de Turing de $A$ vers $B$} est un algorithme
+    $\alert{\Decide_A}$ qui :
+    \begin{itemize}
+    \item prend en entrée une instance $u \in \mathcal{I}(A)$
+    \item peut appeler une fonction $\alert{\Decide_B}$ qui décide $B$
+    \item termine toujours et retourne $\True$ si, et seulement si,
+      $u \in \textsc{pos}(A)$
+    \end{itemize}
+  }
+
+  \onExampleBlock[y=-7mm]{Exemple -- Passage au complémentaire}{
+    Pour tout problème $A$, il existe une réduction de Turing
+    de $\overline{A}$ vers $A$ :
+    \begin{algorithm}[H]
+      \lFun{$\Decide_{\overline{A}}(u \in \mathcal{I}(A))$}{
+        \Return $\lnot \Decide_A(u)$\;
+      }
+    \end{algorithm}
+  }
+
+  \onAlertBlock<2->[bottom=1mm]{Propriété -- Préservation de l'indécidabilité}{
+    S'il existe une réduction de Turing de $A$ vers $B$, alors :
+    \begin{itemize}
+    \item Si $B$ est décidable, alors $A$ est décidable
+    \item Par contraposition, si $A$ est indécidable, alors $B$ est indécidable
+    \end{itemize}
+  }
+
+\end{frame}
+
+\endgroup
+\endinput

@@ -8,10 +8,8 @@
 \begin{frame}{Décidabilité d'un langage universel}
 
   \on[text, top=2mm]{
-    Soit $\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle$ un encodage effectif.
-
-    \Probleme{$\textsc{Universal}_{\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle}$}{
-      Un couple $\langle P, u \rangle \in \mathcal{L} \times u$
+    \Probleme{$\textsc{Universal}$}{
+      Un couple $\langle P, u \rangle \in \mathcal{L} \times \Omega^\star$
       \begin{description}[xxx]
       \item[$P$ :] un \structure{programme} à simuler
       \item[$u$ :] l'\structure{entrée} à utiliser dans la simulation de $P$
@@ -21,7 +19,7 @@
     }
   }
 
-  \onExampleBlock[y=-20mm]{Exemple simple}{
+  \onExampleBlock[y=-20mm]{Quelques exemples}{
     Les instances suivantes sont-elles positives ?
     \begin{itemize}
     \item $\langle \IsPow, 8 \rangle$

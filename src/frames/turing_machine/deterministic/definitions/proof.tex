@@ -5,7 +5,7 @@
 
 \begin{frame}{Démonstration}
   
-  \on[top=-2mm, text]{
+  \on[top=-4mm, text]{
     \begin{description}[$\supseteq$ :]
     \item[$\textsc{r} \subseteq \textsc{re} \cap \textsc{co-re}$ :]
       Si $L$ est décidable, son complémentaire l'est aussi.
@@ -15,6 +15,7 @@
     \item[$\textsc{r} \supseteq \textsc{re} \cap \textsc{co-re}$ :]
       On exécute un \structure{produit} des deux machines.
       \begin{itemize}
+      \item On considère des MTND complètes avant l'état accepteur.
       \item L'une des deux finit nécessairement par accepter.
       \end{itemize}
     \end{description}
@@ -34,11 +35,11 @@
     $$
   }
   
-  \on<4->[x=-25mm, y=-20mm]{
+  \on[x=-25mm, y=-20mm]{
     \begin{tikzpicture}[turingMachine, x=15mm, y=15mm]\scriptsize
       \begin{scope}[draw=structure, text=structure]
-        \state[structure on=<-5>, initial above] (0) at (0,2) {$0$}; 
-        \state[structure ob=<6>,accepting      ] (1) at (1,2) {$1$}; 
+        \state[structure on=<-2>, initial above] (0) at (0,2) {$0$}; 
+        \state[structure ob=<3>,accepting      ] (1) at (1,2) {$1$}; 
         \path     (0) edge[loop left]   node         {\smAlign{\smTMtransR[\textsc{l}]{b}{\blank}\smTMtransL[\textsc{l}]{\blank}{\blank}}}  (0);
         \path     (0) edge              node         {\smTMtransL[\textsc{l}]{a}{a}}      (1);
       \end{scope}
@@ -51,9 +52,9 @@
       \end{scope}
       
       \begin{scope}[draw=alert, text=alert]
-        \state[rectangle,alert on=<-5>,  initial] (a0) at (0,1) {$\langle 0, a \rangle$}; 
+        \state[rectangle,alert on=<-2>,  initial] (a0) at (0,1) {$\langle 0, a \rangle$}; 
         \state[rectangle,                       ] (b0) at (0,0) {$\langle 0, b \rangle$}; 
-        \state[rectangle,alert ob=<6>, accepting] (a1) at (1,1) {$\langle 1, a \rangle$}; 
+        \state[rectangle,alert ob=<3>, accepting] (a1) at (1,1) {$\langle 1, a \rangle$}; 
         \state[rectangle,                       ] (b1) at (1,0) {$\langle 1, b \rangle$}; 
         \path (a0) edge[loop above] (a0);
         \path (a0) edge             (b0);
@@ -62,18 +63,18 @@
     \end{tikzpicture}
   }
 
-  \on<4->[x=30mm, y=-18mm]{
+  \on[x=30mm, y=-18mm]{
     \begin{tikzpicture}[tape={\textsc{l}:}, draw=structure, text=structure, size=7mm]
-      \oldcell{\only<4>{b}} \smhead<4,6> 
-      \oldcell{a} \smheadb<5> 
+      \oldcell{\only<1>{b}} \smhead<1,3> 
+      \oldcell{a} \smheadb<2> 
       \oldcell{b} 
     \end{tikzpicture}
   }
 
-  \on<4->[x=30mm, y=-33mm]{
+  \on[x=30mm, y=-33mm]{
     \begin{tikzpicture}[tape={$\overline{\textsc{l}}$:}, draw=example, text=example, size=7mm]
-      \oldcell{b} \smhead<4>
-      \oldcell{a} \smheadb<5->
+      \oldcell{b} \smhead<1>
+      \oldcell{a} \smheadb<2->
       \oldcell{b}
     \end{tikzpicture}
   }

@@ -3,128 +3,93 @@
 
 \begingroup
 
-\begin{frame}{Lemme -- $\textsc{Trouver} \in \textsc{RE} \Rightarrow \textsc{Vérifier} \in \textsc{R}$}
+\SetKwFunction{SubsetSum}{subset\_sum}
+\newcommand\somme{\textsc{s}}
+\newcommand\C{\textsc{c}}
+\newcommand\E{\textsc{e}}
+\newcommand\separator{\bullet}
 
-  \on[text, top=-1mm]{
-    Soit $\structure{L \subseteq \Sigma^\star}$ un langage \alert{semi-décidable}.
-    Alors il existe
-    $R \subseteq \Sigma^\star \times \Gamma^\star$ \alert{décidable}
-    tel que :
-     $
-    \forall u \in \Sigma^\star,
-    u\in L
- \Leftrightarrow 
-    \exists c \in \Gamma^\star, \langle u,c \rangle \in R
-$.
- 
-    \vspace{2mm}
-    \structure{Démonstration.~}
-    Soit $M = \langle \Sigma, \Gamma, \blank, Q, q_0, F, \rightarrow \rangle$ une MTND qui reconnaît $L$.
+\begin{frame}{Simulation déterministe de l'exécution}
+  
+  \on[y=15mm]{
+    \begin{tikzpicture}[turingMachine, x=30mm]
+      \state[alert ob=<{2,5}>,                  ] (c) at (1,1) {\E}; 
+      \state[alert on=<{1,3,4,6}>, initial below] (b) at (2,1) {\faRandom}; 
+      \state[alert ob=<{7}>,           accepting] (d) at (3,1) {\faCheck}; 
 
-    On construit une MTD $M'$ qui décide :
-
-    \vspace{-3mm}
-    $$\alert{R = \{ \langle u, c \rangle \mid c \text{ encode une exécution acceptante de $M$ sur $u$}\}}.$$
-
-    Un certificat décrit la suite de transitions d'une exécution acceptante de $M$. 
-  }  
-
-  \onExampleBlock[y=2mm]{Exemple -- \textsc{Subset-Sum}}{}
-
-  \on[y=0mm, x=25mm] {
-    \scalebox{.8}{
-    \begin{tikzpicture}[tape, x=5mm, y=5mm]
-      \node{\textsc{s}:};
-      \oldcell{}
-      \oldcell{}                        
-      \oldcell{\onlyb<2->{\faMapMarker}} \smhead<-2> \smheadfromb<7>{4} \smheadb<8->
-      \oldcell{}
-      \oldcell{}
-      \oldcell{}                        
-      \oldcell{}                         \smheadfromb<3>[]{-4}\smheadb<4-6>
-      \oldcell{}
+      \path               (b) edge[loop above]     node[align=center] {\smGroup{\smTMtransR[\C]{1}{1}\smTMtransR[\E]{1}{1}}
+        \\                                                             \smGroup{\smTMtransR[\C]{2}{2}\smTMtransR[\E]{\separator}{\separator}}} (b);
+      \path[alert on=<1>] (b) edge[bend left=10pt] node               {\smGroup{\smTMtransR[\C]{3}{3}\smTMtransR[\E]{\separator}{\separator}}} (c);
+      \path               (c) edge[bend left=10pt] node               {\smGroup{\smTMtransR[\C]{5}{5}\smTMtransS[\E]{\separator}{\separator}}} (b);
+      \path               (c) edge[loop above]     node               {\smGroup{\smTMtransR[\C]{4}{4}\smTMtransR[\E]{1}{1}\smTMtransR[\somme]{1}{1}}} (c);
+      \path               (b) edge                 node               {\smGroup{\smTMtransR[\C]{6}{6}\smTMtransL[\somme]{\blank}{\blank}}} (d);
     \end{tikzpicture}
-    }
+  }
+
+  \on[y=-11mm] {
+    \begin{tikzpicture}[tape={\C:}, x=5mm, y=5mm]
+      \cell               {};
+      \cell[alert on=<1>] {3}; \smhead<1>[alert]
+      \cell               {4}; 
+      \cell               {4};
+      \cell               {4}; 
+      \cell               {5}; \smheadfromb<2>[alert]{-3}
+      \cell               {2}; \smheadb<3>[alert]
+      \cell               {1}; 
+      \cell               {1};
+      \cell               {1};
+      \cell               {1};
+      \cell               {3}; \smheadfromb<4>[alert]{-4}
+      \cell               {4}; 
+      \cell               {4};
+      \cell               {5}; \smheadfromb<5>[alert]{-2}
+      \cell               {6}; \smheadb<6>[alert]
+      \cell               {}; \smheadb<7>[alert]
+    \end{tikzpicture}
   }
   
-  \on[y=-15mm] {
-    \scalebox{.8}{
-    \begin{tikzpicture}[turingMachine, x=10mm, y=10mm]
-      \state[alert ob=<1>,    initial] (0) at (3,0) {\faMapMarker}; 
-      \state[alert ob=<{2,4-6,8}>    ] (1) at (5,1) {\faRandom}; 
-      \state[alert ob=<9>, accepting]  (2) at (7,0) {\faCheck}; 
-      \state[alert ob=<3>            ] (3) at (0,1) {+}; 
-      \state[alert ob=<7>            ] (4) at (10,1) {-}; 
-      
-      \path                       (0) edge                  node[sloped,swap] {\smGroup{\smTMtransR[\textsc{c}]{0}{0}\smTMtransS[\textsc{s}]{\blank}{\text{\tiny\faMapMarker}}}} (1);
-      \path                       (1) edge                  node[sloped,swap] {\smGroup{\smTMtransR[\textsc{c}]{1}{1}\smTMtransL[\textsc{e}]{\blank}{\blank}\smTMtransS[\textsc{s}]{\text{\tiny\faMapMarker}}{\blank}}} (2);
-      \path[structure on=<{2,4}>] (1) edge                  node              {\smGroup{\smTMtransR[\textsc{c}]{2}{2}\smTMtransR[\textsc{e}]{+}{+}}} (3);
-      \path[structure on=<{6}>  ] (1) edge                  node[swap]        {\smGroup{\smTMtransR[\textsc{c}]{3}{3}\smTMtransR[\textsc{e}]{-}{-}}} (4);
-      \path                       (3) edge[bend left =10pt] node              {\smGroup{\smTMtransR[\textsc{c}]{4}{4}\smTMtransR[\textsc{e}]{\bullet}{\bullet}}} (1);
-      \path                       (4) edge[bend right=10pt] node[swap]        {\smGroup{\smTMtransR[\textsc{c}]{5}{5}\smTMtransR[\textsc{e}]{\bullet}{\bullet}}} (1);
-      \path[example on=<{2,4,6}>] (1) edge[loop above]      node              {\smGroup{\smTMtransR[\textsc{c}]{6}{6}\smTMtransR[\textsc{e}]{x}{x}}} (1);
-      \path                       (3) edge[loop left]       node              {\smGroup{\smTMtransR[\textsc{c}]{7}{7}\smTMtransR[\textsc{e}]{1}{1}\smTMtransR[\textsc{s}]{x}{x}}} (3);
-      \path                       (4) edge[loop right]      node              {\smGroup{\smTMtransR[\textsc{c}]{8}{8}\smTMtransR[\textsc{e}]{1}{1}\smTMtransL[\textsc{s}]{x}{x}}} (4);
+  \on[y=-23mm] {
+    \begin{tikzpicture}[tape={\E:}, x=5mm, y=5mm]
+      \cell {};
+      \cell {$\separator$}; \smhead<1>[alert]
+      \cell {1};
+      \cell {1};
+      \cell {1};
+      \cell {$\separator$}; \smheadb<3>[alert]\smheadfromb<2>[alert]{-3}
+      \cell {1};
+      \cell {1};
+      \cell {1};
+      \cell {1};
+      \cell {$\separator$}; \smheadfromb<4>[alert]{-4}
+      \cell {1};
+      \cell {1};            
+      \cell {$\separator$}; \smheadfromb<5>[alert]{-2} \smheadb<6->[alert]
+      \cell {};
+      \cell {};
+      \cell {};                
     \end{tikzpicture}
-    }
   }
   
-  \on[y=-32mm] {
-    \scalebox{.8}{
-    \begin{tikzpicture}[tape, x=5mm, y=5mm]
-      \node{\textsc{e}:};
-      \oldcell{}
-      \oldcell{}
-      \oldcell[alert ob=<2>]{+} \smhead<-2>
-      \oldcell{1}               
-      \oldcell{1}               
-      \oldcell{1}               
-      \oldcell{1}                          
-      \oldcell{$\bullet$}    \smheadfromb<3>{-4}
-      \oldcell[alert ob=<4>]{+} \smheadb<4>
-      \oldcell{1}
-      \oldcell{1}
-      \oldcell{1}
-      \oldcell{$\bullet$}    \smheadfromb<5>{-3}
-      \oldcell[alert ob=<6>]{-} \smheadb<6>
-      \oldcell{1}               
-      \oldcell{1}               
-      \oldcell{1}               
-      \oldcell{1}
-      \oldcell{$\bullet$}   \smheadfromb<7>{-4}   \smheadb<9>[example]
-      \oldcell{}               \smheadb<8>
-      \oldcell{}
+  \on[y=-35mm] {
+    \begin{tikzpicture}[tape={\somme:}, x=5mm, y=5mm]
+      \cell {};
+      \cell {1}; \smhead<1>[alert]
+      \cell {1};
+      \cell {1};
+      \cell {1}; \smheadb<3,4>[alert] \smheadfromb<2>[alert]{-3}
+      \cell {1}; \smheadb<7>  [alert] 
+      \cell {};  \smheadb<6>  [alert] \smheadfromb<5>[alert]{-2} 
+      \cell {};
+      \cell {};
+      \cell {};
+      \cell {};
+      \cell {};
+      \cell {};
+      \cell {};
+      \cell {};
+      \cell {};
+      \cell {};
     \end{tikzpicture}
-    }
-  }
-
-  \on[y=-40mm] {
-    \scalebox{.8}{
-    \begin{tikzpicture}[tape, x=5mm, y=5mm]
-      \node{\textsc{c}:};
-      \oldcell{}
-      \oldcell{0}                   \smhead<1>
-      \oldcell[structure on=<2->]{2} \smheadb<2>
-      \oldcell{7}               
-      \oldcell{7}               
-      \oldcell{7}               
-      \oldcell{7}                         
-      \oldcell{4}                   \smheadfromb<3>{-4}
-      \oldcell[example on=<4->]{6}   \smheadb<4>
-      \oldcell{6}               
-      \oldcell{6}               
-      \oldcell{6}                          
-      \oldcell{6}                   \smheadfromb<5>{-3}
-      \oldcell[structure on=<6->]{3} \smheadb<6>
-      \oldcell{8}               
-      \oldcell{8}               
-      \oldcell{8}               
-      \oldcell{8}                          
-      \oldcell{5}                   \smheadfromb<7>{-4}   
-      \oldcell{1}                   \smheadb<8>
-      \oldcell{}                    \smheadb<9>
-    \end{tikzpicture}
-    }
   }
   
 \end{frame}

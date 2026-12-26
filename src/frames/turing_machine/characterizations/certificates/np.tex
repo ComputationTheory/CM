@@ -3,25 +3,48 @@
 
 \begingroup
 
-\begin{frame}{Adaptation à la complexité}
+\begin{frame}{La classe \textsc{np}}
 
-  \begin{alertblock}{Montrer qu'un problème est dans \textsc{np}}
+  \onBlock[top=-3mm]{Corollaire -- Vérificateur polynomial}{
+    \begin{itemize}
+    \item
+      $L \in \alert{\textsc{np}}$ si, et seulement s'il existe $\mathcal{E}$ et un polynôme $p$ tels que :
+      $$
+      \begin{array}{lr@{\qquad}c@{\qquad}l}
+        &
+        \structure{L = \textsc{find}_{\mathcal{E}}}
+        & \land &
+        \structure{\textsc{verify}_{\mathcal{E}} \in \alert{\textsc{p}}}
+        \\[1mm]
+        \land \forall u\in L, \exists c,
+        &
+        \structure{|c| \leq p(|u|)}
+        &\land&
+        \structure{\langle u,c\rangle\in\textsc{verify}_\mathcal{E}}
+      \end{array}
+      $$
+    \item $c$ est appelé \alert{certificat polynomial} de $u \in L$
+    \end{itemize}
+  }
+
+  \onAlertBlock[bottom]{Montrer qu'un problème est dans \textsc{np}}{
     On a deux méthodes pour prouver qu'un problème $L$ appartient à \textsc{np} :
     \begin{enumerate}
-    \item Preuve d'après la définition :
+    \item\vspace{2mm} Preuve d'après la définition :
       \begin{itemize}
-      \item Donner une MTND $M$ qui reconnaît $L$
-      \item Justifier que la complexité temporelle non-déterministe de $M$ est polynomiale
+      \item Donner une \structure{MTND $M$} qui reconnaît $L$
+      \item Justifier que \alert{$NT_M$} est \alert{polynomiale}
       \end{itemize}
-    \item Preuve d'après la caractérisation :
+
+    \item\vspace{2mm} Preuve d'après la caractérisation :
       \begin{itemize}
       \item Décrire la forme d'un \alert{certificat $c$} qui justifie $u \in L$
-      \item Justifier que \alert{la taille} des certificats est \alert{polynomiale} en celle des instances 
-      \item Donner un \alert{algorithme} $A(u, c)$ qui décide si $c$ est un certificat pour $u \in L$
-      \item Justifier que la \alert{complexité} temporelle déterministe de $A$ est \alert{polynomiale}
+      \item Justifier que \structure{$|c|$} est \alert{polynomial} en \structure{$|u|$}
+      \item Donner un \structure{algorithme $A(u, c)$} qui \alert{décide} si $c$ est une solution pour $u$
+      \item Justifier que la \alert{$T_A$} est \alert{polynomiale}
       \end{itemize}
     \end{enumerate}
-  \end{alertblock}
+  }
 
 \end{frame}
 

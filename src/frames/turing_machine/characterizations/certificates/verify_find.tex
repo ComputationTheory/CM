@@ -5,52 +5,50 @@
 
 \SetKwFunction{Recognize}{reconnait}
 \SetKwFunction{Decide}{decide}
+\SetKw{Choisir}{choisir}
 
-\begin{frame}{Lemme -- $\textsc{Vérifier} \in \textsc{R} \Rightarrow \textsc{Trouver} \in \textsc{RE}$}
+\begin{frame}{De la vérification à la reconnaissance}
 
-  \on[text, top=-1mm]{
-    Soient $\structure{L \subseteq \Sigma^\star}$ et
-    $R \subseteq \Sigma^\star \times \Gamma^\star$ tels que :
-    $
-    \forall u \in \Sigma^\star,
-    u\in L
-    \Leftrightarrow 
-    \exists c \in \Gamma^\star, \langle u,c \rangle \in R
-    $.
+  \onBlock[text, top=-5mm]{Lemme -- Lien avec les espaces de recherche}{
+    Soit $\mathcal{E} = \langle I, C, \valid \rangle$ un espace de recherche tel que 
+    \alert{$\textsc{verify}_{\mathcal{E}} \in \textsc{re}$}.\\
+    Alors \alert{$\textsc{find}_{\mathcal{E}}$ est reconnaissable}.
+  }
 
-    Si $R$ est \alert{décidable}, alors $L$ est \alert{semi-décidable}.
-    
-    \vspace{2mm}
-    \structure{Démonstration.~}
-    Soit $M$ une MTD qui décide $R$. Alors $L$ est reconnu par :
-
+  \onBlock[y=9mm]{Démonstration}{
     \vspace{1mm}
-    \begin{algorithm}[H]
-      \Fun{$\Recognize_L\left(u \in \Sigma^\star \right) \in \mathbb{B}$}{
-        \Let $c \in \Gamma^\star$; \tcp*[h]{Choix non-déterministe}\\
-        \Return $\Decide_R( \langle u,c \rangle)$;
-      }
-    \end{algorithm}
+    \begin{structuredargument}
+      \Notons $M$ une MTD qui semi-décide $\textsc{verify}_{\mathcal{E}}$.\;
+      \OnA $\textsc{find}_{\mathcal{E}}$ est reconnu par :\\
+      \quad\begin{minipage}{.7\linewidth}
+        \begin{algorithm}[H]
+          \Fun{$\textsc{find}_{\mathcal{E}}\left(u\right)$}{
+            \Choisir $c \in (\Sigma(C))^\star$; \tcp*[h]{non-déterministe}\\
+            \Return $\textsc{verify}_{\mathcal{E}}(u,c)$;
+          }
+        \end{algorithm}
+      \end{minipage}
+    \end{structuredargument}
   }  
 
-  \on[x=30mm, y=13mm]{
-    \begin{tikzpicture}[turingMachine, x=23mm]\scriptsize
-      \state [example, initial    ] (A)  at (0.3,0)  {\faRandom};
+  \on[x=35mm, y=7mm]{
+    \begin{tikzpicture}[turingMachine, x=23mm, y=15mm]\scriptsize
+      \state [example, initial    ] (A)  at (1,1)  {\faRandom};
       \state [structure           ] (M0) at (1,0)    {$M_0$};
       \state [structure, accepting] (Mf) at (2,0)    {$M_f$};
 
       \cloudPath[structure]{M0}{Mf}
       \node[structure] at (1.5,0) {$M$ sur $\langle u, c\rangle$};
 
-      \path (A) edge[loop above] node[align=center] {\smTMtransL[c]{\blank}{x}\\$\forall x \in \Gamma$} (A);
-      \path (A) edge             node[swap]         {\smTMtransR[c]{\blank}{\blank}} (M0);
+      \path (A) edge[loop right] node {\smTMtransL[c]{\blank}{x} \quad $\forall x \in \Sigma(C)$} (A);
+      \path (A) edge             node {\smTMtransR[c]{\blank}{\blank}} (M0);
       \node[structure] at (1.5,0) {};
     \end{tikzpicture}
   }
 
-  \onExampleBlock[y=-4mm]{Exemple -- Reconnaissance de $\left\{v \cdot v^{\textsc{r}} \mid v \in \{a, b\}^\star \right\}$}{}
+  \onExampleBlock[y=-9mm]{Exemple -- Reconnaissance de $\left\{v \cdot v^{\textsc{r}} \mid v \in \{a, b\}^\star \right\}$}{}
 
-  \on[x=-25mm, y=-12mm]{
+  \on[x=-25mm, y=-17mm]{
     \begin{tikzpicture}[tape={\textsc{u}:}, x=5mm, y=5mm]
       \cell{};    
       \cell{a}; \smhead<-3>
@@ -61,7 +59,7 @@
     \end{tikzpicture}
   }
 
-  \on[x=25mm, y=-12mm]{
+  \on[x=25mm, y=-17mm]{
     \begin{tikzpicture}[tape={\textsc{c}:}, x=5mm, y=5mm]
       \cell{};                           
       \cell{};              \smheadb<3>  \smheadfromb<5>{2}
@@ -72,22 +70,22 @@
     \end{tikzpicture}
   }
 
-  \on[y=-30mm]{
-    \begin{tikzpicture}[turingMachine,x=30mm]
+  \on[y=-33mm]{
+    \begin{tikzpicture}[turingMachine,x=32mm]
       \state[example,   alert ob=<2-3>, initial] (0) at (0,0) {\faRandom};
       \state[structure, alert ob=<4>           ] (1) at (1,0) {\faForward};
       \state[structure, alert ob=<5>           ] (2) at (2,0) {\faBackward};
       \state[structure, alert ob=<6>, accepting] (3) at (3,0) {\cmark};
 
-      \path (0) edge[loop above] node {\smTMtransL[\textsc{c}]{\blank}{a}}   (0);
-      \path (0) edge[loop below] node {\smTMtransL[\textsc{c}]{\blank}{b}}   (0);
-      \path (0) edge             node {\smTMtransR[\textsc{c}]{\blank}{\blank}}                                     (1);
-      \path (1) edge[loop above] node {\smGroup{\smTMtransR[\textsc{u}]{a}{a}\smTMtransR[\textsc{c}]{a}{a}}}                     (1);
-      \path (1) edge[loop below] node {\smGroup{\smTMtransR[\textsc{u}]{b}{b}\smTMtransR[\textsc{c}]{b}{b}}}                     (1);
-      \path (1) edge             node {\smTMtransL[\textsc{c}]{\blank}{\blank}}                                                  (2);
-      \path (2) edge[loop above] node {\smGroup{\smTMtransR[\textsc{u}]{a}{a}\smTMtransL[\textsc{c}]{a}{a}}}                     (2);
-      \path (2) edge[loop below] node {\smGroup{\smTMtransR[\textsc{u}]{b}{b}\smTMtransL[\textsc{c}]{b}{b}}}                     (2);
-      \path (2) edge             node {\smGroup{\smTMtransL[\textsc{u}]{\blank}{\blank}\smTMtransR[\textsc{c}]{\blank}{\blank}}} (3);
+      \path (0) edge[loop below] node[align=center] {\smTMtransL[\textsc{c}]{\blank}{a}
+        \\                                           \smTMtransL[\textsc{c}]{\blank}{b}}   (0);
+      \path (0) edge             node[swap]         {\smTMtransR[\textsc{c}]{\blank}{\blank}}                                     (1);
+      \path (1) edge[loop below] node[align=center] {\smGroup{\smTMtransR[\textsc{u}]{a}{a}\smTMtransR[\textsc{c}]{a}{a}}
+        \\                                           \smGroup{\smTMtransR[\textsc{u}]{b}{b}\smTMtransR[\textsc{c}]{b}{b}}}                     (1);
+      \path (1) edge             node[swap]         {\smTMtransL[\textsc{c}]{\blank}{\blank}}                                                  (2);
+      \path (2) edge[loop below] node[align=center] {\smGroup{\smTMtransR[\textsc{u}]{a}{a}\smTMtransL[\textsc{c}]{a}{a}}
+        \\                                           \smGroup{\smTMtransR[\textsc{u}]{b}{b}\smTMtransL[\textsc{c}]{b}{b}}}                     (2);
+      \path (2) edge             node[swap]         {\smGroup{\smTMtransL[\textsc{u}]{\blank}{\blank}\smTMtransR[\textsc{c}]{\blank}{\blank}}} (3);
     \end{tikzpicture}
   }
 

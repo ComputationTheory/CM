@@ -3,43 +3,36 @@
 
 \begingroup
 
-\begin{frame}{Générateur d'un langage}
+\begin{frame}{Génération et énumération d'un langage}
   
-  \onBlock[top=-4mm]{Définition -- Génération d'un langage}{
+  \onBlock[top=-4mm]{Définition -- Générateur d'un langage}{
+    \vspace{1mm}
     Soit $M=\langle \Sigma, \Gamma, \blank, Q, q_0, F, \rightarrow \rangle$ une MTND.
     \begin{itemize}
     \item Le \structure{langage généré par $M$} est l'ensemble des mots écrits sur le ruban quand $M$ passe par un état accepteur à partir du mot vide:
       $$\alert{\mathcal{L}_G(M) = \left\{G\cdot D \in \Sigma^\star \;\middle\mid\; \exists q\in F,~ C_{\mathit{init}}(\varepsilon) \leadsto_M^\star \langle G, q, D \rangle \right\}}$$
     \item $M$ est appelée un \structure{générateur} du langage $\mathcal{L}_G(M)$
-    \item \structure{Rappel :} Si $M$ est déterministe, alors $\mathcal{L}_G(M)$ est énuméré par $M$
+    \item Si $M$ est déterministe, on dit que $\mathcal{L}_G(M)$ est \structure{énuméré} par $M$
+    \item Un langage énuméré par une MTD est dit \structure{récursivement énumérable}
     \end{itemize}
   }
-  
-  \onExampleBlock[y=-15mm]{Exemple : générateur du langage $\mathcal{L}(ba^\star b)$}{}
  
-  \on[y=-25mm, x=-27mm, anchor=mid]{
-    \begin{tikzpicture}[tape, x=6mm, y=6mm, baseline={(0,0)}]
-      \oldcell{}
-      \oldcell{\alt<-1>{}{$b$}} \smhead<1>  
-      \oldcell{\alt<-2>{}{$a$}} \smheadb<2> 
-      \oldcell{\alt<-2>{}{$a$}} 
-      \oldcell{\alt<-3>{}{$b$}} \smheadfromb<3>{-2}
-      \oldcell{}                \smheadb<4> 
-    \end{tikzpicture}
+  \onBlock<2->[bottom]{Théorème -- Génération et énumération}{
+    \vspace{1mm}
+    Soit $L$ un langage.\\
+    $L$ est récursivement énumérable si, et seulement si, $L$ est généré. 
+    \begin{structuredargument}
+      \Soitx{$L$ un langage}{$L$ récursivement énumérable $\Leftrightarrow$ $L$ généré}{
+        \OnA
+        $L$ récursivement énumérable $\Rightarrow$ $L$ généré
+        \Justification{\Par* inclusion}
+        \OnA
+        $L$ généré $\Rightarrow$ $L$ récursivement énumérable
+        \Justification{\Par* déterminisation}
+      }
+    \end{structuredargument}
   }
-  
-  \on[y=-25mm, x=27mm, anchor=mid]{
-    \begin{tikzpicture}[turingMachine, x=17mm, baseline=(0)]
-      \state[alert on=<{1}>,   initial] (0) at (0,0) {$0$}; 
-      \state[alert ob=<{2,3}>         ] (1) at (1,0) {\faRandom}; 
-      \state[alert ob=<{4}>, accepting] (2) at (2,0) {\faCheck}; 
-      
-      \path (0) edge             node {\smTMtransR{\blank}{b}} (1);
-      \path (1) edge[loop below] node {\smTMtransR{\blank}{a}} (1);
-      \path (1) edge             node {\smTMtransR{\blank}{b}} (2);
-    \end{tikzpicture}
-  }
-
+ 
 \end{frame}
 
 \endgroup

@@ -3,45 +3,53 @@
 
 \begingroup
 
-\begin{frame}{Un exemple : le \og Subset-Sum Problem\fg}
+\begin{frame}{Exemple -- Somme des sous-ensembles}
 
-  \Probleme{Subset-Sum}{
-    Un ensemble fini d'entiers $E \subset \mathbb{Z}$
-  }{
-    Existe-t-il $S \subseteq E$ non vide tel que $\displaystyle\alert{\sum_{n\in S} n = 0}$ ?
+  \on[text, top=-2mm]{
+    \ProblemeR{Subset-Sum}{
+      \begin{itemize}
+      \item Une cible $t \in \mathbb{N}$
+      \item Un ensemble fini d'entiers $E \subset \mathbb{N}$
+      \end{itemize}
+    }{
+      Un ensemble $S \subseteq E$ tel que $\displaystyle\alert{\sum_{n\in S} n = t}$
+    }
   }
 
-  \begin{exampleblock}{Exemple}
+  \onExampleBlock[y=-8mm]{Instance, pour $t=400$}{
     \centering
     \begin{tikzpicture}[y=8mm]\large
       \node at (5,3)   {$31$};
       \node at (2,1)   {$27$};
-      \node at (3,2)   {$-11$};
-      \node at (4.5,0) {$81$};
+      \node at (3,2)   {$11$};
+      \node at (4.5,0) {$61$};
       \node at (5,1)   {$22$};
-      \node at (6.5,2) {$-15$};
-      \node at (7.5,0) {$99$};
-      \node at (8,1)   {$77$};
+      \node at (6.5,2) {$15$};
+      \node at (7.5,0) {$59$};
+      \node at (8,1)   {$57$};
       \node at (6,3)   {$52$};
       \node at (7.5,3) {\alert<2->{$47$}};
-      \node at (9,1)   {\alert<2->{$-82$}};
-      \node at (3,0)   {\alert<2->{$58$}};
-      \node at (3.5,1) {\alert<2->{$43$}};
-      \node at (4.5,2) {\alert<2->{$-19$}};
-      \node at (6,0)   {\alert<2->{$75$}};
-      \node at (6.5,1) {\alert<2->{$-54$}};
-      \node at (8,2)   {\alert<2->{$-33$}};
-      \node at (9,3)   {\alert<2->{$14$}};
-      \node at (3.5,3) {\alert<2->{$-49$}};
+      \node at (9,1)   {\alert<2->{$82$}};
+      \node at (3,0)   {\alert<2->{$53$}};
+      \node at (3.5,1) {\alert<2->{$35$}};
+      \node at (4.5,2) {\alert<2->{$19$}};
+      \node at (6,0)   {\alert<2->{$24$}};
+      \node at (6.5,1) {\alert<2->{$48$}};
+      \node at (8,2)   {\alert<2->{$41$}};
+      \node at (9,3)   {\alert<2->{$33$}};
+      \node at (3.5,3) {\alert<2->{$18$}};
     \end{tikzpicture}
-  \end{exampleblock}
+  }
   
-  \pause
-  \begin{alertblock}{Réponse}
+  \onAlertBlock<2->[bottom=-1mm]{Solution}{
     \begin{itemize}
-    \item $47-82+58+43-19+75-54-33 + 14 -49 = 0$
+    \item $  \underbrace{47+53}_{100} +
+      \underbrace{82+18}_{100} +
+      \underbrace{24+35+41}_{100} +
+      \underbrace{19+33+48}_{100}
+      = 400$
     \end{itemize}
-  \end{alertblock}
+  }
 
 \end{frame}
 

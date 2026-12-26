@@ -5,32 +5,35 @@
 
 \begin{frame}{Équivalence entre formalismes}
 
-  \on[text,top=-2mm]{
+  \on[text,top=-3mm]{
     \begin{itemize}
-    \item Les cinq classes suivantes sont égales
+    \item Les six classes suivantes sont égales
     \item On nomme la classe commune \alert{\textsc{re}} (pour \structure{récursivement énumérable})
     \item Classe robuste : argument en faveur de la thèse de Church-Turing
+    \item Rappel : $\textsc{r} = \textsc{re} \cap \textsc{co-re}$
     \end{itemize}
   }
   
-  \on[y=-12mm]{
+  \on[y=-14mm]{
     \begin{tikzpicture}[x=38mm, y=33mm]\small
-      \tikzset{box/.style={structure, smBox, text width=27mm, minimum height=12mm},}
-      \node[box] (eng) at (1,1) {Langage\\\alert{engendré} par une\\ grammaire\\ non-restreinte};
+      \tikzset{box/.style={structure, smBox, text width=29mm, minimum height=12mm},}
+      \node[box] (esp) at (1,1) {$\{\alert{\textsc{find}_{\mathcal{E}}} \mid \textsc{verify}_{\mathcal{E}} \in \textsc{r}\}$};
+      \node[box] (eng) at (1,0) {Langage\\\alert{engendré} par une\\ grammaire\\ non-restreinte};
       \node[box] (rec) at (2,1) {Langage\\\alert{reconnu} par une \\ machine de Turing \\non déterministe};
       \node[box] (gen) at (2,0) {Langage\\\alert{généré} par une \\ machine de Turing \\non déterministe};
       \node[box] (sem) at (3,1) {Langage\\\alert{semi-décidé} par une \\ machine de Turing \\déterministe};
       \node[box] (enu) at (3,0) {Langage\\\alert{énuméré} par une \\ machine de Turing \\déterministe};
 
       \footnotesize
-      \path[-latex, structure] (rec) edge[bend left=20pt]  node[right, align=left] {énumération \\de $\Sigma^\star$} (gen);
-      \path[-latex, structure] (gen) edge[bend left=20pt]  node[left, align=right]  {test \\d'égalité} (rec);
-      \path[-latex, structure] (gen) edge[bend left]  node[auto]   {encodage}                     (eng);
-      \path[-latex, structure] (eng) edge[bend left]  node[auto,sloped] {force brute}                  (rec);
-      \path[-latex, structure] (rec) edge[bend left]  node[above]       {déterminisation}              (sem);
-      \path[-latex, structure] (sem) edge[bend left]  node[below]       {inclusion}                    (rec);
-      \path[-latex, structure] (gen) edge[bend left]  node[above]       {déterminisation}              (enu);
-      \path[-latex, structure] (enu) edge[bend left]  node[below]       {inclusion}                    (gen);
+      \path[-latex, structure] (rec) edge[bend left=23pt] node[below]             {$C$ = exécution}        (esp);
+      \path[-latex, structure] (esp) edge[bend left=23pt] node[above]             {choix d'un certificat} (rec);
+      \path[-latex, structure] (rec) edge[bend left=23pt] node[right, align=left] {choix \\d'un mot}       (gen);
+      \path[-latex, structure] (gen) edge[bend left=23pt] node[auto]              {encodage}               (eng);
+      \path[-latex, structure] (eng) edge[]               node[auto,sloped]       {force brute}            (rec);
+      \path[-latex, structure] (rec) edge[bend left=23pt] node[above]             {déterminisation}        (sem);
+      \path[-latex, structure] (sem) edge[bend left=23pt] node[below]             {inclusion}              (rec);
+      \path[-latex, structure] (gen) edge[bend left=23pt] node[above]             {déterminisation}        (enu);
+      \path[-latex, structure] (enu) edge[bend left=23pt] node[below]             {inclusion}              (gen);
     \end{tikzpicture}
   }
   

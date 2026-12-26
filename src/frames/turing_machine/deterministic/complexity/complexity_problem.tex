@@ -5,27 +5,26 @@
 
 \begin{frame}{Complexité d'un problème}
 
-  \begin{block}{Classes de complexité d'un problème}
-    Soit $f$ une suite de $\mathbb{N}$ dans $\mathbb{R}^+$. 
+  \onBlock[top=-3mm]{Classes de complexité d'un problème}{
+    Soit $f$ une suite de $\mathbb{N}$ dans $\mathbb{N}$. 
     On définit les \structure{classes de complexité} : 
     \begin{description}[$\textsc{dspace}(f)$ :]
     \item[$\textsc{dtime}(f)$ :] les problèmes décidables en temps $\mathcal{O}(f)$ \structure{par une MTD} :
       
       \vspace{-2mm}
       $$\alert{\textsc{dtime}(f) \eqdef \{\structure{\alert{L} \in \textsc{lang} \mid \exists M, L = \mathcal{L}(M) \land \alert{T_M \in \mathcal{O}(f)}} \}}$$
+
     \item[$\textsc{dspace}(f)$ :] les problèmes décidables en espace $\mathcal{O}(f)$ \structure{par une MTD} :
 
       \vspace{-2mm}
       $$\alert{\textsc{dspace}(f) \eqdef \{\structure{\alert{L} \in \textsc{lang} \mid \exists M, L = \mathcal{L}(M) \land \alert{S_M \in \mathcal{O}(f)}} \}}$$
     \end{description}
-  \end{block}
+  }
 
-  \pause
-  \vspace{-1mm}
-  \begin{block}{Classes de complexité importantes}
+  \onBlock<2->[bottom=-1mm]{Classes de complexité importantes}{
     \vspace{1mm}
-    \begin{tikzpicture}[2Darray, y=10mm, x=42mm]
-      \newcolumn[cell=header west, width=21mm]
+    \begin{tikzpicture}[2Darray, y=10mm, x=43mm]\small
+      \newcolumn[cell=header west, width=20mm]
       \newrow   [cell=header north, height=7mm]
 
       \movefront
@@ -43,17 +42,17 @@
       \cell {$\alert{\displaystyle \textsc{expspace} \eqdef \bigcup_{k\in \mathbb{N}} \textsc{dspace}\left(2^{n^k}\right)}$};
     \end{tikzpicture}
     
-    \vspace{-2mm}
-    $$ \textsc{dtime}\left(\log(n)\right)
-    \subsetneq
-    \alert{\textsc{p}}
-    \subsetneq
-    \textsc{dtime}\left(n^{\log(n)}\right)
-    \subsetneq
-    \alert{\textsc{exptime}}
-    \subsetneq
-    \textsc{dtime}\left(n!\right) $$
-  \end{block}
+   \vspace{-2mm}
+   $$ \textsc{dtime}\left(\log(n)\right)
+   \subsetneq
+   \alert{\textsc{p}}
+   \subsetneq
+   \textsc{dtime}\left(n^{\log(n)}\right)
+   \subsetneq
+   \alert{\textsc{exptime}}
+   \subsetneq
+   \textsc{dtime}\left(n!\right) $$
+  }
   
 \end{frame}
 

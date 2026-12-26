@@ -9,7 +9,7 @@
 
 \begin{frame}{Inclusion des classes de complexité}
 
-  \onBlock<1>[top=-3mm]{Quelques résultats inconnus}{
+  \onBlock<1>[top=-3mm]{Quelques questions ouvertes}{
     \begin{minipage}{.5\textwidth}
       \begin{itemize}
       \item $\textsc{p} \stackrel{?}{=} \textsc{np}$
@@ -24,19 +24,47 @@
     \end{minipage}
   }
 
-  \onBlock<1>[bottom=5mm]{Théorème de Savitch}{
+    \onBlock<1>[bottom=5mm]{Théorème de Savitch}{
     \begin{itemize}
-      \item Pour toute fonction $f(n) \ge \log(n)$,
+    \item Pour toute fonction $f(n) \ge \log(n)$,
       \quad
       \alert{$\textsc{nspace}\left( f(n) \right) \subseteq \textsc{dspace}\left( f(n)^2 \right)$}
     \end{itemize}
   }
+
+  \ob<2>[top=-2mm, left=.5\textwidth]{
+    \begin{itemize}
+    \item $\textsc{pspace} \subseteq \textsc{exptime}$
+    \end{itemize}
+  }
+
+  \ob<2>[top=-2mm, right=.5\textwidth]{
+    \begin{itemize}
+    \item $\textsc{p} \subsetneq \textsc{exptime}$
+    \end{itemize}
+  }
+
+  \ob<2>[bottom, text]{
+    \begin{itemize}
+    \item $(\textsc{p} = \textsc{np}) \quad\Rightarrow\quad (\textsc{exptime} = \textsc{nexptime})$
+    \end{itemize}
+  }
   
   \on[y=-3mm]{
-    
     \begin{tikzpicture}[x=4.6mm, y=4.6mm]
-      \uncoverb<2>{
-        \draw[alert, fill=alert!20]                      \theshape{7};
+      \uncoverb<3->{
+        \begin{scope}
+          \clip (-8,0) rectangle (17,8);
+          \draw[rotate= 6, structure, fill=structure!20]   \theshape{7};
+          \draw[rotate=-6, alert,     fill=alert!20]       \theshape{7};
+        \end{scope}
+        \begin{scope}
+          \clip (-8,0) rectangle (17,-8);
+          \draw[rotate=-6, example,   fill=example!20]     \theshape{7};
+          \draw[rotate= 6, alert,     fill=alert!20]       \theshape{7};
+        \end{scope}
+      }
+      \uncoverb<2->{
         \draw[black, fill=black!20]                      \theshape{6};
         \begin{scope}
           \fill[rotate= 7, white]                        \theshape{5};
@@ -60,20 +88,24 @@
       \draw[alert, fill=alert!20]                        \theshape{1};
 
       \footnotesize
-      \node[alert]                              at ( 0.5, 0) {$\textsc{p}$};
-      \node[structure]                          at ( 2.5, 2) {$\textsc{np}$};
-      \node[example]                            at ( 2.5,-2) {$\textsc{co-np}$};
-      \node[structure!50!example, align=center] at ( 3.0, 0) {$\textsc{np}$ \\ $\cap$ \\ $\textsc{co-np}$};
-      \uncoverb<2>{
+      \node[alert]                                at ( 0.5, 0) {$\textsc{p}$};
+      \node[structure]                            at ( 2.5, 2) {$\textsc{np}$};
+      \node[example]                              at ( 2.5,-2) {$\textsc{co-np}$};
+      \node[structure!50!example, align=center]   at ( 3.0, 0) {$\textsc{np}$ \\ $\cap$ \\ $\textsc{co-np}$};
+      \uncoverb<2->{
         \node[alert]                              at ( 8.0, 0) {$\textsc{exptime}$};
         \node[structure]                          at ( 6.5, 5) {$\textsc{nexptime}$};
         \node[example]                            at ( 6.5,-5) {$\textsc{co-nexptime}$};
-        \node[alert]                              at (15.0, 0) {$\textsc{r}$};
+      }
+      \uncoverb<3->{
+        \node[alert, align=center]                at (14.8, 0) {$\textsc{r}$ \\ $=$ \\ $\textsc{re}$ \\ $\cap$ \\ $\textsc{co-re}$};
+        \node[structure]                          at (10, 7) {$\textsc{re}$};
+        \node[example]                            at (10,-7) {$\textsc{co-re}$};
       }
       \scriptsize
-      \node[black, align=center]                at (5.5,0)  {$\textsc{pspace}$ \\ $=$ \\ $\textsc{npspace}$ \\ $=$ \\ $\textsc{co-}$ \\ $\textsc{npspace}$};
+      \node[black, align=center]                  at (5.5,0)  {$\textsc{pspace}$ \\ $=$ \\ $\textsc{npspace}$ \\ $=$ \\ $\textsc{co-}$ \\ $\textsc{npspace}$};
       \tiny
-      \uncoverb<2>{
+      \uncoverb<2->{
         \node[structure!50!example, align=center] at (10.1,0) {$\textsc{nexptime}$ \\ $\cap$ \\ $\textsc{co}$ \\ $\textsc{-nexptime}$};
         \node[black, align=center]                at (12.5,0) {$\textsc{expspace}$ \\ $=$ \\ $\textsc{nexpspace}$ \\ $=$ \\ $\textsc{co-}$ \\ $\textsc{nexpspace}$};
       }

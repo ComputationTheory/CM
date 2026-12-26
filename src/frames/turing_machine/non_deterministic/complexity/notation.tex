@@ -1,0 +1,81 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\begin{frame}{Convention de lecture des classes de complexité}
+
+  \on[top=-1mm, text]{
+    $$
+    \underbrace{\left(\alert{\textsc{co-}}\mid\alert{\textsc{f}}\mid\varepsilon\right)}_{\alert{\text{Préfixe}}}
+    \quad\cdot\quad
+    \underbrace{\left(\structure{\textsc{n}}\mid\structure{\textsc{d}}\mid\varepsilon\right)}_{\structure{\text{Modèle}}}
+    \quad\cdot\quad
+    \underbrace{\left(F\right)}_{\text{Borne}}
+    \quad\cdot\quad
+    \underbrace{\left(\example{\textsc{space}}\mid\example{\textsc{time}}\mid\varepsilon\right)}_{\example{\text{Ressource}}}
+    $$
+
+    \begin{description}[Ressource :]
+    \item[\alert{Préfixe :}]   complémentaire $\left(\textsc{co-}\right)$, fonction $\left(\textsc{f}\right)$ ou langage $\left(\varepsilon\right)$
+    \item[\structure{Modèle :}] déterministe $\left(\textsc{d}\mid\varepsilon\right)$ ou non-déterministe $\left(\textsc{n}\right)$
+    \item[\color{black}Borne :] \textsc{log}, \textsc{polylog}, \textsc{lin}, \textsc{p}, \textsc{exp}, etc.
+    \item[\example{Ressource :}] en temps $\left(\textsc{time}\mid\varepsilon\right)$ ou en espace $\left(\textsc{space}\right)$
+    \end{description}
+  }
+
+  \on[bottom]{
+    \begin{tikzpicture}[2Darray, y=6.25mm, x=20mm]
+      \newcolumn[cell={header west, draw=black, text=black, fill=black!10}, width=25mm]
+      \newrow   [cell={header north},height=5.5mm]
+
+      \cell[open, fill=none, align=center, text=example]{\Large\it Exemples};
+      \cell[alert]{Préfixe};
+      \cell[structure]{Modèle};
+      \cell[example]{Ressource};
+      \cell[draw=black, text=black, fill=black!10]{Borne};
+
+      \moverow
+      \arrayrow{
+        \textsc{\alert{f}p},
+        \alert{\textsc{f}},
+        \structure{\textsc{d}},
+        \example{\textsc{time}},
+        $\mathcal{O}\left(n^k\right)$
+      }
+      \arrayrow{
+        \textsc{\structure{n}p},
+        $\fade{\varepsilon}$,
+        \structure{\textsc{n}},
+        \example{\textsc{time}},
+        $\mathcal{O}\left(n^k\right)$
+      }
+      \arrayrow{
+        \textsc{\alert{co-}\structure{n}p},
+        \alert{\textsc{co-}},
+        \structure{\textsc{n}},
+        \example{\textsc{time}},
+        $\mathcal{O}\left(n^k\right)$
+      }
+      \arrayrow{
+        \textsc{\structure{n}lin\example{space}},
+        $\fade{\varepsilon}$,
+        \structure{\textsc{n}},
+        \example{\textsc{space}},
+        $\mathcal{O}\left(n\right)$
+      }
+      \arrayrow{
+        \textsc{\alert{co-}\structure{n}exp\example{space}},
+        \alert{\textsc{co-}},
+        \structure{\textsc{n}},
+        \example{\textsc{space}},
+        $\mathcal{O}\left(2^{n^k}\right)$
+      }
+    \end{tikzpicture}
+    
+  }
+  
+\end{frame}
+
+\endgroup
+\endinput

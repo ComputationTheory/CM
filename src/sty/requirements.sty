@@ -21,12 +21,14 @@
 \RequirePackage{stmaryrd}
 \RequirePackage[framemethod=default]{mdframed}
 
+\PassOptionsToPackage{vlined}{algorithm2e}
 \RequirePackage{citations}
 \RequirePackage{overlay}
 \RequirePackage{frameconfig} 
 \RequirePackage{frameinput}
 \RequirePackage{chat}
 \RequirePackage{trees}
+\RequirePackage{structuredproof}
 
 \RequirePackage{decisionproblem}
 \providecommand\Probleme {\NewProblemType{Instance,Question}}
@@ -44,7 +46,6 @@
 \colorlet{sm@fill@example}{example}
 \colorlet{sm@fill@structure}{structure}
 
-\PassOptionsToPackage{vlined}{algorithm2e}
 \RequirePackage{algos}
 \AlgoFrench
 
@@ -112,6 +113,7 @@
 \newcommand\unique{\exists?}
 \newcommand\existsunique{\exists!}
 
+\tikzset{thebrace/.style={decorate, decoration={brace, amplitude=5pt, raise=0pt, mirror}},}
 
 \mode<all>
 \endinput

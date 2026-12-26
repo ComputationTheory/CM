@@ -3,27 +3,43 @@
 
 \begingroup
 
+
+
+
 \begin{frame}{Fonction calculable}
 
-  \onBlock[top=-3mm]{Définition -- Calcul d'une fonction}{
-    Soient $M=\langle \Sigma, \Gamma, \blank, Q, q_0, F, \rightarrow \rangle$ une MTD, $\mathcal{I} \subseteq \Sigma^\star$, et $f : \mathcal{I} \rightarrow \Sigma^\star$. On dit que :
+  \onBlock[top=-4mm]{Définition -- Calcul d'une fonction}{
+    Soit $M = \langle \Sigma, \Gamma, \blank, Q, q_0, F, \rightarrow \rangle$ une MTD.
     \begin{itemize}
-    \item \structure{$M$ calcule $f$} si, pour tout $x\in \mathcal{I}$, $M$ écrit $f(x)$ sur le ruban puis termine
-      $$\alert{ \forall x\in \mathcal{I}, \exists c=\langle G, q, D \rangle \in \mathcal{C}_M^\mathit{halt}, C_{\mathit{init}}(x) \leadsto_M^\star c \land f(x)=G\cdot D}$$
-    \item \structure{$f$ est calculable} s'il existe une MTD qui calcule $f$
+    \item La \structure{fonction calculée par $M$} est la fonction partielle \alert{$\mathcal{F}(M)$} :
+      $$
+        \alert{\mathcal{F}(M)} \quad\eqdef\quad
+        \left\{
+        \begin{array}{@{~}c@{~}c@{~}c@{\quad}l@{}}
+          \alert{\Sigma^\star} & \alert{\rightharpoonup} & \alert{\Gamma^\star}  \\\vspace{-4mm}
+          \alert{x} & \alert{\mapsto}& \alert{y} &\text{tel que } \exists G, D, q,
+          \left\{{\begin{array}{@{~}c@{~}l@{}}
+              &\alert{y=G \cdot D}\\
+              \land&\alert{C_{init}(x) \leadsto_M^\star \langle G,q,D \rangle}\\
+              \land&\alert{\langle G,q,D \rangle \in C_M^{halt}}
+          \end{array}}\right.
+        \end{array}
+        \right.
+      $$
+    \item\vspace{3mm} Une fonction $f$ est \structure{calculable} s'il existe une MTD $M$ telle que $f = \mathcal{F}(M)$
     \end{itemize}
   }
 
-  \onExampleBlock[y=-6mm]{Exemple -- Incrémentation de 11 écrit en binaire}{}
+  \onExampleBlock[y=-7mm]{Exemple -- Incrémentation de 11 écrit en binaire}{}
 
   \on[y=-17mm]{
     \begin{tikzpicture}[tape, x=7mm, y=7mm]
-      \oldcell{}
-      \oldcell{$1$}                \smhead<1>
-      \oldcell{\alt<-8>{$0$}{$1$}} \smheadb<2,8>
-      \oldcell{\alt<-7>{$1$}{$0$}} \smheadb<3,7,9> 
-      \oldcell{\alt<-6>{$1$}{$0$}} \smheadb<4,6>
-      \oldcell{}                   \smheadb<5>
+      \cell{};
+      \cell{$1$};                \smhead<1>
+      \cell{\alt<-8>{$0$}{$1$}}; \smheadb<2,8>
+      \cell{\alt<-7>{$1$}{$0$}}; \smheadb<3,7,9> 
+      \cell{\alt<-6>{$1$}{$0$}}; \smheadb<4,6>
+      \cell{};                   \smheadb<5>
     \end{tikzpicture}
   }
 

@@ -83,6 +83,9 @@
 \input{foundations/problems/solution/entscheidungsproblem}
 \input{foundations/problems/solution/searchspace}
 \input{foundations/problems/solution/sudoku}
+\input{turing_machine/non_deterministic/definitions/subset_sum}
+\input{foundations/problems/solution/diophantine}
+ 
  
 \subsection{Limites de l'expressivité des formalismes}
 \input{foundations/problems/expressiveness/description}
@@ -150,27 +153,14 @@
  
 \section{Machines de Turing Déterministes}
  
-\subsection{Machines de Turing déterministes}
+\subsection{Décision et semi-décision}
 \input{turing_machine/deterministic/definitions/dtm}
-\input{turing_machine/deterministic/definitions/usages}
 \input{turing_machine/deterministic/definitions/decidable}
 \input{turing_machine/deterministic/definitions/semi_decidable}
-\input{turing_machine/deterministic/definitions/enumerable}
-\input{turing_machine/deterministic/definitions/computable}
  
-\subsection{Introduction à la Complexité}
-\input{turing_machine/deterministic/complexity/complexity_tm}
-\input{turing_machine/deterministic/complexity/anbn}
-\input{turing_machine/deterministic/complexity/landau}
-\input{turing_machine/deterministic/complexity/poly_func}
-\input{turing_machine/deterministic/complexity/complexity_problem}
-\input{turing_machine/deterministic/complexity/p}
-\input{turing_machine/deterministic/complexity/example_p}
- 
-\subsection{Extensions du Modèle}
+\subsection{Extensions du modèle}
 \input{turing_machine/deterministic/extensions/generalized}
 \input{turing_machine/deterministic/extensions/definitions}
-\input{turing_machine/deterministic/extensions/addition}
 \input{turing_machine/deterministic/extensions/compression}
 \input{turing_machine/deterministic/extensions/simulation}
  
@@ -178,52 +168,61 @@
 \input{turing_machine/deterministic/definitions/closure}
 \input{turing_machine/deterministic/definitions/proof}
  
+\subsection{Fonctions calculables}
+\input{turing_machine/deterministic/definitions/computable}
+\input{turing_machine/deterministic/extensions/addition}
+ 
+\subsection{Introduction à la complexité}
+\input{turing_machine/deterministic/complexity/complexity_tm}
+\input{turing_machine/deterministic/complexity/anbn}
+\input{turing_machine/deterministic/complexity/landau}
+\input{turing_machine/deterministic/complexity/poly_func}
+\input{turing_machine/deterministic/complexity/complexity_problem}
+\input{turing_machine/deterministic/complexity/p}
+\input{turing_machine/deterministic/complexity/example_p}
+\input{turing_machine/deterministic/complexity/function}
+ 
 \section{Machines de Turing Non-Déterministes}
  
-\subsection{Notion de non-déterminisme}
+\subsection{Reconnaissance par une machine non-déterministe}
 \input{turing_machine/non_deterministic/definitions/usages}
 \input{turing_machine/non_deterministic/definitions/acceptance}
-\input{turing_machine/non_deterministic/definitions/subset_sum}
+\input{turing_machine/characterizations/certificates/verify_find}
+\input{turing_machine/characterizations/certificates/reciprocal}
 \input{turing_machine/non_deterministic/definitions/subset_sum_TM}
-\input{turing_machine/non_deterministic/definitions/generator}
-\input{turing_machine/non_deterministic/definitions/equivalence}
+\input{turing_machine/characterizations/certificates/find_verify}
+\input{turing_machine/characterizations/certificates/theorem}
  
 \subsection{Complexité non-déterministe}
 \input{turing_machine/non_deterministic/complexity/complexity_tm}
 \input{turing_machine/non_deterministic/complexity/complexity_problem}
-\input{turing_machine/non_deterministic/complexity/complexity_classes}
+\input{turing_machine/characterizations/certificates/np}
+\input{turing_machine/non_deterministic/complexity/notation}
 \input{turing_machine/non_deterministic/complexity/summary}
  
 \subsection{Déterminisation de la machine de Turing}
 \input{turing_machine/non_deterministic/determinisation/determinisation}
 \input{turing_machine/non_deterministic/determinisation/simulation}
-\input{turing_machine/non_deterministic/determinisation/classes}
 \input{turing_machine/non_deterministic/determinisation/complexity}
 \input{turing_machine/non_deterministic/determinisation/p_vs_np}
  
-\section{Caractérisations des langages semi-décidables}
+\section{Retour sur la hiérarchie de Chomsky}
  
-\subsection{Problèmes d'existence d'une solution}
-\input{turing_machine/characterizations/certificates/certificate}
-\input{turing_machine/characterizations/certificates/examples_re}
-\input{turing_machine/characterizations/certificates/formal}
-\input{turing_machine/characterizations/certificates/verify_find}
-\input{turing_machine/characterizations/certificates/find_verify}
-\input{turing_machine/characterizations/certificates/np}
-\input{turing_machine/characterizations/certificates/examples_np}
- 
-\subsection{Recherche ascendante par force brute}
-\input{turing_machine/characterizations/brute_force/ND_brute_force}
+\subsection{Caractérisations des langages semi-décidables}
+\input{turing_machine/non_deterministic/definitions/generator}
+\input{turing_machine/non_deterministic/definitions/generation_examples}
+\input{turing_machine/non_deterministic/definitions/equivalence}
 \input{turing_machine/characterizations/brute_force/grammar_TM}
+\input{turing_machine/characterizations/brute_force/ND_brute_force}
 \input{turing_machine/characterizations/brute_force/classes}
  
-\subsection{Retour sur la hiérarchie de Chomsky}
-\input{turing_machine/characterizations/chomsky/pushdown}
+\subsection{Langages et Automates}
 \input{turing_machine/characterizations/chomsky/linearbounded}
+\input{turing_machine/characterizations/chomsky/pushdown}
 \input{foundations/chomsky/hierarchy/chomsky}
 \input{turing_machine/characterizations/chomsky/decidability}
  
-
+ 
 \part{Limites de l'algorithmique}
  
  
@@ -236,23 +235,27 @@
 \input{limits/universality/semidecidable/universal}
 \input{limits/universality/semidecidable/mtu}
 \input{limits/universality/semidecidable/programming}
- 
+
 \subsection{Indécidabilité du langage universel}
 \input{limits/universality/undecidable/halting_problem}
 \input{limits/universality/undecidable/perfect_odd}
 \input{limits/universality/undecidable/strachey}
 \input{limits/universality/undecidable/classical_proof}
 \input{limits/universality/undecidable/meaning}
- 
+
 \section{Limites à la Calculabilité}
- 
+
 \subsection{Preuves par réduction}
+\input{limits/computability/reductions/grammars}
+\input{limits/computability/reductions/turing-reduction}
+\input{limits/computability/reductions/definition}
+\input{limits/computability/reductions/intuition}
+
+\subsection{Application à la logique}
 \input{limits/computability/reductions/entscheidungsproblem}
 \input{limits/computability/reductions/incomplete}
 \input{limits/computability/reductions/godel}
-\input{limits/computability/reductions/definition}
-\input{limits/computability/reductions/proof}
- 
+
 \subsection{Indécidabilité de l'analyse de programmes}
 \input{limits/computability/programs/halt}
 \input{limits/computability/programs/halt_empty}
@@ -260,7 +263,7 @@
 \input{limits/computability/programs/conformity_undecidable}
 \input{limits/computability/programs/rice}
 \input{limits/computability/programs/silver_bullet}
- 
+
 \subsection{S'extraire de l'analyse statique}
 \input{limits/computability/pcp/pcpi}
 \input{limits/computability/pcp/automaton}
@@ -319,3 +322,92 @@
 \end{document}
  
 \endinput
+
+
+
+
+
+
+
+
+
+
+
+
+
+\section{Machines de Turing Déterministes}
+ 
+\subsection{Machines de Turing déterministes}
+\input{turing_machine/deterministic/definitions/dtm}
+\input{turing_machine/deterministic/definitions/usages}
+\input{turing_machine/deterministic/definitions/decidable}
+\input{turing_machine/deterministic/definitions/semi_decidable}
+\input{turing_machine/deterministic/definitions/enumerable}
+\input{turing_machine/deterministic/definitions/computable}
+ 
+\subsection{Introduction à la Complexité}
+\input{turing_machine/deterministic/complexity/complexity_tm}
+\input{turing_machine/deterministic/complexity/anbn}
+\input{turing_machine/deterministic/complexity/landau}
+\input{turing_machine/deterministic/complexity/poly_func}
+\input{turing_machine/deterministic/complexity/complexity_problem}
+\input{turing_machine/deterministic/complexity/p}
+\input{turing_machine/deterministic/complexity/example_p}
+ 
+\subsection{Extensions du Modèle}
+\input{turing_machine/deterministic/extensions/generalized}
+\input{turing_machine/deterministic/extensions/definitions}
+\input{turing_machine/deterministic/extensions/addition}
+\input{turing_machine/deterministic/extensions/compression}
+\input{turing_machine/deterministic/extensions/simulation}
+ 
+\subsection{Lien entre décidable et semi-décidable}
+\input{turing_machine/deterministic/definitions/closure}
+\input{turing_machine/deterministic/definitions/proof}
+ 
+\section{Machines de Turing Non-Déterministes}
+ 
+\subsection{Notion de non-déterminisme}
+\input{turing_machine/non_deterministic/definitions/usages}
+\input{turing_machine/non_deterministic/definitions/acceptance}
+\input{turing_machine/non_deterministic/definitions/subset_sum}
+\input{turing_machine/non_deterministic/definitions/subset_sum_TM}
+\input{turing_machine/non_deterministic/definitions/generator}
+\input{turing_machine/non_deterministic/definitions/equivalence}
+ 
+\subsection{Complexité non-déterministe}
+\input{turing_machine/non_deterministic/complexity/complexity_tm}
+\input{turing_machine/non_deterministic/complexity/complexity_problem}
+\input{turing_machine/non_deterministic/complexity/complexity_classes}
+\input{turing_machine/non_deterministic/complexity/notation}
+\input{turing_machine/non_deterministic/complexity/summary}
+ 
+\subsection{Déterminisation de la machine de Turing}
+\input{turing_machine/non_deterministic/determinisation/determinisation}
+\input{turing_machine/non_deterministic/determinisation/simulation}
+\input{turing_machine/non_deterministic/determinisation/classes}
+\input{turing_machine/non_deterministic/determinisation/complexity}
+\input{turing_machine/non_deterministic/determinisation/p_vs_np}
+ 
+\section{Caractérisations des langages semi-décidables}
+ 
+\subsection{Problèmes d'existence d'une solution}
+\input{turing_machine/characterizations/certificates/certificate}
+\input{turing_machine/characterizations/certificates/examples_re}
+\input{turing_machine/characterizations/certificates/formal}
+\input{turing_machine/characterizations/certificates/verify_find}
+\input{turing_machine/characterizations/certificates/find_verify}
+\input{turing_machine/characterizations/certificates/np}
+\input{turing_machine/characterizations/certificates/examples_np}
+ 
+\subsection{Recherche ascendante par force brute}
+\input{turing_machine/characterizations/brute_force/ND_brute_force}
+\input{turing_machine/characterizations/brute_force/grammar_TM}
+\input{turing_machine/characterizations/brute_force/classes}
+ 
+\subsection{Retour sur la hiérarchie de Chomsky}
+\input{turing_machine/characterizations/chomsky/pushdown}
+\input{turing_machine/characterizations/chomsky/linearbounded}
+\input{foundations/chomsky/hierarchy/chomsky}
+\input{turing_machine/characterizations/chomsky/decidability}
+

@@ -6,22 +6,20 @@
 \begin{frame}{Décidabilité de la reconnaissance}
 
   \vspace{-2mm}
-  \Probleme{\structure{Universal$_{\langle\mathcal{G}, \llbracket \cdot \rrbracket \rangle}$} \normalfont{(où $\mathcal{G}$ est un type de grammaires sur $\Sigma$)}  }{
+  \Probleme{Universal$_i$ \normalfont{(où $i$ est un type de grammaires sur $\Sigma$)}}{
     \begin{itemize}
-    \item Une grammaire \structure{$G \in \mathcal{G}$}
+    \item Une grammaire \structure{$G$} de type $i$
     \item Un mot \structure{$u \in \Sigma^\star$}
     \end{itemize}
   }{
-    Est-ce que \structure{$u \in \llbracket G \rrbracket$} ?
+    Est-ce que \structure{$u \in \mathcal{L}(G)$} ?
   }
 
-  La difficulté du problème dépend du type de $G$ :
- 
-  \begin{description}
+  \begin{description}[Type 3 :]
   \item[Type 3 :] Langages rationnels
     \begin{itemize}
     \item Le problème est \structure{décidable}
-    \item Complexité \structure{$\mathcal{O}\left(|u|\right)$} avec un AFD
+    \item Complexité \structure{$\mathcal{O}\left(|u|\right)$} avec un AFD\footnote{Les complexités sont données pour une grammaire $G$ fixée.}
     \end{itemize}
   \item[Type 2 :] Langages algébriques
     \begin{itemize}
@@ -31,7 +29,7 @@
   \item[Type 1 :] Langages contextuels
     \begin{itemize}
     \item Le problème est \structure{décidable}
-    \item Complexité \structure{$\mathcal{O}\left(e^{|u|}\right)$} par force brute
+    \item Complexité \structure{$2^{\mathcal{O}\left(|u|\right)}$} par force brute
     \end{itemize}
   \item[Type 0 :] Langages récursivement énumérables
     \begin{itemize}
@@ -39,7 +37,8 @@
     \item \alert{Comment le démontrer ?}
     \end{itemize}
   \end{description}
- 
+
+  
 \end{frame}
 
 \endgroup

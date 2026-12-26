@@ -1,0 +1,57 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\begin{frame}{Encodage effectif et langage universel}
+
+  \onBlock[top=-4mm]{Définition -- Encodage effectif des MTD}{
+    Un \structure{encodage effectif} des MTD est un formalisme 
+    \alert{$\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle$} tel que :
+    \begin{description}[Turing-complet :]
+    \item[Turing-complet :] $\alert{\operatorname{Im}(\llbracket \cdot \rrbracket) = \textsc{re}}$
+      \begin{itemize}\small
+      \item Tout problème semi-décidable est \structure{encodable} dans $\mathcal{L}$
+      \item Les MTDs sont encodées à \structure{équivalence sémantique} près
+      \item $\llbracket \cdot \rrbracket$ n'est pas forcément bijective
+      \end{itemize}
+    \item[Effectif :] $\alert{\left\{ \langle P, u \rangle \mid P \in \mathcal{L} \land u \in \llbracket P \rrbracket \right\} \in \textsc{re}}$
+      \begin{itemize}\small
+      \item On peut décoder les MTD et les simuler
+      \item Il s'agit du langage universel :
+      \end{itemize}
+    \item[$S_n^m$-composable :]
+      il existe une fonction calculable \(s:L\times\Sigma^\star\to L\) telle que
+      \[
+      \forall P\in L,\ \forall u,v\in\Sigma^\star,\qquad
+      v\in\llbracket s(P,u)\rrbracket
+      \iff
+      \langle u,v\rangle\in\llbracket P\rrbracket.
+      \]
+
+      \[
+      \forall P\in L,\ \forall u\in\Sigma^\star,\qquad
+      \llbracket s(P,u)\rrbracket
+       =
+      \left\{v \mid \langle u,v\rangle\in\llbracket P\rrbracket\right\}.
+      \]
+
+
+
+      
+      $\alert{\left\{ \langle P, u \rangle \mid P \in \mathcal{L} \land u \in \llbracket P \rrbracket \right\} \in \textsc{re}}$
+      \begin{itemize}\small
+      \item On peut décoder les MTD et les simuler
+      \item Il s'agit du langage universel :
+      \end{itemize}
+    \end{description}
+    $$\structure{
+      \textsc{Universal}_{\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle} \eqdef
+      \left\{ \langle P, u \rangle \mid P \in \mathcal{L} \land u \in \llbracket P \rrbracket \right\}
+    }$$
+  }
+  
+\end{frame}
+
+\endgroup
+\endinput

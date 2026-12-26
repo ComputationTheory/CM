@@ -6,6 +6,121 @@
 \SetKwFunction{Deterministe}{semi\_decide}
 \SetKwFunction{Enfile}{enfile}
 \SetKwFunction{Defile}{defile}
+\SetKw{Construisons}{Construisons}
+
+\begin{frame}{Déterminisation d'une machine de Turing}
+  
+  \onBlock[top=-5mm]{Théorème -- Équivalence entre MTND et MTD}{
+    Un langage est reconnaissable ssi il est semi-décidable.
+  }
+ 
+  \onBlock[bottom=-3mm]{Démonstration}{
+    \begin{structuredargument}
+      \OnA $\text{semi-décidable} \Rightarrow \text{reconnaissable}$ \Par* inclusion.\;
+      \Soitx{$L$ reconnaissable}{$\text{reconnaissable} \Rightarrow \text{semi-décidable}$.}{
+        \Notons $M = \langle \Sigma, \Gamma, \blank, Q, q_0, F, \rightarrow \rangle$ \TelQue* $\mathcal{L}(M) = L$.\;
+        \Construisons $M_D$ déterministe  \TelQue* $\mathcal{L}(M_D) = L$.\;
+        \uncover<3->{
+        \begin{minipage}{.7\textwidth}
+          \begin{algorithm}[H]\small
+            \Fun{$\Deterministe(u \in \Sigma^\star) \in \mathbb{B}$}{
+              \Variables{}{
+                $c$ : configuration;\\ 
+                $f$ : file de configurations;
+              }
+              \Structureb<4>{$f \leftarrow \left[C_{\mathit{init}}(u)\right]$;}\\
+              \While{$f \neq [~]$} {
+                \Exampleb<5,7,9>{$c \leftarrow f.\Defile()$;}\\
+                \lIf{\Alertb<10>{$c \in C_M^+$}}{\Return \True;}
+                \ForEach{$c'$ \St $c \leadsto_M c'$}{
+                  \Structureb<6,8>{$f.\Enfile\left(c'\right)$;}
+                }
+              }
+              \Return \False;
+            }
+          \end{algorithm}
+        \end{minipage}
+        }\;
+        \Donc $L$ est semi-décidable.
+      }
+    \end{structuredargument}
+  }
+ 
+  \ob<2>[text, anchor=north, y=5mm, x=3mm]{    
+    \begin{itemize}
+    \item On considère l'arbre d'exécutions pour un mot $u$
+      \begin{itemize}
+      \item La racine est la configuration initiale $C_{\mathit{init}}(u)$
+      \item Les fils de $c$ sont les $c'$ tels que $c\leadsto_M c'$
+        \begin{itemize}
+        \item Le nombre de fils de $c$ est borné par $|\rightarrow|$
+        \end{itemize}
+      \end{itemize}
+    \item\vspace{2mm} $M_D$  cherche une configuration acceptante
+      \begin{itemize}
+      \item Une exploration en profondeur ne fonctionne pas :
+        \begin{itemize}
+        \item certaines branches peuvent être infinies
+        \end{itemize}
+      \item $M_D$ exécute une exploration en largeur
+        \begin{itemize}
+        \item Nécessite une file (FIFO) de configurations
+        \end{itemize}
+      \end{itemize}
+    \end{itemize}
+  }
+ 
+  \onExampleBlock<2->[top=-5mm, right=25mm]{Exemple}{}
+  
+  \on<2->[x=46mm,y=21mm] {
+    \begin{tikzpicture}[turingMachine, draw=example, text=example, y=11mm, x=17mm]
+      \state[example on=<9->,accepting     ] (2) at (1,2) {$2$}; 
+      \state[example ob=<5-6>,initial right] (0) at (1,1) {$0$}; 
+      \state[example ob=<7-8>              ] (1) at (0,1) {$1$}; 
+ 
+      \path (0) edge[bend left=5mm] node       {$\smTMtransR{a}{a}$} (1);
+      \path (1) edge[bend left=5mm] node       {$\smTMtransL{a}{a}$} (0);
+      \path (0) edge                node[swap] {$\smTMtransR{a}{a}$} (2);
+    \end{tikzpicture}
+  }
+  
+  \on<2->[x=42.5mm,bottom] {
+    \begin{tikzpicture}[tree, x=17mm, y=9mm, draw=example, text=example]\small
+      \tree[edges=leadsto, xshift=-.5]{\Structureb<4>{\Exampleb<5-6>{$\langle \varepsilon, 0, aa \rangle$}}}{
+        \tree{\Structureb<6>{\Exampleb<7-8>{$\langle a, 1, a \rangle$}}}{
+          \tree[xshift=-.5]{\Structureb<8->{$\langle \varepsilon, 0, aa \rangle$}}{
+            \tree{$\langle a, 1, a \rangle$}{\tree{...}{}}
+            \tree{\Example<2>{$\langle a, 2, a \rangle$}}{}
+          }
+        }           
+        \tree[xshift=-1]{\Alertb<10>{\Structureb<6-8>{\Example<2,9>{$\langle a, 2, a \rangle$}}}}{}
+      }
+    \end{tikzpicture}
+  }
+
+  \on<4->[y=5mm, x=42.5mm]{
+    \begin{tikzpicture}[tape, size=6mm, example]
+      \cell{a}; \smheadb<5,6>
+      \cell{a}; \smhead<7->
+    \end{tikzpicture}
+  }
+
+  
+  \on<3->[bottom=1mm, x=15mm]{
+    \begin{tikzpicture}[tape, set front south, x=15mm, y=6mm]
+      \cell{\only<4>{$\langle \varepsilon, 0, aa \rangle$}};
+      \cell{\only<6>{$\langle a, 1, a \rangle$}};
+      \cell{\only<6-8>{$\langle a, 2, a \rangle$}};
+      \cell{\only<8->{$\langle \varepsilon, 0, aa \rangle$}};
+      \cell{};
+    \end{tikzpicture}
+  }
+
+\end{frame}
+
+\endgroup
+\endinput
+
 
 \begin{frame}{Déterminisation d'une machine de Turing}
   
@@ -108,5 +223,3 @@
 
 \end{frame}
 
-\endgroup
-\endinput

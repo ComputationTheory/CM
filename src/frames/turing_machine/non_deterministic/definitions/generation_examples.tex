@@ -1,0 +1,67 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\begin{frame}{Exemples de générateurs}
+  
+  \onExampleBlock[top=-1mm]{Exemple -- Génération de $\mathcal{L}(ba^\star b)$}{}
+ 
+  \on[y=18mm, x=-27mm, anchor=mid]{
+    \begin{tikzpicture}[tape, x=6mm, y=6mm, baseline={(0,0)}]
+      \cell{};
+      \cell[alert ob=<2>]{\alt<-1>{}{$b$}}; \smhead<1>  
+      \cell[alert ob=<3>]{\alt<-2>{}{$a$}}; \smheadb<2> 
+      \cell[alert ob=<3>]{\alt<-2>{}{$a$}}; 
+      \cell[alert ob=<4>]{\alt<-3>{}{$b$}}; \smheadfromb<3>{-2}
+      \cell{};                              \smheadb<4> 
+    \end{tikzpicture}
+  }
+  
+  \on[y=18mm, x=27mm, anchor=mid]{
+    \begin{tikzpicture}[turingMachine, x=17mm, baseline=(0)]
+      \state[alert on=<{1}>,   initial] (0) at (0,0) {$0$}; 
+      \state[alert ob=<{2,3}>         ] (1) at (1,0) {\faRandom}; 
+      \state[alert ob=<{4}>, accepting] (2) at (2,0) {\faCheck}; 
+      
+      \path (0) edge             node {\smTMtransR{\blank}{b}} (1);
+      \path (1) edge[loop below] node {\smTMtransR{\blank}{a}} (1);
+      \path (1) edge             node {\smTMtransR{\blank}{b}} (2);
+    \end{tikzpicture}
+  }
+
+  \onExampleBlock<5->[y=-3mm]{Exemple -- Énumération de $\{a^n b^n \mid n\in \mathbb{N}\}$}{}
+  
+  \on<5->[x=-20mm,y=-20mm]{
+    \begin{tikzpicture}[tape, x=6mm, y=6mm]
+      \cell{};                               \smheadfromb<11>{5} 
+      \cell[alert ob=<10>]{\alt<-9>{}{$a$}};  \smheadfromb<9> {3} 
+      \cell[alert ob=<8> ]{\alt<-7>{}{$a$}};  \smheadfromb<7> {1} 
+      \cell[alert ob=<6> ]{\alt<-5>{}{$a$}};  \smhead     <5>   
+      \cell[alert ob=<7> ]{\alt<-6>{}{$b$}};  \smheadb    <6> 
+      \cell[alert ob=<9> ]{\alt<-8>{}{$b$}};  \smheadfromb<8> {-2} 
+      \cell[alert ob=<11>]{\alt<-10>{}{$b$}}; \smheadfromb<10>{-4}   
+      \cell{};                                                  
+    \end{tikzpicture}
+  }
+
+  \on<5->[x=-18mm, bottom=5mm]{
+    $\mathcal{L}_G(M) = \{\varepsilon\uncover<7->{, ab}\uncover<9->{, aabb}\uncover<11->{, aaabbb, ...}\}$
+  }
+
+  \on<5->[x=35mm, bottom=4mm]{
+    \begin{tikzpicture}[turingMachine]
+      \state[alert ob=<{5,7,9,11}>, initial, accepting] (0) at (0,1) {0}; 
+      \state[alert ob=<{6,8,10}>                      ] (1) at (0,0) {1}; 
+      
+      \path (0) edge[bend left]  node {\smTMtransR{\blank}{a}}                       (1);
+      \path (1) edge[bend left]  node {\smTMtransL{\blank}{b}}                       (0);
+      \path (0) edge[loop right]  node {\smGroup{\smTMtransL{a}{a}\smTMtransL{b}{b}}} (0);
+      \path (1) edge[loop right] node {\smGroup{\smTMtransR{a}{a}\smTMtransR{b}{b}}} (1);
+    \end{tikzpicture}
+  }
+  
+\end{frame}
+
+\endgroup
+\endinput

@@ -1,0 +1,69 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\begin{frame}{L'importance de la taille des entrées}
+
+%  \onExampleBlock[top=-3mm]{Exemple -- Changer l'encodage d'un problème}{
+%    \begin{itemize}
+%    \item Soit $M$ une MTND qui reconnaît $L$ en temps $\structure{2^n}$
+%    \item On ajoute à chaque entrée $u$ un \structure{rembourrage} inutile :
+%      $$\alert{u \longmapsto u \cdot \# \cdot 0^{2^{|u|}}}$$
+%    \item Pour $|u|=10$, la nouvelle entrée contient $1035$ symboles
+%    \item Les $1024$ étapes de calcul de $M$ deviennent un coût \alert{linéaire}
+%    \end{itemize}
+%  }
+
+  \onBlock[top=-3mm]{Théorème -- Argument de padding}{
+    $$
+    (\alert{\textsc{p} = \textsc{np}})
+    \qquad\Rightarrow\qquad
+    (\alert{\textsc{exptime} = \textsc{nexptime}})
+    $$
+  }
+
+  \onBlock[bottom]{Démonstration}{
+    \begin{structuredargument}
+      \Supposons{$\textsc{p} = \textsc{np}$}{$\textsc{p} = \textsc{np} \Rightarrow \textsc{exptime} = \textsc{nexptime}$}{
+        \Soitx{$L \in \textsc{nexptime}$}{$\textsc{nexptime} \subseteq \textsc{exptime}$}{
+          \Notons $k$ \TelQue* $L \in \textsc{ntime}\left(2^{n^k}\right)$ \Justification{\Par* définition de \textsc{nexptime}.}
+          \Posons $L' \leftarrow \left\{ \left\langle u, a^{2^{|u|^k}} \right\rangle ~\middle|~ u \in L\right\}$.\;
+          \OnA  \Relation{L'}{\in}{\textsc{np}} \Justification{\Par* ...}
+          \Donc \Relation{L'}{\in}{\textsc{p}}  \Justification{\Par* $\textsc{p} = \textsc{np}$}
+          \Donc \Relation{L}{\in}{\textsc{exptime}}  \Justification{\Par* ...}
+        }
+        \OnA $\textsc{exptime} \subseteq \textsc{nexptime}$, \Donc* $\textsc{exptime} = \textsc{nexptime}$.
+      }
+
+
+      %      \OnA
+%      \Relation{A(A^\star B)\cup B}{=}{(AA^\star)B\cup B}              \Justification{\Par* associativité de la concaténation ;}
+%      \Relation{                 }{=}{(AA^\star\cup\{\varepsilon\})B} \Justification{\Par* factorisation de $B$ ;}
+%      \Relation{                 }{=}{A^\star B}                      \Justification{\Par* l'identité $A^\star = AA^\star \mid \varepsilon$.}
+%      \Donc $A^\star B$ est solution de $X=AX\mid B$.
+    \end{structuredargument}
+
+
+
+%          Par hypothèse, $L' \in \textsc{p}$\;
+%          On décide $L$ en construisant l'entrée rembourrée puis en décidant $L'$
+%          $$\structure{\mathcal O((2^{n^k})^d)
+%            = \mathcal O(2^{d n^k})}
+%          \qquad\Rightarrow\qquad L \in \textsc{exptime}$$
+    
+%    Supposons $\textsc{p} = \textsc{np}$ et soit $L \in \textsc{ntime}(2^{n^k})$.
+%    \begin{enumerate}
+%    \item $L' \eqdef \{u\#0^{2^{|u|^k}} \mid u \in L\} \in \textsc{np}$
+%    \item Par hypothèse, $L' \in \textsc{p}$
+%    \item On décide $L$ en construisant l'entrée rembourrée puis en décidant $L'$
+%      $$\structure{\mathcal O((2^{n^k})^d)
+%      = \mathcal O(2^{d n^k})}
+%      \qquad\Rightarrow\qquad L \in \textsc{exptime}$$
+%    \end{enumerate}
+  }
+
+\end{frame}
+
+\endgroup
+\endinput

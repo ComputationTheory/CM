@@ -3,11 +3,20 @@
 
 \begingroup
 
+\SetKwFunction{Ecrire}{ecrire}
+\SetKwFunction{Decider}{decider}
+\SetKwFunction{SDecider}{semidec}
+\SetKwFunction{Enumerer}{enumerer}
+\SetKwFunction{Calculer}{calculer}
+
 \begin{frame}{Machine de Turing déterministe (MTD)}
 
-  Soit $M = \langle \Sigma, \Gamma, \blank, Q, q_0, F, \rightarrow \rangle$ une MTND.
-  \begin{block}{Définition -- Machine de Turing déterministe}
-    On dit que $M$ est \structure{déterministe}
+  \on[text, top=-1mm]{
+    Soit $M = \langle \Sigma, \Gamma, \blank, Q, q_0, F, \rightarrow \rangle$ une MTND.
+  }
+  
+  \onBlock[top=2mm]{Définition -- Machine de Turing déterministe}{
+    $M$ est dite \structure{déterministe}
     si sa relation de transition $\rightarrow$ est fonctionnelle :
 
     $$\forall \alert{q}\in Q, \forall \alert{a}\in \Gamma,
@@ -17,15 +26,52 @@
     \alert{q} \xrightarrow{\smTMtrans{\alert{a}}{\structure{b}}{\structure{d}}} \structure{q'}
     \right\}\right|
     \le 1$$
-  \end{block}
-  
-  \begin{block}{Remarques -- Notion de machine de Turing non-déterministe}
-    \begin{itemize}
-    \item Toute machine de Turing déterministe est une MTND
-    \item \alert{``Non-déterministe''} signifie \alert{``pas forcément déterministe''}
-    \end{itemize}
-  \end{block}
 
+    \vspace{2mm}
+    \structure{Remarque :} \og \structure{Non-déterministe}\fg signifie \og\structure{pas forcément déterministe} \fg
+  }
+  
+  \on[text, y=-5mm]{
+    Une MTD $M=\langle \Sigma, \Gamma, \blank, Q, q_0, F, \rightarrow \rangle$ permet de :
+  }
+  
+  \onBlock[anchor=north, y=-5mm, left=.48\textwidth]{Décider un langage $L$}{
+    \begin{description}[Entrée :]
+    \item[Entrée :] $u\in \Sigma^\star$ %\hspace\fill $c_0 = C_{\mathit{init}}(u)$ 
+    \item[Sortie :]
+      $\left\{\begin{array}{ll}
+      \cmark{} & \text{si } u\in L \\
+      \xmark{} & \text{si } u\notin L
+    \end{array}\right.$
+    \end{description}
+
+    \vspace{2mm}
+    \begin{algorithm}[H]\small
+      \Algo{$\Decider_L(u\in \Sigma^\star) \in \mathbb{B}$}{
+        \Return $u \in L$\;
+      }
+    \end{algorithm}
+  }
+  
+  \onBlock[anchor=north, y=-5mm, right=.48\textwidth]{Semi-décider un langage $L$}{
+    \begin{description}[Entrée :]
+    \item[Entrée :] $u\in \Sigma^\star$ 
+    \item[Sortie :]
+      $\left\{\begin{array}{ll}
+      \cmark{} & \text{si } u\in L \\
+      \xmark{} \text{ ou } \alert{\infty} & \text{si } u\notin L
+    \end{array}\right.$
+    \end{description}
+
+    \vspace{2mm}
+    \begin{algorithm}[H]\small
+      \Algo{$\SDecider_L(u\in \Sigma^\star)  \in \mathbb{B}$}{
+        \lIf{$u \in L$}{\Return \True}
+        \lWhile{\True}{}
+      }
+    \end{algorithm}
+  }
+  
 \end{frame}
 
 \endgroup

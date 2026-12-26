@@ -8,24 +8,35 @@
 
 \begin{frame}{L'argument de Strachey}
 
-  \onBlock[text,top=-3mm]{Les langages universels sont indécidables}{
-    \begin{itemize}
-    \item Soit $\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle$ un encodage effectif.
-    \item Supposons que $\textsc{Universal}_{\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle}$ est décidable.
-    \item Soit \structure{\Decide} qui le décide.
-    \item<2-> A-t-on $\alert{\langle f, \varepsilon\rangle \in \textsc{Universal}_{\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle}}$ ?
-      \begin{algorithm}[H]
-        \Fun{$\F(u \in \Sigma^\star) \in \mathbb{B}$}{
-          \Return $\lnot \Decide(\F, u)$;
+  \onBlock[text,top=-2mm]{Théorème -- $\textsc{Universal}$ est indécidable.}{
+    \begin{structuredargument}
+      \SupposonsParContradiction{$\textsc{Universal}$ décidable}{$\textsc{Universal}$ est indécidable}{
+        \Notons \Decide un algorithme qui décide $\textsc{Universal}$.\;
+        \uncover<2->{
+          \Posons \F le programme suivant.\;
+          \begin{minipage}{.75\linewidth}
+            \begin{algorithm}[H]
+              \Fun{$\F(u)$}{
+                \Return $\lnot \Decide(\F, u)$;
+              }
+            \end{algorithm}
+          \end{minipage}\;
         }
-      \end{algorithm}
-    \item<3-> On a : \quad
-      $\structure{\langle f, \varepsilon\rangle \in \textsc{Universal}_{\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle} \quad \Leftrightarrow \quad \lnot \Decide(\F, \varepsilon)}$ 
-    \item<3-> Absurde, donc \alert{$\Decide$ n'existe pas}. 
-    \end{itemize}
+        \uncover<3->{
+          \OnA
+          \Relation{\Decide(\F, \varepsilon)}{\Leftrightarrow}{\langle f,\varepsilon\rangle\in\textsc{Universal}}\;
+          \Relation{                        }{\Leftrightarrow}{\lnot\Decide(\F, \varepsilon)}\;
+          \Contradiction.\;
+        }
+      }
+    \end{structuredargument}
   }
 
-  \onImage[top, x=.35\textwidth]{%
+  \ob<2>[y=-0mm, x=-20mm]{
+    A-t-on $\alert{\langle f, \varepsilon\rangle \in \textsc{Universal}}$ ?
+  }
+  
+  \onImage[x=.35\textwidth, y=0mm]{%
     width=20mm,
     title={Christopher Strachey},
     licenselogo={$\copyright$},
@@ -33,8 +44,8 @@
     img={Strachey.jpg}
   }
 
-  \onBlock<4->[bottom=3mm]{Difficulté de la formalisation}{
-    Quel est le type de l'argument de $\Decide$ ?
+  \onBlock<4->[bottom=4mm]{Difficulté de la formalisation}{
+    Quel est le type du premier argument de $\Decide$ ?
     \begin{itemize}
     \item Si c'est le code de $\F$, est-ce que $\F$ est capable de recopier son code ?
       \begin{itemize}

@@ -1,0 +1,50 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\begin{frame}{Complexité d'une fonction calculable}
+  
+  \onBlock[top=-2mm]{Classes de complexité d'une fonction calculable}{
+    Soit $f$ une suite de $\mathbb{N}$ dans $\mathbb{N}$. 
+    On définit les \structure{classes de complexité} : 
+    \begin{description}[$\textsc{fdspace}(f)$ :]
+    \item[$\textsc{fdtime}(f)$ :] les fonctions calculables en temps $\mathcal{O}(f)$ \structure{par une MTD} :
+      
+      \vspace{-2mm}
+      $$\alert{\textsc{fdtime}(f) \eqdef \{\structure{\alert{g} \mid \exists M, g = \mathcal{F}(M) \land \alert{T_M \in \mathcal{O}(f)}} \}}$$
+
+    \item[$\textsc{fdspace}(f)$ :] les fonctions calculables en espace $\mathcal{O}(f)$ \structure{par une MTD} :
+
+      \vspace{-2mm}
+      $$\alert{\textsc{fdspace}(f) \eqdef \{\structure{\alert{g} \mid \exists M, g = \mathcal{F}(M) \land \alert{S_M \in \mathcal{O}(f)}} \}}$$
+
+    \end{description}
+  }
+
+  \onBlock<2->[bottom]{Classes de complexité importantes}{
+    \vspace{2mm}
+    \begin{tikzpicture}[2Darray, y=12mm, x=43mm]\small
+      \newcolumn[cell=header west, width=20mm]
+      \newrow   [cell=header north, height=7mm]
+
+      \movefront
+      \cell{Complexité polynomiale};
+      \cell{Complexité exponentielle};
+      
+      \moverow
+      \cell {Complexité\\ temporelle};
+      \cell {$\alert{\displaystyle \textsc{fp}        \eqdef \bigcup_{k\in \mathbb{N}} \textsc{fdtime}\left(n^k\right)}$};
+      \cell {$\alert{\displaystyle \textsc{fexptime}  \eqdef \bigcup_{k\in \mathbb{N}} \textsc{fdtime}\left(2^{n^k}\right)}$};
+
+      \moverow
+      \cell {Complexité\\ spatiale};
+      \cell {$\alert{\displaystyle \textsc{fpspace}   \eqdef \bigcup_{k\in \mathbb{N}} \textsc{fdspace}\left(n^k\right)}$};
+      \cell {$\alert{\displaystyle \textsc{fexpspace} \eqdef \bigcup_{k\in \mathbb{N}} \textsc{fdspace}\left(2^{n^k}\right)}$};
+    \end{tikzpicture}
+  }
+  
+\end{frame}
+
+\endgroup
+\endinput

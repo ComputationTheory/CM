@@ -5,46 +5,45 @@
 
 \SetKwFunction{SubsetSum}{subset\_sum}
 \newcommand\somme{\textsc{s}}
+\newcommand\T{\textsc{t}}
 \newcommand\E{\textsc{e}}
 \newcommand\separator{\bullet}
 
-\tikzset{thebrace/.style={decorate, decoration={brace, amplitude=5pt, raise=0pt, mirror}},}
-
-\begin{frame}{Exemple pour $\{4, 3, -4\}$}
+\begin{frame}{Retour à la somme des sous-ensembles}
   
-  \on[left=.5\textwidth, top] {
+  \on[left=.6\textwidth, y=20mm] {
     \begin{algorithm}[H]
-      \Fun{$\SubsetSum(\E \in \mathbb{Z}[])$}{
+      \Fun{$\SubsetSum(\T \in \mathbb{N}, \E \in \mathbb{N}[])$}{
         $\somme \leftarrow 0$;\\
         \For{$x \in \E$}{
           \If{choix nondéterministe}{
             $\somme \leftarrow \somme + x$;
           }
         }
-        \Return $\somme = 0$;
+        \Return $\somme = \T$;
       }
     \end{algorithm}
   }
 
-  \on[x=-30mm, y=-5mm] {
+  \on[x=25mm, y=20mm] {
     \begin{tikzpicture}[tree, x=5mm, y=7mm]
-      \tree{\alert{\example<1>{$4$}}}{
-        \tree[edge={structure ob=<2->}, node={structure ob=<2->}]{$3$}{
-          \tree{$-4$}{
+      \tree{\alert{\example<1>{$3$}}}{
+        \tree[edge={structure ob=<2->}, node={structure ob=<2->}]{$4$}{
+          \tree{$2$}{
             \tree{\xmark}{}
             \tree{\xmark}{}
           }
-          \tree[edge={structure ob=<2->}, node={structure ob=<2->}]{$-4$}{
+          \tree[edge={structure ob=<2->}, node={structure ob=<2->}]{$2$}{
             \tree{\xmark}{}
             \tree[edge={structure ob=<2->}]{\xmark}{}
           }
         }
-        \tree[edge={example}, node={example}]{$3$}{
-          \tree[edge={example}, node={example}]{$-4$}{
+        \tree[edge={example}, node={example}]{$4$}{
+          \tree[edge={example}, node={example}]{$2$}{
             \tree{\xmark}{}
             \tree[edge={example}]{\cmark}{}
           }
-          \tree{$-4$}{
+          \tree{$2$}{
             \tree{\xmark}{}
             \tree{\xmark}{}
           }
@@ -53,89 +52,74 @@
     \end{tikzpicture}
   }
 
-  \on<2->[x=25mm, y=10mm] {
-    \begin{tikzpicture}[turingMachine, x=10mm, y=22mm]
-      \state[alert ob=<2>,                                  initial] (0) at (1,0) {\faMapMarker}; 
-      \state[alert ob=<{3,5,7,9}>, structure ob=<4>, example ob=<6>] (1) at (2,1) {\faRandom}; 
-      \state[example ob=<10>,                             accepting] (2) at (3,0) {\faCheck}; 
-      \state[structure ob=<6>, example ob=<4>                      ] (3) at (0,1) {+}; 
-      \state[alert ob=<8>                                          ] (4) at (4,1) {-}; 
-      
-      \path                                       (0) edge                  node[left]  {\smTMtransS[\somme]{\blank}{\text{\tiny\faMapMarker}}} (1);
-      \path                                       (1) edge                  node[right] {\smGroup{\smTMtransL[\E]{\text{\blank}}{\blank}\smTMtransS[\somme]{\text{\tiny\faMapMarker}}{\blank}}} (2);
-      \path[example ob=<3>, structure ob=<5>]     (1) edge                  node        {\smTMtransR[\E]{+}{+}} (3);
-      \path                                       (1) edge                  node[swap]  {\smTMtransR[\E]{-}{-}} (4);
-      \path                                       (3) edge[bend left =15pt] node        {\smTMtransR[\E]{\separator}{\separator}} (1);
-      \path                                       (4) edge[bend right=15pt] node[swap]  {\smTMtransR[\E]{\separator}{\separator}} (1);
-      \path[structure ob=<3-4>, example ob=<5-6>] (1) edge[loop above]      node        {\smTMtransR[\E]{x}{x}} (1);
-      \path[example ob=<4>, structure ob=<6>]     (3) edge[loop above]      node        {\smGroup{\smTMtransR[\E]{1}{1}\smTMtransR[\somme]{x}{x}}} (3);
-      \path                                       (4) edge[loop above]      node        {\smGroup{\smTMtransR[\E]{1}{1}\smTMtransL[\somme]{x}{x}}} (4);
+  \on[y=-5mm] {
+    \begin{tikzpicture}[turingMachine, x=30mm]
+      \state[structure ob=<5>, example ob=<{3,6}>,                                 ]  (c) at (1,1) {\E}; 
+      \state[structure ob=<3>, example ob=<{5,7}>,  alert ob=<{2,4}>, initial below] (b) at (2,1) {\faRandom}; 
+      \state                  [example ob=<8>,                            accepting] (d) at (3,1) {\faCheck}; 
 
-      \node[structure] at (2,1.6) {$\forall x \in \Gamma$};
+      \path                                   (b) edge                 node       {\smTMtransL[\somme]{\blank}{\blank}} (d);
+      \path[structure ob=<4>, example ob=<2>] (b) edge[bend left=10pt] node       {\smTMtransR[\E]{\separator}{\separator}} (c);
+      \path                                   (c) edge[bend left=10pt] node       {\smTMtransS[\E]{\separator}{\separator}} (b);
+      \path[structure ob=<2>, example ob=<4>] (b) edge[loop above]     node       {\smAlign{\smTMtransR[\E]{1}{1}\smTMtransR[\E]{\separator}{\separator}}} (b);
+      \path                                   (c) edge[loop above]     node       {\smGroup{\smTMtransR[\E]{1}{1}\smTMtransR[\somme]{1}{1}}} (c);
     \end{tikzpicture}
   }
   
-  \on[y=-27mm] {
-    \begin{tikzpicture}[tape, x=5mm, y=5mm]
-      \node{\E:};
-      \oldcell{}
-      \oldcell[alert on=<3>]{+} \smheadb<2-3>        \smsave{AD}
-      \oldcell{1}               
-      \oldcell{1}               
-      \oldcell{1}               
-      \oldcell{1}                                    \smsave{AF}
-      \oldcell{$\separator$}    \smheadfromb<4>{-4}
-      \oldcell[alert ob=<5>]{+} \smheadb<5>          \smsave{BD}
-      \oldcell{1}               
-      \oldcell{1}               
-      \oldcell{1}                                    \smsave{BF}
-      \oldcell{$\separator$}    \smheadfromb<6>{-3}
-      \oldcell[alert ob=<7>]{-} \smheadb<7>          \smsave{CD}
-      \oldcell{1}               
-      \oldcell{1}               
-      \oldcell{1}               
-      \oldcell{1}                                    \smsave{CF}
-      \oldcell{$\separator$}   \smheadfromb<8>{-4}   \smheadb<10>[example]
-      \oldcell{}               \smheadb<9>
-
+  \on[y=-23mm] {
+    \begin{tikzpicture}[tape={\E:}, x=5mm, y=5mm]
+      \cell     {};
+      \cell     {$\separator$}; \smheadb<2>[alert]
+      \cell (3) {1};
+      \cell     {1};
+      \cell (4) {1};
+      \cell     {$\separator$}; \smheadb<4>[alert]\smheadfromb<3>[alert]{-3}
+      \cell (5) {1};
+      \cell     {1};
+      \cell     {1};
+      \cell (6) {1};
+      \cell     {$\separator$}; \smheadfromb<5>[alert]{-4}
+      \cell (7) {1};
+      \cell (8) {1};            
+      \cell     {$\separator$}; \smheadfromb<6>[example]{-2} \smheadb<7->[example]
+      \cell     {};
+      \cell     {};
+      \cell     {};
+      \pgfinterruptboundingbox
       \uncover<1>{
-        \path (AD.south west) edge[thebrace] node[yshift=-4mm]{$4$}  (AF.south east);
-        \path (BD.south west) edge[thebrace] node[yshift=-4mm]{$3$}  (BF.south east);
-        \path (CD.south west) edge[thebrace] node[yshift=-4mm]{$-4$} (CF.south east);
+        \path (3.south west) edge[thebrace] node[yshift=-4mm]{$3$}    (4.south east);
+        \path (5.south west) edge[thebrace] node[yshift=-4mm]{$4$}    (6.south east);
+        \path (7.south west) edge[thebrace] node[yshift=-4mm]{$2$}    (8.south east);
       }
+      \endpgfinterruptboundingbox
     \end{tikzpicture}
   }
-
-  \on<1>[text,y=-38mm] {
-    \begin{itemize}
-    \item Encodage de $E$ comme une concaténation de valeurs suivies de $\bullet$
-    \item Encodage des valeurs en unaire
-    \end{itemize}
-  }
-
   
-  \ob<2->[y=-38mm] {
-    \begin{tikzpicture}[tape, x=5mm, y=5mm]
-      \node{\somme:};
-      \oldcell{}
-      \oldcell{}
-      \oldcell{}
-      \oldcell{}                        \smheadfrom[ob=<8>, structure]{4} \smhead[ob=<9>, structure]
-      \oldcell{\only<3->{\faMapMarker}} \smhead[on=<-3>] \smhead[ob=<4-5>, structure]\smheadfrom[ob=<8>, example]{4}\smhead[ob=<9->, example]
-      \oldcell{}
-      \oldcell{}
-      \oldcell{}                        \smheadfrom[ob=<6>, structure]{-3}\smhead[ob=<7>, structure]
-      \oldcell{}                        \smheadfrom[ob=<4>, example]{-4}\smhead[ob=<5-7>, example]
-      \oldcell{}
-      \oldcell{}
-      \oldcell{}
-      \oldcell{}
-      \oldcell{}
-      \oldcell{}
-      \oldcell{}
-      \oldcell{}
-      \oldcell{}
-      \oldcell{}
+  \on[y=-35mm] {
+    \begin{tikzpicture}[tape={\somme:}, x=5mm, y=5mm]
+      \cell     {};
+      \cell (1) {1}; \smheadb<2>[alert]\smheadb<3,4>[structure]
+      \cell     {1};
+      \cell     {1};
+      \cell     {1}; \smheadb<4,5>[example] \smheadfromb<3>[example]{-3}
+      \cell (2) {1}; \smheadb<8>  [example] \smheadfromb<5>[structure]{-4}
+      \cell     {};                         \smheadfromb<6,7>[example]{-2} 
+      \cell     {};
+      \cell     {};
+      \cell     {};
+      \cell     {};
+      \cell     {};
+      \cell     {};
+      \cell     {};
+      \cell     {};
+      \cell     {};
+      \cell     {};
+
+      \pgfinterruptboundingbox
+      \uncover<1>{
+        \path (1.south west) edge[thebrace] node[yshift=-4mm]{$t=5$}  (2.south east);
+      }
+      \endpgfinterruptboundingbox
     \end{tikzpicture}
   }
   
