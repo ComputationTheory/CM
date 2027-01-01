@@ -17,12 +17,12 @@
     \item Le fait $\varphi$ obtenu est généralement annoncé par \og \Donc $\varphi$ \fg
     \end{itemize}
 
-    \begin{algorithm}[H]
+    \begin{structuredargument}
       \tcp*[h]{Vérification des conditions de la règle d'introduction de $\varphi$}
       \tcp*[r]{$\Gamma\phantom{,~\varphi}~\vdash~\theta$}
       \Donc $\varphi$.
       \tcp*[r]{$\Gamma,~\alert{\varphi}~\vdash~\theta$}
-    \end{algorithm}
+    \end{structuredargument}
   \end{block}
   
   \begin{block}{Règles d'élimination}
@@ -32,12 +32,12 @@
     \item Le fait $\psi$ obtenu est généralement annoncé par \og \OnA $\psi$ \fg
     \end{itemize}
 
-    \begin{algorithm}[H]
+    \begin{structuredargument}
       \tcp*[h]{Vérification des conditions de la règle d'élimination de $\varphi$}
       \tcp*[r]{$\Gamma,~\alert{\varphi}\phantom{,~\psi}~\vdash~\theta$}
-      \Par $\varphi$, \Ona $\psi$.
+      \Par $\varphi$, \OnA* $\psi$.
       \tcp*[r]{$\Gamma,~\varphi,~\alert{\psi}~\vdash~\theta$}
-    \end{algorithm}
+    \end{structuredargument}
   \end{block}
   
 \end{frame}

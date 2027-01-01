@@ -16,15 +16,15 @@
     \item Le nom \alert{$x$} ne doit pas désigner un objet déjà fixé dans les hypothèses.
     \end{itemize}
  
-    \begin{algorithm}[H]
+    \begin{structuredargument}
       \tcp*[h]{On veut démontrer $\forall x\, \varphi(x)$}
       \tcp*[r]{$\Gamma\phantom{,~\forall x\,\varphi(x)}~\vdash~\alert{\forall x\,\varphi(x)}$}
-      \Soit(\tcp*[f]{$\Gamma\phantom{,~\forall x\,\varphi(x)}~\vdash~\phantom{\forall x\,}\alert{\varphi(x)}$}){$x$}{$\forall x\,\varphi(x)$}{
+      \Soitx(\tcp*[f]{$\Gamma\phantom{,~\forall x\,\varphi(x)}~\vdash~\phantom{\forall x\,}\alert{\varphi(x)}$}){$x$}{$\forall x\,\varphi(x)$}{
         \tcp*[h]{Démonstration de $\varphi(x)$}
         \tcp*[f]{$\Gamma,~\phantom{\forall x\,}\varphi(x)~\vdash~\phantom{\forall x\,}\varphi(x)$}
-      }.
+      }
       \tcp*[f]{$\Gamma,~\alert{\forall x\,\varphi(x)}~\vdash~\forall x\,\varphi(x)$}
-    \end{algorithm}
+    \end{structuredargument}
   \end{block}
  
   \begin{block}{Règle d'élimination de $\forall$ -- Instanciation universelle}
@@ -32,12 +32,12 @@
     \item Si l'on connaît $\forall x\,\varphi(x)$, on peut remplacer $x$ par une expression $t$.
     \end{itemize}
  
-    \begin{algorithm}[H]
+    \begin{structuredargument}
       \tcp*[h]{On connaît $\forall x\, \varphi(x)$}
       \tcp*[r]{$\Gamma,~\alert{\forall x\,\varphi(x)}\phantom{,~\varphi(t)}~\vdash~\theta$}
-      \Par $\forall x\,\varphi(x)$ \AppliqueA $t$, \Ona $\varphi(t)$.
+      \Par $\forall x\,\varphi(x)$ \AppliqueA* $t$, \OnA* $\varphi(t)$.
       \tcp*[r]{$\Gamma,~\forall x\,\varphi(x),~\alert{\varphi(t)}~\vdash~\theta$}
-    \end{algorithm}
+    \end{structuredargument}
   \end{block}
 
 \end{frame}

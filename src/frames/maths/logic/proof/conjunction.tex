@@ -13,12 +13,12 @@
     \item On peut établir $\varphi$ et $\psi$ par coupures si nécessaire. 
     \end{itemize}
 
-    \begin{algorithm}[H]
+    \begin{structuredargument}
       \tcp*[h]{On connaît $\varphi$ et $\psi$}
       \tcp*[r]{$\Gamma,~\varphi,~\psi\phantom{,~\varphi\land \psi}~\vdash~\theta$}
       \Donc $\varphi\land \psi$.
       \tcp*[f]{$\Gamma,~\varphi,~\psi,~\alert{\varphi\land \psi}~\vdash~\theta$}
-    \end{algorithm}
+    \end{structuredargument}
     
   \end{block}
 
@@ -27,19 +27,19 @@
     \item Si l'on connaît $\varphi \land \psi$, on peut en déduire séparément $\varphi$ et $\psi$
     \end{itemize}
 
-    \begin{algorithm}[H]
+    \begin{structuredargument}
       \tcp*[h]{On connaît $\varphi \land \psi$}
       \tcp*[r]{$\Gamma,~\varphi\land\psi\phantom{,~\varphi}~\vdash~\theta$}
-      \Par $\varphi\land \psi$, \Ona $\varphi$. 
+      \Par $\varphi\land \psi$, \OnA* $\varphi$. 
       \tcp*[f]{$\Gamma,~\varphi\land\psi,~\alert{\varphi}~\vdash~ \theta$}
-    \end{algorithm}
+    \end{structuredargument}
 
-    \begin{algorithm}[H]
+    \begin{structuredargument}
       \tcp*[h]{On connaît $\varphi \land \psi$}
       \tcp*[r]{$\Gamma,~\varphi\land\psi\phantom{,~\psi}~\vdash~\theta$}
-      \Par $\varphi\land \psi$, \Ona $\psi$. 
+      \Par $\varphi\land \psi$, \OnA* $\psi$. 
       \tcp*[f]{$\Gamma,~\varphi\land\psi,~\alert{\psi}~\vdash~ \theta$}
-    \end{algorithm}
+    \end{structuredargument}
   \end{block}
 
 \end{frame}

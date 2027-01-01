@@ -13,12 +13,12 @@
     \item Pour démontrer $\exists x\,\varphi(x)$, on exhibe une valeur $t$ telle que $\varphi(t)$.
     \end{itemize}
 
-    \begin{algorithm}[H]
+    \begin{structuredargument}
       \tcp*[h]{On connaît $\varphi(t)$}
       \tcp*[r]{$\Gamma,~\alert{\varphi(t)}\phantom{,~\exists x\,\varphi(x)}~\vdash~\theta$}
       \DoncPrenant $x=t$, $\exists x\,\varphi(x)$.
       \tcp*[r]{$\Gamma,~\varphi(t),~\alert{\exists x\,\varphi(x)}~\vdash~\theta$}
-    \end{algorithm}
+    \end{structuredargument}
   \end{block}
 
   \vspace{2mm}
@@ -29,12 +29,12 @@
     \item \alert{Attention :} si la valeur de $t$ n'est pas unique, un choix est effectué. 
     \end{itemize}
 
-    \begin{algorithm}[H]
+    \begin{structuredargument}
       \tcp*[h]{On connaît $\exists x\, \varphi(x)$}
       \tcp*[r]{$\Gamma,~\alert{\exists x\,\varphi(x)}\phantom{,~\varphi(t)}~\vdash~\theta$}
-      \Par $\exists x\,\varphi(x)$, \Notons $t$ \TqOna $\varphi(t)$.
+      \Par $\exists x\,\varphi(x)$, \Notons* $t$ \TelQue* $\varphi(t)$.
       \tcp*[r]{$\Gamma,~\exists x\,\varphi(x),~\alert{\varphi(t)}~\vdash~\theta$}
-    \end{algorithm}
+    \end{structuredargument}
   \end{block}
 
 \end{frame}

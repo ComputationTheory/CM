@@ -16,20 +16,20 @@
 
   \begin{columns}[T,onlytextwidth]
     \begin{column}{.5\textwidth}
-    \begin{algorithm}[H]
+    \begin{structuredargument}
       \tcp*[h]{On connaît $\varphi$}
       \tcp*[r]{$\Gamma,~\alert{\varphi}\phantom{,~\varphi\lor\psi}~\vdash~ \theta$}
       \Donc $\varphi\lor\psi$.
       \tcp*[f]{$\Gamma,~\varphi,~\alert{\varphi\lor\psi}~\vdash~ \theta$}
-    \end{algorithm}
+    \end{structuredargument}
     \end{column}%
     \begin{column}{.5\textwidth}
-    \begin{algorithm}[H]
+    \begin{structuredargument}
       \tcp*[h]{On connaît $\psi$}
       \tcp*[r]{$\Gamma,~\alert{\psi}\phantom{,~\varphi\lor\psi}~\vdash~ \theta$}
       \Donc $\varphi\lor\psi$.
       \tcp*[f]{$\Gamma,~\psi,~\alert{\varphi\lor\psi}~\vdash~ \theta$}
-    \end{algorithm}
+    \end{structuredargument}
     \end{column}
   \end{columns}
   \end{block}
@@ -42,9 +42,8 @@
     \end{itemize}
 
     \vspace{1mm}
-    \begin{algorithm}[H]
-      \Par \EtudeDeCasSur $\varphi\lor\psi$.\tcp*[r]{$\Gamma,~\varphi\lor\psi\phantom{,~\psi}\phantom{,~\theta}~\vdash~ \theta$}
-      \DistinguonsLesCas{$\theta$}{
+    \begin{structuredargument}
+      \DistinguonsLesCas(\tcp*[r]{$\Gamma,~\varphi\lor\psi\phantom{,~\psi}\phantom{,~\theta}~\vdash~ \theta$}){$\varphi\lor\psi$}{$\theta$}{
         \Cas(\tcp*[f]{$\Gamma,~\varphi\lor\psi,~\alert{\varphi}\phantom{,~\theta}~\vdash~ \theta$}){$\varphi$}{
           \tcp*[h]{Démonstration de $\theta$.} \tcp*[f]{$\Gamma,~\varphi\lor\psi,~\varphi,~ \theta~\vdash~ \theta$}
         }
@@ -52,7 +51,7 @@
           \tcp*[h]{Démonstration de $\theta$.} \tcp*[f]{$\Gamma,~\varphi\lor\psi,~\psi,~ \theta~\vdash~ \theta$}
         }
       } \tcp*[f]{$\Gamma,~\varphi\lor\psi,\,\phantom{~\psi,}~\alert{\theta}~\vdash~ \theta$}
-    \end{algorithm}
+    \end{structuredargument}
   \end{block}
 
 \end{frame}

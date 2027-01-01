@@ -17,7 +17,7 @@
   }
   
   \onBlock[bottom=-2mm]{Démonstration}{
-    \begin{algorithm}[H]
+    \begin{structuredargument}
       \tcp{On veut démontrer :\hfill $\vdash ((\varphi\Rightarrow\theta)\land(\psi\Rightarrow\theta)) \Rightarrow ((\varphi\lor\psi)\Rightarrow\theta)$}
       \Supposons(\tcp*[f]{\footnotesize $\alert{((\varphi\Rightarrow\theta)\land(\psi\Rightarrow\theta))} \vdash \alert{((\varphi\lor\psi)\Rightarrow\theta)}$}){
         $(\varphi\Rightarrow\theta)\land(\psi\Rightarrow\theta)$
@@ -27,26 +27,25 @@
       }{
         \Supposons(\tcp*[f]{\footnotesize $((\varphi\Rightarrow\theta)\land(\psi\Rightarrow\theta)), \alert{\varphi\lor\psi} \vdash \alert{\theta}$}){
           $\varphi\lor\psi$}{$(\varphi\lor\psi)\Rightarrow\theta$}{
-          \Par \EtudeDeCasSur $\varphi\lor\psi$ :\\
-          \DistinguonsLesCas{$\theta$}{
+          \DistinguonsLesCas{$\varphi\lor\psi$}{$\theta$}{
             \Cas(\tcp*[f]{\footnotesize $((\varphi\Rightarrow\theta)\land(\psi\Rightarrow\theta)), \varphi\lor\psi, \alert{\varphi} \vdash \theta$}){$\varphi$}{
-              \Par $(\varphi\Rightarrow\theta)\land(\psi\Rightarrow\theta)$, \Ona $\varphi\Rightarrow\theta$.
+              \Par $(\varphi\Rightarrow\theta)\land(\psi\Rightarrow\theta)$, \OnA* $\varphi\Rightarrow\theta$.
               \tcp*[r]{\footnotesize $..., \varphi, \alert{\varphi \Rightarrow \theta} \vdash \theta$}
-              \Par $\varphi\Rightarrow\theta$, \Comme $\varphi$, \Ona $\theta$.
+              \Par $\varphi\Rightarrow\theta$, \Comme* $\varphi$, \OnA* $\theta$.
               \tcp*[r]{\footnotesize $..., \varphi, \varphi \Rightarrow \theta, \alert{\theta} \vdash \theta$}
             }
             \Cas(\tcp*[f]{\footnotesize $((\varphi\Rightarrow\theta)\land(\psi\Rightarrow\theta)), \varphi\lor\psi, \alert{\psi} \vdash \theta$}){$\psi$}{
-              \Par $(\varphi\Rightarrow\theta)\land(\psi\Rightarrow\theta)$, \Ona $\psi\Rightarrow\theta$.
+              \Par $(\varphi\Rightarrow\theta)\land(\psi\Rightarrow\theta)$, \OnA* $\psi\Rightarrow\theta$.
               \tcp*[r]{\footnotesize $..., \psi, \alert{\psi \Rightarrow \theta} \vdash \theta$}
-              \Par $\psi\Rightarrow\theta$, \Comme $\psi$, \Ona $\theta$.
+              \Par $\psi\Rightarrow\theta$, \Comme* $\psi$, \OnA* $\theta$.
               \tcp*[r]{\footnotesize $..., \psi, \psi \Rightarrow \theta, \alert{\theta} \vdash \theta$}
             }
-          }\tcp*[r]{\footnotesize $((\varphi\Rightarrow\theta)\land(\psi\Rightarrow\theta)), \varphi\lor\psi, \alert{\theta} \vdash \theta$}
-        }.\tcp*[r]{\footnotesize $((\varphi\Rightarrow\theta)\land(\psi\Rightarrow\theta)), \alert{\varphi\lor\psi \Rightarrow \theta} \vdash \varphi\lor\psi \Rightarrow \theta$}
-      }.\;
+          }%\tcp*[r]{\footnotesize $((\varphi\Rightarrow\theta)\land(\psi\Rightarrow\theta)), \varphi\lor\psi, \alert{\theta} \vdash \theta$}
+        }%\tcp*[r]{\footnotesize $((\varphi\Rightarrow\theta)\land(\psi\Rightarrow\theta)), \alert{\varphi\lor\psi \Rightarrow \theta} \vdash \varphi\lor\psi \Rightarrow \theta$}
+      }%\;
       \tcp{\footnotesize $((\varphi\Rightarrow\theta)\land(\psi\Rightarrow\theta)) \Rightarrow ((\varphi\lor\psi)\Rightarrow\theta)
         \vdash ((\varphi\Rightarrow\theta)\land(\psi\Rightarrow\theta)) \Rightarrow ((\varphi\lor\psi)\Rightarrow\theta)$}
-    \end{algorithm}
+    \end{structuredargument}
   }
   
 \end{frame}

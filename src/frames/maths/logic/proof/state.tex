@@ -39,18 +39,18 @@
       \alert{\theta} \equiv \structure{\widehat{BAC}=90^\circ}$
     \end{itemize}
 
-    \vspace{-4mm}
-    \begin{algorithm}[H]
-      \tcp*[r]{\footnotesize{$\Gamma \vdash \theta$}}
-      $\lVert AB\rVert^2 + \lVert AC\rVert^2 = 25 = \lVert BC\rVert^2$.
-      \tcp*[r]{\footnotesize{$\alert{\lVert AB\rVert^2+\lVert AC\rVert^2 = \lVert BC\rVert^2}, \Gamma \vdash \theta$}}
-      \Par la réciproque du théorème de Pythagore\\
-      \AppliqueeA $ABC$, \Ona $\widehat{BAC}=90^\circ$.
-      \tcp*[r]{\footnotesize{$\alert{\theta}, \lVert AB\rVert^2+\lVert AC\rVert^2 = \lVert BC\rVert^2, \Gamma \vdash \theta$}}
-    \end{algorithm}
+    \vspace{-1mm}
+    \begin{structuredargument}
+      \Justification{\tcp*[h]{\footnotesize{$\Gamma \vdash \theta$}}}
+      \OnA $\lVert AB\rVert^2 + \lVert AC\rVert^2 = 25 = \lVert BC\rVert^2$.
+      \Justification{\tcp*[h]{\footnotesize{$\alert{\lVert AB\rVert^2+\lVert AC\rVert^2 = \lVert BC\rVert^2}, \Gamma \vdash \theta$}}}
+      \Par la réciproque du théorème de Pythagore \AppliqueeA* $ABC$,\;
+      \OnA* $\widehat{BAC}=90^\circ$.
+      \Justification{\tcp*[h]{\footnotesize{$\alert{\theta}, \lVert AB\rVert^2+\lVert AC\rVert^2 = \lVert BC\rVert^2, \Gamma \vdash \theta$}}}
+    \end{structuredargument}
   }
 
-  \on[x=50mm, y=-14mm]{
+  \on[x=50mm, bottom=2mm]{
     \begin{tikzpicture}[x=3mm, y=3mm, example]
       \footnotesize
       \node[left] at (0,0) {$A$};
