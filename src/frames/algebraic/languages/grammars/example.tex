@@ -3,44 +3,39 @@
 
 \begingroup
 
-\begin{frame}{Exemple}
+\begin{frame}{Exemples de grammaires et de langages algébriques}
 
-  \begin{exampleblock}{Représentation mathématique}
-    \vspace{-2mm}
-    $$\left\langle \{a, b, c\}, \{S, B\}, S, \left\{ \begin{array}{@{\langle}c@{,\,}c@{\rangle, \langle}c@{,\,}c@{\rangle}l@{}}
-      S&aSb&S&B&,\\
-      B&cB&B&\varepsilon
-    \end{array} \right\} \right\rangle$$
-  \end{exampleblock}
-
-  \begin{exampleblock}{Représentation informelle}
-    \vspace{-2mm}
-    $$\left\{\begin{array}{@{\,}r@{~\rightarrow~}c@{\,\mid\,}c@{}}
-    S & aSb & B \\
-    B & cB & \varepsilon
-    \end{array}\right.$$
-  \end{exampleblock}
-
-
-  \begin{exampleblock}{Notation en Forme Normale de Backus-Naur (BNF)}
-    \vspace{-2mm}
+  \begin{enumerate}
+  \item \structure{Langage des parenthèses imbriquées}\vspace{2mm}
     \begin{itemize}
-    \item Tout non-terminal $\structure{A \in \Gamma}$ se note \alert{\textless$A$\textgreater}
-    \item Tout mot de terminaux $\structure{u \in \Sigma^\star}$ se note \alert{``$u$''}
-    \item Le symbole de séparation entre parties gauche et droite se note \alert{$\Coloneqq$}
+    \item $\mathcal{L}(\langle\{\alert{a}, \alert{b}\},\{S\},S,\{S \rightarrow \alert{a}S\alert{b} \;|\; \varepsilon\}\rangle) = \{\alert{a}^n\alert{b}^n, n\geq 0\}$\\
+    \item $\mathcal{L}(\langle\{\alert{(}, \, \alert{)}\},\{S\},S,\{S \rightarrow \alert{(}S\alert{)}\, \;|\;\varepsilon \}\rangle) = \{\alert{(}^n\, \alert{)}^n, n\geq 0\}$
     \end{itemize}
+    
+  \item \structure{Langage de Dyck}\vspace{2mm}
 
-    \centering
-    \begin{tabular}{@{}l@{~~$\Coloneqq$~~}l@{~~|~~}l}
-      \textless$S$\textgreater &
-      ``$a$'' \textless$S$\textgreater{} ``$b$'' &
-      \textless$B$\textgreater
-      \\
-      \textless$B$\textgreater &
-      ``$c$'' \textless$B$\textgreater &
-      `` ''
-    \end{tabular}
-  \end{exampleblock}
+    chaque parenthèse ouvrante correspond à une parenthèse fermante
+    \begin{itemize}
+    \item sur un couple de parenthèses, $\Sigma = \{\alert{(}, \alert{)}\}$\\
+      $\mathcal{L}(\langle \Sigma ,\{S\},S,\{S \rightarrow S\alert{(}S\alert{)} \;|\; \varepsilon \}\rangle)$
+    \item sur $n$ couples de parenthèses, $\Sigma_n = \{\alert{(_1}, \alert{)_1}, \ldots, \alert{(_n}, \alert{)_n}\}$\\
+      $\mathcal{L}(\langle \Sigma ,\{S\},S,\{S \rightarrow S\alert{(_1}S\alert{)_1} \;|\; \ldots \;|\;S\alert{(_n}S\alert{)_n} \;|\; \varepsilon \}\rangle)$
+    \end{itemize}
+    \vspace{2mm}
+    
+  \item \structure{Expressions bien parenthésées}\vspace{2mm}
+    
+    \begin{itemize}
+    \item $\mathcal{L}(\langle \{\alert{(}, \alert{)}, \alert{a}\} ,\{S\},S,\{S \rightarrow \alert{(}S\alert{)} \;|\; SS \;|\; a\}\rangle)$
+    \end{itemize}
+    \vspace{2mm}
+    
+  \item Syntaxe des langages de programmation : C, C++, Java...\vspace{2mm}
+    
+  \item Formats de données : HTML, XML, CSV...\vspace{2mm}
+    
+  \item Formules logiques, mathématiques...
+  \end{enumerate}
 
 \end{frame}
 

@@ -21,7 +21,7 @@
 
     \vspace{2mm}
     \begin{algorithm}[H]\small
-      \Algo{$\Decider_L(u\in \Sigma^\star) \in \mathbb{B}$}{
+      \Algo{$L.\Decide(u\in \Sigma^\star) \in \mathbb{B}$}{
         \Return $u \in L$\;
       }
     \end{algorithm}
@@ -39,7 +39,7 @@
 
     \vspace{2mm}
     \begin{algorithm}[H]\small
-      \Algo{$\SDecider_L(u\in \Sigma^\star)  \in \mathbb{B}$}{
+      \Algo{$L.\SDecide(u\in \Sigma^\star)  \in \mathbb{B}$}{
         \lIf{$u \in L$}{\Return \True}
         \lWhile{\True}{}
       }
@@ -54,9 +54,9 @@
 
     \vspace{2mm}
     \begin{algorithm}[H]\small
-      \Algo{$\Enumerer_L()$}{
+      \Algo{$L\Enumerate()$}{
         \For{$u \in L$}{
-          $\Ecrire (u)$\;
+          $\Print(u)$\;
         }
       }
     \end{algorithm}

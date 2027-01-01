@@ -48,20 +48,20 @@
 \section{Objectifs}
  
 \subsection{Notion de langages formels}
-\input{foundations/languages/definitions/definitions}
+\input{foundations/languages/definitions/formal_languages}
 \input{foundations/languages/examples/natural_language}
 \input{foundations/languages/examples/programming_language}
-\input{foundations/languages/compilation/architecture}
+\input{foundations/languages/compilation/compiler_architecture}
  
 \subsection{Langages et problèmes de décision}
 \input{foundations/languages/examples/primality}
-\input{foundations/problems/decision/binary}
+\input{foundations/problems/decision/binary_problem}
 \input{foundations/languages/examples/real_numbers}
-\input{foundations/chomsky/hierarchy/hierarchy}
+\input{foundations/chomsky/hierarchy/language_hierarchy}
  
 \subsection{Automates}
-\input{foundations/chomsky/hierarchy/automata}
-\input{foundations/languages/compilation/generation}
+\input{foundations/chomsky/hierarchy/automata_hierarchy}
+\input{foundations/languages/compilation/compiler_generation}
  
 \subsection{Généralités} 
 \input{courses/lea/introduction/objectives}
@@ -77,12 +77,12 @@
 \input{foundations/languages/words/concatenation}
 \input{foundations/languages/words/monoid}
 \input{foundations/languages/words/decomposition}
-\input{foundations/languages/words/order}
+\input{foundations/languages/words/word_order}
  
 \subsection{Notion de langage}
 \input{foundations/languages/definitions/language}
-\input{foundations/languages/definitions/operations}
-\input{foundations/languages/definitions/algebra}
+\input{foundations/languages/definitions/language_operations}
+\input{foundations/languages/definitions/kleene_algebra}
  
  
 \part{Analyse Lexicale}
@@ -92,7 +92,7 @@
  
 \subsection{Expressions rationnelles}
 \input{regular/languages/regexp/introduction}
-\input{regular/languages/regexp/example}
+\input{regular/languages/regexp/email}
 \input{regular/languages/regexp/regexp}
 \input{regular/languages/regexp/syntax_semantics}
 \input{regular/languages/regexp/regdefs}
@@ -100,8 +100,8 @@
 \subsection{Langages rationnels}
 \input{regular/languages/definitions/definition}
 \input{regular/languages/definitions/example}
-\input{regular/languages/definitions/equivalence1}
-\input{regular/languages/definitions/equivalence2}
+\input{regular/languages/definitions/equivalence}
+\input{regular/languages/definitions/identities}
  
 \section{Automates finis}
  
@@ -110,7 +110,7 @@
 \input{regular/automata/intuition/lexer}
 \input{regular/automata/intuition/goal}
 \input{regular/automata/intuition/non_determinism}
-\input{regular/automata/intuition/interpretation}
+\input{regular/automata/intuition/choices}
  
 \subsection{Définition des automates finis}
 \input{regular/automata/definitions/modelisation}
@@ -121,7 +121,7 @@
 \input{regular/automata/definitions/equivalence}
  
 \subsection{Langages reconnaissables par automate}
-\input{regular/automata/arden/language}
+\input{regular/automata/arden/recognizable}
 \input{regular/automata/arden/right_language}
 \input{regular/automata/arden/equations}
 \input{regular/automata/arden/arden}
@@ -141,9 +141,9 @@
 \subsection{Déterminisation d'un automate fini}
 \input{regular/algorithms/determinisation/plan}
 \input{regular/algorithms/determinisation/equivalence}
-\input{regular/algorithms/determinisation/complete}
+\input{regular/algorithms/determinisation/completion}
 \input{regular/algorithms/determinisation/deterministic}
-\input{regular/algorithms/determinisation/interpretation}
+\input{regular/algorithms/determinisation/ubiquity}
 \input{regular/algorithms/determinisation/algorithm}
  
 \subsection{Minimisation d'un automate fini déterministe}
@@ -151,9 +151,9 @@
 \input{regular/algorithms/minimisation/minimality}
 \input{regular/algorithms/minimisation/pruned}
 \input{regular/algorithms/minimisation/pruning}
-\input{regular/algorithms/minimisation/example}
+\input{regular/algorithms/minimisation/intuition}
 \input{regular/algorithms/minimisation/moore}
-\input{regular/algorithms/minimisation/example2}
+\input{regular/algorithms/minimisation/example}
 \input{regular/algorithms/minimisation/equivalence}
  
 \subsection{Transcription d'un automate fini déterministe}
@@ -186,10 +186,10 @@
  
 \subsection{Grammaires algébriques}
 \input{algebraic/languages/grammars/model}
-\input{algebraic/languages/grammars/example}
+\input{algebraic/languages/grammars/bnf}
 \input{algebraic/languages/grammars/derivation}
 \input{algebraic/languages/grammars/language}
-\input{algebraic/languages/grammars/examples}
+\input{algebraic/languages/grammars/example}
  
 \subsection{Structure arborescente des langages algébriques}
 \input{algebraic/languages/tree/cst}
@@ -197,15 +197,15 @@
 \input{algebraic/languages/tree/ambiguity}
 \input{algebraic/languages/tree/associativity}
 \input{algebraic/languages/tree/priority}
-\input{algebraic/languages/tree/rational}
+\input{algebraic/languages/tree/regexp}
   
 \section{Algorithmes de décision}
  
 \subsection{Algorithme Cocke-Younger-Kasami}
-\input{algebraic/algorithms/CYK/strategy}
-\input{algebraic/algorithms/CYK/CNF}
-\input{algebraic/algorithms/CYK/CNF_transform}
-\input{algebraic/algorithms/CYK/CYK}
+\input{algebraic/algorithms/cyk/strategy}
+\input{algebraic/algorithms/cyk/cnf}
+\input{algebraic/algorithms/cyk/cnf_transform}
+\input{algebraic/algorithms/cyk/cyk}
  
 \subsection{Automates à pile}
 \input{algebraic/automata/intuition/generalized}
@@ -222,13 +222,13 @@
 \input{algebraic/automata/determinism/nondeterministic}
  
 \subsection{Parsers LR}
-\input{algebraic/algorithms/LRparser/strategies}
-\input{algebraic/algorithms/LRparser/ancbn}
-\input{algebraic/algorithms/LRparser/states}
-\input{algebraic/algorithms/LRparser/dfa}
-\input{algebraic/algorithms/LRparser/pa}
-\input{algebraic/algorithms/LRparser/conflicts}
-\input{algebraic/algorithms/LRparser/slr}
+\input{algebraic/algorithms/lr_parser/strategies}
+\input{algebraic/algorithms/lr_parser/ancbn}
+\input{algebraic/algorithms/lr_parser/items}
+\input{algebraic/algorithms/lr_parser/dfa}
+\input{algebraic/algorithms/lr_parser/pa}
+\input{algebraic/algorithms/lr_parser/conflicts}
+\input{algebraic/algorithms/lr_parser/slr}
  
 \section{Limites des langages algébriques}
  
@@ -238,8 +238,8 @@
 \input{algebraic/expressiveness/pumping/example}
  
 \subsection{Généralisation des classes de langages}
-\input{foundations/chomsky/grammars/generalization}
-\input{foundations/chomsky/grammars/type1}
+\input{foundations/chomsky/hierarchy/beyond}
+\input{foundations/chomsky/grammars/anbncn}
 \input{turing_machine/deterministic/definitions/anbncn}
 \input{foundations/chomsky/hierarchy/chomsky}
 

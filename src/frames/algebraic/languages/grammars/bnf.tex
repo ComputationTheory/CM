@@ -1,0 +1,48 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\begin{frame}{Exemple}
+
+  \begin{exampleblock}{Représentation mathématique}
+    \vspace{-2mm}
+    $$\left\langle \{a, b, c\}, \{S, B\}, S, \left\{ \begin{array}{@{\langle}c@{,\,}c@{\rangle, \langle}c@{,\,}c@{\rangle}l@{}}
+      S&aSb&S&B&,\\
+      B&cB&B&\varepsilon
+    \end{array} \right\} \right\rangle$$
+  \end{exampleblock}
+
+  \begin{exampleblock}{Représentation informelle}
+    \vspace{-2mm}
+    $$\left\{\begin{array}{@{\,}r@{~\rightarrow~}c@{\,\mid\,}c@{}}
+    S & aSb & B \\
+    B & cB & \varepsilon
+    \end{array}\right.$$
+  \end{exampleblock}
+
+
+  \begin{exampleblock}{Notation en Forme Normale de Backus-Naur (BNF)}
+    \vspace{-2mm}
+    \begin{itemize}
+    \item Tout non-terminal $\structure{A \in \Gamma}$ se note \alert{\textless$A$\textgreater}
+    \item Tout mot de terminaux $\structure{u \in \Sigma^\star}$ se note \alert{``$u$''}
+    \item Le symbole de séparation entre parties gauche et droite se note \alert{$\Coloneqq$}
+    \end{itemize}
+
+    \centering
+    \begin{tabular}{@{}l@{~~$\Coloneqq$~~}l@{~~|~~}l}
+      \textless$S$\textgreater &
+      ``$a$'' \textless$S$\textgreater{} ``$b$'' &
+      \textless$B$\textgreater
+      \\
+      \textless$B$\textgreater &
+      ``$c$'' \textless$B$\textgreater &
+      `` ''
+    \end{tabular}
+  \end{exampleblock}
+
+\end{frame}
+
+\endgroup
+\endinput
