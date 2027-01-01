@@ -163,6 +163,14 @@
 %\renewcommand{\example}[1]{#1}
 %\renewcommand{\alert}[1]{#1}
 
+\newcommand\cultureIcon{{\color{structure!50}\textnormal{\faRocket}}}
+\newcommand\recapIcon{{\color{structure!50}\textnormal{\faStar}}}
+
+\pgfkeys{
+  /inputoptions/culture/.code={\SetFrameAnnotation{{\huge\cultureIcon}}},
+  /inputoptions/recap/.code={\SetFrameAnnotation{{\huge\recapIcon}}}
+}
+
 \mode<all>
 \endinput
 

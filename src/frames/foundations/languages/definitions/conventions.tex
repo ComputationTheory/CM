@@ -5,15 +5,15 @@
 
 \begin{frame}{Cadre formel et conventions}
 
-  \begin{block}{Univers des symboles}
+  \onBlock[top=-3mm]{Univers des symboles}{
     On fixe un ensemble \alert{$\Omega$} \structure{infini dénombrable}.
     \begin{itemize}
     \item Contient symboles de mots, états, et autres marqueurs techniques
     \item On note \alert{$\Omega_f$} l'ensemble des sous-ensembles \structure{finis} de $\Omega$
     \end{itemize}
-  \end{block}
+  }
 
-  \begin{block}{Alphabets, mots et langages}
+  \onBlock[bottom=2mm]{Alphabets, mots et langages}{
     \begin{itemize}
     \item Un \structure{alphabet} est un ensemble fini $\Sigma \in \Omega_f$
     \item Un \structure{mot} sur $\Sigma$ est une suite finie de symboles de $\Sigma$
@@ -31,7 +31,7 @@
     \item Pour un langage $L\in \LANG$, on définit son alphabet \structure{$\ALPHABET{L}$} comme l'ensemble des symboles qu'il utilise :
       $\alert{\ALPHABET{L} \eqdef \bigcap \{\Sigma \in \Omega_f \mid L\subseteq \Sigma^\star\}}$
     \end{itemize}
-  \end{block}
+  }
 
   \footnotetext[1]{Dans ce cours, on considère que \structure{ensemble} et \structure{classe} sont synonymes.}
   

@@ -11,21 +11,27 @@
     $$\alert{\forall L \in \LANG,~ \exists u \in \mathcal{L},~ L = \llbracket u \rrbracket}$$
   }
 
-  \onBlock[y=20mm]{Théorème -- Corollaire du théorème de Cantor}{
+  \onAlertBlock[y=6mm]{Théorème -- Corollaire du théorème de Cantor}{
+    \vspace{1mm}
     Il n'existe pas de formalisme $\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle$
     où $\llbracket \cdot \rrbracket$ est surjective sur \LANG.
+
+    \vspace{1mm}
+    \begin{structuredargument}
+      \SupposonsParContradiction{qu'il existe un tel $\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle$}{il n'existe pas de tel formalisme.}{
+        \Posons $E \eqdef \{ x \in \mathcal{L} \mid x \notin \llbracket x \rrbracket\}$.\;
+        \Notons $y \in \mathcal{L}$ \TelQue* $E = \llbracket y \rrbracket$ \Justification{\Par* surjectivité, $y$ existe.}
+        \uncover<2->{
+          \OnA $y \in \llbracket y \rrbracket \Leftrightarrow y \notin \llbracket y \rrbracket$.\;
+          \Contradiction.\;
+        }
+      }
+    \end{structuredargument}
   }
 
-  \onAlertBlock[y=-1mm]{Démonstration}{
-    \begin{itemize}
-    \item Supposons (par contradiction) qu'il existe un tel $\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle$.
-    \item Posons $E = \{ x \in \mathcal{L} \mid x \notin \llbracket x \rrbracket\}$.
-    \item Par surjectivité, il existe $y \in \mathcal{L}$ tel que $E = \llbracket y \rrbracket$.
-    \item A-t-on $y \in \llbracket y \rrbracket$ ?
-    \end{itemize}
-  }
-
-  \onBlock[bottom]{Remarques}{
+  \ob<1>[x=-30mm, y=-5mm]{\alert{A-t-on $y \in \llbracket y \rrbracket$ ?}}
+  
+  \onBlock<2->[bottom=3mm]{Remarques}{
     C'est encore le paradoxe du barbier, avec :
     \begin{itemize}
     \item La relation $x \bowtie y \eqdef x \in \llbracket y \rrbracket$ joue le rôle de ``est rasé par''.
@@ -33,6 +39,8 @@
     \end{itemize}
     $\mathcal{L}$ est \structure{dénombrable} et $\LANG$ est \structure{indénombrable}.
   }
+
+  \footnoteref{G. Cantor. \emph{Ueber eine elementare Frage der Mannigfaltigkeitslehre}. Jahresber. DMV (1891)}
   
 \end{frame}
 
