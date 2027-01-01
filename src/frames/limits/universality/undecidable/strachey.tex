@@ -4,36 +4,34 @@
 \begingroup
 
 \SetKwFunction{F}{f}
-\SetKwFunction{Decide}{decide\_univ}
 
 \begin{frame}{L'argument de Strachey}
 
-  \onBlock[text,top=-2mm]{Théorème -- $\textsc{Universal}$ est indécidable.}{
+  \onBlock[text,top]{Théorème -- $\Univ$ est indécidable.}{
     \begin{structuredargument}
-      \SupposonsParContradiction{$\textsc{Universal}$ décidable}{$\textsc{Universal}$ est indécidable}{
-        \Notons \Decide un algorithme qui décide $\textsc{Universal}$.\;
+      \SupposonsParContradiction{$\Univ$ décidable}{$\Univ$ est indécidable}{
         \uncover<2->{
           \Posons \F le programme suivant.\;
           \begin{minipage}{.75\linewidth}
             \begin{algorithm}[H]
               \Fun{$\F(u)$}{
-                \Return $\lnot \Decide(\F, u)$;
+                \Return $\lnot \Univ.\Decide(\F, u)$;
               }
             \end{algorithm}
           \end{minipage}\;
         }
         \uncover<3->{
           \OnA
-          \Relation{\Decide(\F, \varepsilon)}{\Leftrightarrow}{\langle f,\varepsilon\rangle\in\textsc{Universal}}\;
-          \Relation{                        }{\Leftrightarrow}{\lnot\Decide(\F, \varepsilon)}\;
+          \Relation{\Univ.\Decide(\F, \varepsilon)}{\Leftrightarrow}{\langle f,\varepsilon\rangle\in\POS\Univ}\;
+          \Relation{                        }{\Leftrightarrow}{\lnot\Univ.\Decide(\F, \varepsilon)}\;
           \Contradiction.\;
         }
       }
     \end{structuredargument}
   }
 
-  \ob<2>[y=-0mm, x=-20mm]{
-    A-t-on $\alert{\langle f, \varepsilon\rangle \in \textsc{Universal}}$ ?
+  \ob<2>[y=2mm, x=-20mm]{
+    \alert{Que retourne $\F(\varepsilon)$ ?}
   }
   
   \onImage[x=.35\textwidth, y=0mm]{%
@@ -45,7 +43,7 @@
   }
 
   \onBlock<4->[bottom=4mm]{Difficulté de la formalisation}{
-    Quel est le type du premier argument de $\Decide$ ?
+    Quel est le type du premier argument de $\Univ.\Decide$ ?
     \begin{itemize}
     \item Si c'est le code de $\F$, est-ce que $\F$ est capable de recopier son code ?
       \begin{itemize}

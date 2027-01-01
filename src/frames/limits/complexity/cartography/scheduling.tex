@@ -3,10 +3,12 @@
 
 \begingroup
 
+\SetKwProblem{RTScheduling}{Real-Time Scheduling}
+
 \begin{frame}{Système d'exploitation temps-réel}
 
   \on[text, top=-3mm]{
-    \ProblemeR{RT-Scheduling}{
+    \ProblemeR{\RTScheduling}{
       Un ensemble fini de tâches $J \subseteq \mathbb{N}^3$
       \begin{itemize}
       \item Chaque tâche est un triplet $j = \langle d_j, s_j, e_j \rangle \in J$ :
@@ -26,10 +28,10 @@
     }
   }
 
-  \onBlock[y=-14mm, anchor=north]{Théorème (admis)}{
+  \onBlock[y=-12mm, anchor=north]{Théorème (admis)}{
     \begin{itemize}
-    \item \textsc{RT-Scheduling} est \textsc{np}-complet
-    \item Version \structure{préemptive} dans \textsc{p}.
+    \item \RTScheduling \\est \NP-complet
+    \item Version \structure{préemptive} dans \ClassP.
       \begin{itemize}
       \item Première condition remplacée par $|o(j)| = d_j$
       \end{itemize}
@@ -64,7 +66,7 @@
     \end{tikzpicture}
   }
   
-  \footnoteref{Garey, Johnson, Sethi. \emph{The Complexity of Flowshop and Jobshop Scheduling}. MOR (1976)}
+  \footnoteref{M. R. Garey, D. S. Johnson. \emph{Two-Processor Scheduling with Start-Times and Deadlines}. SICOMP (1977)}
 
 \end{frame}
 

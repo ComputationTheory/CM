@@ -1,0 +1,55 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\begin{frame}{Retour sur le programme de Hilbert}
+
+  \on[text, top=-2mm]{
+    Soit $S = \langle \Phi, \Pi, \valid \rangle$ un système de preuves.
+  }
+  
+  \onBlock[top=0mm]{Définition -- Système de preuves formel}{
+    \begin{itemize}
+    \item $S$ est dit \structure{formel} si $\Verify[S] \in \ClassR$.\\
+    \item \structure{Rappel :} si $S$ est formel, alors $\Ent[S] \in \RE$.
+    \end{itemize}
+  }
+  
+  \onAlertBlock<2->[bottom=1mm]{Propriété -- Turing (1936)}{
+    \begin{itemize}
+    \item Si $S$ est \alert{formel}, \alert{cohérent} et \alert{complet}, alors $\Ent[S] \in \ClassR$.
+    \end{itemize}
+
+    \uncover<3->{
+      \begin{structuredargument}
+        \Soitx{$S$ un système de preuves formel, complet et cohérent}{$\Ent[S] \in \ClassR$.}{
+          L'algorithme suivant termine                                          \Justification{\Car* $S$ complet} 
+          \vspace{1.5mm}
+          \Fun{$\Ent[S].\Decide(\varphi)$}{
+            \For(\Justification*[h]{\Car* $S$ formel}){$\psi \in \Ent[S].\Enumerate()$}{
+              \lIf{$\psi = \varphi$}{
+                \Return \True;
+              }
+              \lElseIf(\Justification*[h]{\Car* $S$ cohérent}){$\psi = \lnot\varphi$}{
+                \Return \False;
+              }
+            }
+          }
+          \vspace{1.5mm}
+          \Donc $\Ent[S].\Decide$ décide \Ent[S].
+        }
+      \end{structuredargument}
+    }
+
+    \begin{itemize}
+    \item<3->\vspace{-1mm} C'est $\ClassR = \RE \cap \Co\RE$, avec $\varphi \in \NEG{\Ent[S]} \Leftrightarrow \lnot\varphi \in \POS{\Ent[S]}$
+    \end{itemize}
+  }
+  
+  \footnoteref{A. M. Turing. \emph{On Computable Numbers, with an Application to the Entscheidungsproblem}. Lond. Math. Soc. (1936)}
+
+\end{frame}
+
+\endgroup
+\endinput

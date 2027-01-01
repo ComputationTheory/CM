@@ -3,28 +3,38 @@
 
 \begingroup
 
+\SetKwProblem{Sem}{Sem}
+
 \begin{frame}{Généralisation : le théorème de Rice}
 
-  Soit $\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle$ un encodage effectif. 
-  \begin{block}{Définition -- Problème sémantique non-trivial}
+  \onBlock[top=-3mm]{Définition -- Problème sémantique non-trivial}{
     \begin{itemize}
     \item Un problème de décision est dit \structure{sémantique}
       s'il est de la forme
-      \Probleme{Sem$_S$}{
+      \Probleme{$\Sem[\mathcal{S}]$}{
         Un programme \structure{$P \in \mathcal{L}$}
       }{
-        Est-ce que \structure{$\llbracket P \rrbracket \in S$} ?
+        Est-ce que \structure{$\llbracket P \rrbracket \in \mathcal{S}$} ?
       }
-      où $S \subseteq \textsc{re}$ est la \structure{propriété sémantique} associée
-    \item On dit que $\textsc{Sem}_S$ est \structure{non-trivial} si \alert{$S \neq \emptyset$} et \alert{$S \neq \textsc{re}$}
+      où $\mathcal{S} \subseteq \RE$ est la \structure{propriété sémantique} associée
+    \item On dit que $\Sem[\mathcal{S}]$ est \structure{non-trivial} si \alert{$\mathcal{S} \neq \emptyset$} et \alert{$\mathcal{S} \neq \RE$}
     \end{itemize}
+  }
 
-  \end{block}
-  
-  \begin{block}{Théorème -- Rice (1953)}
+  \onExampleBlock[y=-15mm]{Exemples de propriétés sémantiques}{
+    \begin{description}[$\mathcal{S} = \{L \in \RE \mid L \subseteq S\}$ :]
+    \item[$\mathcal{S} = \{S\}$ :] $P$ est conforme à la spécification $S$
+    \item[$\mathcal{S} = \{L \in \RE \mid L \subseteq S\}$ :] $P$ n'accepte aucune entrée incorrecte
+    \item[$\mathcal{S} = \ClassR$ :] le langage semi-décidé par $P$ est décidable
+    \end{description}
+  }
+
+  \onAlertBlock[bottom=3mm]{Théorème -- Rice (1953)}{
     Tout problème sémantique non-trivial est indécidable.
-  \end{block}  
+  }  
 
+  \footnoteref{H. G. Rice. \emph{Classes of Recursively Enumerable Sets and Their Decision Problems}. Trans. Amer. Math. Soc. (1953)}
+  
 \end{frame}
 
 \endgroup

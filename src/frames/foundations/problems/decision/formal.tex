@@ -3,7 +3,7 @@
 
 \begingroup
 
-\newcommand\PROBLEM{\textsc{problem}}
+\SetKwProblem{PROBLEM}{Problem}
 
 \begin{frame}{Problème de décision}
 
@@ -16,10 +16,10 @@
   
   \onBlock[bottom=1mm]{Définition -- Problème de décision formel}{
     \begin{itemize}
-    \item\vspace{.5mm} Un \structure{problème de décision formel} est un langage \alert{$\PROBLEM{} \in \textsc{lang}$}. 
+    \item\vspace{.5mm} Un \structure{problème de décision formel} est un langage \alert{$\PROBLEM{} \in \LANG$}. 
     \item Un \structure{problème de décision contraint} est un couple \alert{$\PROBLEM{} = \langle I, P \rangle$} :
       \begin{description}
-      \item[$I \in \textsc{lang}$] est le langage des \structure{instances} de \PROBLEM{}
+      \item[$I \in \LANG$] est le langage des \structure{instances} de \PROBLEM{}
       \item[$P \subseteq I$] est le langage des \structure{instances positives} de \PROBLEM{}
       \end{description}
     \end{itemize}
@@ -31,33 +31,33 @@
 
       \cell[draw=none, fill=none]{\Large Notations};
       \arrayrow{
-        $L \in \textsc{lang}$,
-        {$\langle I,P\rangle \in \textsc{lang}^2$},
+        $L \in \LANG$,
+        {$\langle I,P\rangle \in \LANG^2$},
         Notation
       }      
       \arrayrow{
         Alphabet,
-        $\Sigma(L)$,
-        $\Sigma(I)$,
-        $\Sigma(\PROBLEM)$
+        $\ALPHABET{L}$,
+        $\ALPHABET{I}$,
+        $\ALPHABET\PROBLEM$
       }
       \arrayrow{
         Instances,
-        $\Sigma(L)^\star$,
+        $\ALPHABET{L}^\star$,
         $I$,
-        $\mathcal{I}(\PROBLEM)$
+        $\INST\PROBLEM$
       }
       \arrayrow{
         Instances positives,
         $L$,
         $P$,
-        $\textsc{pos}(\PROBLEM)$
+        $\POS\PROBLEM$
       }
       \arrayrow{
         Instances négatives,
-        $\Sigma(L)^\star \setminus L$,
+        $\ALPHABET{L}^\star \setminus L$,
         $I \setminus P$,
-        $\textsc{neg}(\PROBLEM)$
+        $\NEG\PROBLEM$
       }
     \end{tikzpicture}
   }

@@ -7,7 +7,7 @@
   
   \ob<-5>[text, top]{
     \example{On veut démontrer :}\\
-    $\structure{\forall\Sigma, \forall L\in \textsc{alg}_\Sigma,} \alert{\exists N\in \mathbb{N},} \structure{\forall u\in L, |u| \ge N} \Rightarrow \alert{\exists v, w, x, y, z\in \Sigma^\star},$
+    $\structure{\forall\Sigma, \forall L\in \ALG[\Sigma],} \alert{\exists N\in \mathbb{N},} \structure{\forall u\in L, |u| \ge N} \Rightarrow \alert{\exists v, w, x, y, z\in \Sigma^\star},$
     $u = v\cdot w\cdot x \cdot y \cdot z \land w\cdot y \neq \varepsilon \land | w\cdot x \cdot y| \le N \land \structure{\forall i \in \mathbb{N}}, v\cdot w^i \cdot x \cdot y^i \cdot z \in L$
   }
   
@@ -111,7 +111,7 @@
   }
 
   \on<6>[text]{
-    \structure{Soient $\Sigma$ un alphabet et $L\in \textsc{alg}_\Sigma$}.
+    \structure{Soient $\Sigma$ un alphabet et $L\in \ALG[\Sigma]$}.
 
     $L$ est reconnu par une grammaire $\langle \Sigma, \Gamma, S, R \rangle$ en forme quadratique.
     

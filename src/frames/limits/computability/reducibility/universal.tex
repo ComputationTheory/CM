@@ -1,0 +1,48 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\SetKwProblem{Halt}{Halt}
+\SetKwProblem{PCP}{pcp}
+
+\begin{frame}{Difficulté du problème universel}
+
+  \onBlock[top=-3mm]{Théorème -- $\Univ$ est \RE-complet}{
+    \begin{structuredargument}
+      \Soitx{$A \in \RE$}{\Relation{\Univ}{\in}{\Hard\RE.}}{
+
+        \Posons $
+        \varphi : \left\{\begin{array}{rcl}
+        \INST{A} & \rightarrow & \INST\Univ \\
+        u        & \mapsto     & \langle A.\SDecide, u \rangle
+        \end{array}\right.
+        $\;
+
+        \OnA $\varphi$ est calculable \Justification{\Par* transformation syntaxique.}
+        \OnA $u \in \POS{A} \Leftrightarrow u \in \llbracket A.\SDecide \rrbracket \Leftrightarrow \varphi(u) \in \POS\Univ$.\;
+        \Donc $A \leq_m \Univ$.
+      }
+      \OnA  \Relation{\Univ}{\in}{\RE}   \Justification{\Par* existence d'un interpréteur.}
+      \Donc \Relation{\Univ}{\in}{\Complete\RE.}
+    \end{structuredargument}
+  }
+
+  \onAlertBlock<2->[bottom=-2mm]{Comment montrer qu'un problème est \RE-difficile ?}{
+    \begin{itemize}
+    \item Soit $A \in \LANG$, tel que $\Univ \leq_m A$. Alors $A$ est \RE-difficile.
+      \begin{structuredargument}
+        \Soitx{$P \in \RE$}{$A \in \Hard\RE$.}{
+          \OnA
+          \Relation{P}{\leq_m}{\Univ} \Justification{\Car* $\Univ \in \Hard\RE$.}
+          \Relation{ }{\leq_m}{A}     \Justification{\Par* transitivité.}
+        }
+      \end{structuredargument}
+    \item \example{Exemples.} $\Halt$, $\Halt[\varepsilon]$, $\Ent$, $\PCP$ sont \RE-difficiles (et \RE-complets).
+    \end{itemize}
+  }
+
+\end{frame}
+
+\endgroup
+\endinput

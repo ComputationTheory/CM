@@ -11,7 +11,7 @@
   \on[y=-3mm]{\footnotesize
     \begin{algorithm}[H]
       
-      \Fun{\Thompson(\Motif : \textsc{regex}, $\Sigma$ : alphabet) : automate}{
+      \Fun{$\Thompson(\Motif \in \REGEX[\Sigma])$ : AFN}{
         \Lets \alert{$q_0$}, \alert{$q_f$} deux nouveaux états\;
         \uIf{$\Motif = \emptyset$}{
           \vspace{.5mm}
@@ -34,8 +34,8 @@
         }\uElseIf{$\Motif = u \mid v$}{
           \vspace{.5mm}
           \uncover<4->{
-            $\langle \structure{\Sigma}, \structure{Q_u}, \{\structure{u_0}\}, \{\structure{u_f}\}, \structure{\tau_{u}} \rangle \gets \structure{\Thompson(u, \Sigma)}$\;
-            $\langle \example{\Sigma}, \example{Q_v}, \{\example{v_0}\}, \{\example{v_f}\}, \example{\tau_{v}}\, \rangle \gets \example{\Thompson(v, \Sigma)}$\;
+            $\langle \structure{\Sigma}, \structure{Q_u}, \{\structure{u_0}\}, \{\structure{u_f}\}, \structure{\tau_{u}} \rangle \gets \structure{\Thompson(u)}$\;
+            $\langle \example{\Sigma}, \example{Q_v}, \{\example{v_0}\}, \{\example{v_f}\}, \example{\tau_{v}}\, \rangle \gets \example{\Thompson(v)}$\;
             $\begin{array}{@{}l@{\,\gets\,}c@{\,\cup\,}c@{\,\cup\,}l@{}}
               Q    & \structure{Q_u}    & \example{Q_v}    & \{\alert{q_0}, \alert{q_f}\};\\
               \tau & \structure{\tau_u} & \example{\tau_v} & \left\{
@@ -49,10 +49,10 @@
         }\uElseIf{$\Motif = u \cdot v$}{
           \vspace{.5mm}
           \uncover<5->{
-            $\langle \structure{\Sigma}, \structure{Q_u}, \{\structure{u_0}\}, \{\structure{u_f}\}, \structure{\tau_{u}} \rangle \gets \structure{\Thompson(u, \Sigma)}$\;
-            $\langle \example{\Sigma}, \example{Q_v}, \{\example{v_0}\}, \{\example{v_f}\}, \example{\tau_{v}}\, \rangle \gets \example{\Thompson(v, \Sigma)}$\;
+            $\langle \structure{\Sigma}, \structure{Q_u}, \{\structure{u_0}\}, \{\structure{u_f}\}, \structure{\tau_{u}} \rangle \gets \structure{\Thompson(u)}$\;
+            $\langle \example{\Sigma}, \example{Q_v}, \{\example{v_0}\}, \{\example{v_f}\}, \example{\tau_{v}}\, \rangle \gets \example{\Thompson(v)}$\;
             $\begin{array}{@{}l@{\,\gets\,}l}
-              Q & \structure{Q_u} \cup \example{Q_v} \setminus \{v_0\};\\
+              Q & \structure{Q_u} \cup \example{Q_v};\\
               q_0 & \structure{u_0};\,q_f \gets \example{v_f};\\
               \tau & \structure{\tau_u} \cup \example{\tau_v} \cup \left\{\alert{\langle u_f, \varepsilon, v_0\rangle}\right\}
             \end{array}$
@@ -61,7 +61,7 @@
         }\ElseIf{$\Motif = u^\star$}{
           \vspace{.5mm}
           \uncover<6->{
-            $\langle \structure{\Sigma}, \structure{Q_u}, \{\structure{u_0}\}, \{\structure{u_f}\}, \structure{\tau_{u}} \rangle \gets \structure{\Thompson(u, \Sigma)}$\;
+            $\langle \structure{\Sigma}, \structure{Q_u}, \{\structure{u_0}\}, \{\structure{u_f}\}, \structure{\tau_{u}} \rangle \gets \structure{\Thompson(u)}$\;
             $\begin{array}{@{}l@{\,\gets\,}c@{\,\cup\,}l@{}}
               Q & \structure{Q_u} & \{\alert{q_0}, \alert{q_f}\};\\
               \tau & \structure{\tau_u} & \left\{\alert{\langle q_0, \varepsilon, u_0\rangle}, \alert{\langle u_f, \varepsilon, u_0\rangle}, \alert{\langle u_f, \varepsilon, q_f\rangle}\right\}

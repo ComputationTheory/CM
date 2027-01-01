@@ -3,55 +3,62 @@
 
 \begingroup
 
+\SetKwProblem{Halt}{Halt}
+
 \begin{frame}{Problème de l'arrêt sur chaîne vide}
 
   \on[text, top]{
-    Soit $\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle$ un encodage effectif.
-
-    \Probleme{$\textsc{Halt-}\varepsilon_{\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle}$}{
-      un \structure{programme} $P \in \mathcal{L}$
+    \Probleme{$\Halt[\varepsilon]$}{
+      Un \structure{programme} $P \in \mathcal{L}$
     }{
-      est-ce que l'exécution de $P$ sur $\varepsilon$ termine ? 
+      Est-ce que l'exécution de $P$ sur $\varepsilon$ termine ? 
     }
   }
   
-  \onBlock[y=5mm]{Théorème -- $\textsc{Halt-}\varepsilon_{\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle}$ est indécidable}{
-    On le montre par réduction depuis $\textsc{Halt}_{\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle}$. 
-  }
-  
-  \on[text, y=-23mm]<2>{
-    On pose 
-    $
-    f : \left\{\begin{array}{@{~}r@{~~}c@{~~}l@{~}}
-    \mathcal{I}\left(\textsc{Halt}\right) & \rightarrow & \mathcal{I}\left(\textsc{Halt-}\varepsilon\right)\\
-    \langle P, u \rangle &\mapsto& P', \text{ où : }~
-    \mbox{%
-      \Structure{%
-        \lFun{~$P'(x) : \mathbb{B}$~}{%
-          \Return~$P(u)$;%
-        }%
-      }%
-    }%
-    \end{array}\right.
-    $
+  \onBlock[text, bottom]{Théorème -- $\Halt[\varepsilon]$ est indécidable}{
+    \begin{structuredargument}
+      \Posons $
+      \varphi : \left\{\begin{array}{@{~}r@{~}c@{~}l@{~}}
+      \INST\Halt & \rightarrow & \INST{\Halt[\varepsilon]}\\
+      \langle P, u \rangle &\mapsto& \uncover<2>{Q}
+      \end{array}\right.
+      $ \uncover<2>{avec}\;
 
-    \vspace{1mm}
+      \vspace{4mm}
+      \uncover<2>{
+        \Fun{$Q(v)$}{
+          \Return $P(u)$
+        }
+      }
+      \vspace{4mm}
+
+      \OnA \Structureb<1>{$\varphi$ est calculable} \Justification{\Par* transformation syntaxique.}
+      \OnA \Structureb<1>{$\langle P,u\rangle \in \POS\Halt \Leftrightarrow \varphi(\langle P,u\rangle) \in \POS{\Halt[\varepsilon]}$}\;
+      \Donc $\varphi$ est une réduction par mappage de $\Halt$ vers \Halt[\varepsilon].\;
+      \Donc $\Halt[\varepsilon]$ est indécidable \Justification{\Car* $\Halt$ indécidable.}
+    \end{structuredargument}
+
     \begin{itemize}
-    \item $f$ est calculable
-      \begin{itemize}
-      \item \structure{Remarque.} $f : (('a \rightarrow \texttt{bool}) \times {'a}) \rightarrow {'b} \rightarrow \texttt{bool}$ est curryfiée
-      \end{itemize}
-    \item $P'$ termine sur $\varepsilon$ si, et seulement si, $P$ termine sur $u$
-      \begin{itemize}
-      \item Donc $\langle P,u \rangle \in \textsc{pos}(\textsc{Halt}) \Leftrightarrow f(\langle P,u \rangle) \in \textsc{pos}(\textsc{Halt-}\varepsilon)$
-      \end{itemize}
-    \item $f$ est une réduction de $\textsc{Halt}$ vers $\textsc{Halt-}\varepsilon$, et $\textsc{Halt}$ est indécidable
-      \begin{itemize}
-      \item Donc $\textsc{Halt-}\varepsilon$ est indécidable
-      \end{itemize}
+    \item<2> \structure{Remarque.} $\varphi : (('a \rightarrow \texttt{bool}) \times {'a}) \rightarrow {'b} \rightarrow \texttt{bool}$ est curryfiée
     \end{itemize}
   }
 
+  \ob<1>[y=-10mm]{
+    \alert{Comment construire $\varphi( \langle P, u \rangle )$ ?}
+  }
+
+  \on<2>[x=30mm, y=-5mm]{
+    \begin{tikzpicture}[2Darray, x=10mm, y=5mm, every cell/.style={draw=structure}, every header/.append style={rounded corners=3mm}]
+      \newcolumn[repeat=2]
+      \newcolumn[skip=1mm]
+      \arrayrow[cell=header north]{$P(u)$, \Halt, $Q(\varepsilon)$, \Halt[\varepsilon]}
+      \arrayrow{\True,    \cmark, \True,    \cmark}
+      \arrayrow{\False,   \cmark, \False,   \cmark}
+      \arrayrow{$\infty$, \xmark, $\infty$, \xmark}
+    \end{tikzpicture}
+  }
+
+  
 \end{frame}
 
 \endgroup

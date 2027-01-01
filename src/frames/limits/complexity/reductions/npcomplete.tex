@@ -3,21 +3,21 @@
 
 \begingroup
 
-\begin{frame}{Problèmes NP-difficiles et NP-complets}
+\begin{frame}{Problèmes \NP-difficiles et \NP-complets}
 
-  \onBlock[top=-4mm]{Définitions -- \textsc{np}-difficulté et \textsc{np}-complétude}{
-    Soit $A \in \textsc{lang}$ un problème de décision. On dit que : 
+  \onBlock[top=-4mm]{Définitions -- \NP-difficulté et \NP-complétude}{
+    Soit $A \in \LANG$ un problème de décision. On dit que : 
     \begin{itemize}
-    \item $A$ est \structure{\textsc{np}-difficile} si tout problème \textsc{np} se réduit polynomialement à $A$ : 
+    \item $A$ est \structure{\NP-difficile} si tout problème $\NP$ se réduit polynomialement à $A$ : 
 
       \vspace{-2mm}
-      $$\alert{\forall P \in \textsc{np},~ P \leq_p A}$$
+      $$\alert{\forall B \in \NP,~ B \leq_p A}$$
 
-    \item $A$ est \structure{\textsc{np}-complet} si $A \in \textsc{np}$ et $A$ est \structure{\textsc{np}-difficile}
+    \item $A$ est \structure{\NP-complet} si $A \in \NP$ et $A$ est \structure{\NP-difficile}
     \end{itemize}
-    Ainsi, le degré de Karp \textsc{np-complet} est le maximum de $\textsc{np}$ pour $\le_p$. 
+    Ainsi, le degré de Karp $\Complete\NP$ est le maximum de $\NP$ pour $\le_p$. 
     \begin{itemize}
-    \item \alert{$\textsc{p} = \textsc{np} \quad\Leftrightarrow\quad \exists A \in \textsc{p} \cap \textsc{np-complet}$}
+    \item \alert{$\ClassP = \NP \quad\Leftrightarrow\quad \exists A \in \ClassP \cap \Complete\NP$}
     \end{itemize}
   }
   
@@ -75,15 +75,15 @@
       \path[-latex] (D)      edge (F);
 
       \footnotesize
-      \node[alert, above]               at (R.center)  {$\textsc{p}$};
-      \node[alert, above]               at (1.5,2)     {$\textsc{np} \cap \textsc{co-np}$};
-      \node[structure]                  at (NP.center) {\textsc{np-complet}};
-      \node[example, align=center]      at (CP.center) {\textsc{co-np-}\\\textsc{complet}};
-      \node[structure]                  at (2,2.8)     {\textsc{np}};
-      \node[example]                    at (2,1.2)     {\textsc{co-np}};
-      \node[black!60, below]            at (8,3.75)    {\textsc{np-difficile}};
-      \node[black!60, above]            at (8,0.25)    {\textsc{co-np-difficile}};
-      \node[black!60]                   at ( 0.4,.5)   {si $\textsc{p} \neq \textsc{np} \neq \textsc{co-np}$};
+      \node[alert, above]               at (R.center)  {$\ClassP$};
+      \node[alert, above]               at (1.5,2)     {$\NP \cap \Co\NP$};
+      \node[structure]                  at (NP.center) {\Complete\NP};
+      \node[example, align=center]      at (CP.center) {\ClassStyle{co-np-}\\\ClassStyle{complet}};
+      \node[structure]                  at (2,2.8)     {\NP};
+      \node[example]                    at (2,1.2)     {\Co\NP};
+      \node[black!60, below]            at (8,3.75)    {\Hard\NP};
+      \node[black!60, above]            at (8,0.25)    {\Co{\Hard\NP}};
+      \node[black!60]                   at ( 0.4,.5)   {si $\ClassP \neq \NP \neq \Co\NP$};
       \scriptsize
       \node[black!60, rotate=90, left ] at (-1.0,2)    {symétrie par};
       \node[black!60, rotate=90, right] at (-1.0,2)    {complémentaire};

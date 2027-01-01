@@ -3,39 +3,42 @@
 
 \begingroup
 
-\SetKwFunction{Reconnait}{reconnait}
-
 \begin{frame}{Tout langage engendré est reconnaissable}\label{frame/ND_brute_force}
 
-  \onBlock[top=-5mm]{Lemme -- Engendré $\Rightarrow$ reconnu}{
+  \onBlock[top=-4mm]{Lemme -- Engendré $\Rightarrow$ reconnu}{
     Tout langage de type 0 est reconnaissable.
-  }
 
-  \onBlock[y=10mm]{Démonstration -- Force brute ascendante non-déterministe}{
-    Soit \alert{$G = \langle \Sigma, \Gamma, S, \rightarrow \rangle$} une grammaire non-restreinte. $\mathcal{L}(G)$ est reconnu par :
-    
-    \begin{algorithm}[H]\small
-      \Fun{$\Reconnait_{\mathcal{L}(G)}(u)$}{
-        \While{$u\neq S \land \exists \alert{\alpha \rightarrow \beta}, \exists \structure{x}, \structure{y} \in (\Sigma \cup \Gamma)^\star,~ u = \structure{x} \alert{\beta} \structure{y}$}{
-          $u \leftarrow \structure{x} \alert{\alpha} \structure{y}$;
-          \tcp*[l]{Choix non déterministe : règle $\alert{\alpha \rightarrow \beta}$ et position dans $u$}
+    \begin{structuredargument}
+      \Soitx{$L$ engendré par $G = \langle \Sigma, \Gamma, S, \rightarrow \rangle$}{tout langage de type $0$ est reconnaissable.}{
+        \OnA $L$ reconnu par : \;
+        \tcp{Force brute ascendante non-déterministe}
+        \Fun{$L.\Recognize(u)$}{
+          \While{$u \neq S$}{
+            \Relation{\langle \alpha, \beta \rangle}{\leftarrow}{\Choisir(\rightarrow)}\;
+            \Relation{\langle x, y\rangle}{\leftarrow}{\Choisir( \{\langle x,y \rangle \mid u = x \beta y\})}\;
+            \Relation{u}{\leftarrow}{x\alpha y}\;
+          }
+          \Return \True;
         }
-        \Return $u=S$\;
       }
-    \end{algorithm}
+    \end{structuredargument}
   }
   
-  \onExampleBlock[y=-10mm]{Exemple -- $\{a^n b^n c^n \mid n>0\}$}{}
-
-  \on[x=12mm, y=-13mm]{\example{
-      $\left\{\begin{array}{@{~}r@{~\rightarrow~}l@{~}}
+  \onExampleBlock[top=-4mm, right=.35\textwidth]{Exemple}{
+    $$
+    \begin{array}{@{}r@{~}c@{~}l@{}}
+      L & = & \left\{a^n b^n c^n \mid n>0\right\}\\[2mm]
+      G & = &
+      \left\{\begin{array}{@{~}r@{~\rightarrow~}l@{~}}
       S  & abc \mid aSBc\\
       cB & Bc  \\
       bB & bb  \\
-      \end{array}\right.$
-  }}
+      \end{array}\right.
+    \end{array}
+    $$
+  }
 
-  \on[bottom=0mm, x=40mm]{
+  \on[bottom, x=40mm]{
     \begin{tikzpicture}[x=6mm, y=8mm]
       \node (40) at (2,4) {\structureb<10->{\alertb<8-9>{$S$}}};
       \node (30) at (2,3) {\alertb<6-9>{$S$}};     \path[-latex, alert ob=<8-9>] (40) edge (30);
@@ -52,7 +55,7 @@
     \end{tikzpicture}
   }
 
-  \on[bottom=-1mm, x=-6mm]{
+  \on[bottom=-2mm, x=-6mm]{
     \begin{tikzpicture}[tape, x=6mm, y=6mm]
       \oldcell[structure ob=<10->]                 {}                                                                          \smheadfromb<10>{1}
       \oldcell[alert ob=<{8,9}>,structure ob=<10->]{\oneof[$a$]{\on<9->{$S$}}}                                  \smhead<1,9,11>\smheadfromb<8>{1}
@@ -65,7 +68,7 @@
     \end{tikzpicture}
   }
 
-  \on[bottom=5mm, x=-18mm]{
+  \on[bottom=3mm, x=-18mm]{
     \begin{tikzpicture}[turingMachine,x=16mm]
       \state[alert ob=<2-9>, structure ob=<10>, initial above] (0) at (0,0) {\faRandom};
       \state[structure ob=<11>                               ] (1) at (1,0) {\blank};

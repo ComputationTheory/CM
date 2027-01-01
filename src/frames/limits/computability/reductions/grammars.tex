@@ -3,15 +3,13 @@
 
 \begingroup
 
-\SetKwFunction{DecideG}{decide$_0$}
-\SetKwFunction{DecideU}{decide$_U$}
 \SetKwFunction{Reduction}{reduction}
 \SetKwFunction{Grammaire}{gram}
 
 \begin{frame}{Indécidabilité pour les grammaires de type 0}
 
-  \onBlock[top=-5mm]{Théorème -- \textsc{Universal}$_0$ est indécidable}{
-    \Probleme{Universal$_0$}{
+  \onBlock[top=-5mm]{Théorème -- \Univ[\Chomsky{0}] est indécidable}{
+    \Probleme{\Univ[\Chomsky{0}]}{
       Une grammaire non-restreinte \structure{$G = \langle \Sigma, \Gamma, S, \rightarrow \rangle$}
       et un mot \structure{$u \in \Sigma^\star$}
     }{
@@ -21,13 +19,12 @@
 
   \onBlock<2->[bottom=-2mm]{Démonstration}{
     \begin{structuredargument}
-      \SupposonsParContradiction{$\textsc{Universal}_0$ décidable}{$\textsc{Universal}_0$ est indécidable.}{
-        \Notons $\DecideG(G,u)$ une MTD qui décide $\textsc{Universal}_0$. \Posons :\;
+      \SupposonsParContradiction{$\Univ[\Chomsky{0}]$ décidable}{$\Univ[\Chomsky{0}]$ est indécidable.}{
         \Alert<3->{
           \begin{minipage}{.75\linewidth}
             \begin{algorithm}[H]
-              \Fun(\uncover<3->{\tcp*[f]{\alert{réduction de Turing}}}){$\DecideU(M, u)$}{
-                \Return $\DecideG( \Reduction(M,u) )$\;
+              \Fun(\uncover<3->{\tcp*[f]{\alert{réduction de Turing}}}){$\Univ.\Decide(M, u)$}{
+                \Return $\Univ[\Chomsky{0}].\Decide( \Reduction(M,u) )$\;
               }
             \end{algorithm}
         \end{minipage}}\;
@@ -40,9 +37,9 @@
               }
             \end{algorithm}
         \end{minipage}}\;
-        \OnA $\Reduction(M, u) \in \textsc{pos}(\textsc{Universal}_0) \Leftrightarrow \langle M, u\rangle \in \textsc{pos}(\textsc{Universal})$.\;
-        \Donc $\DecideU$ décide \textsc{Universal}.\;
-        \Contradiction : $\textsc{Universal}$ est indécidable.
+        \OnA $\Reduction(M, u) \in \POS{\Univ[\Chomsky{0}]} \Leftrightarrow \langle M, u\rangle \in \POS\Univ$.\;
+        \Donc $\Univ.\Decide$ décide \Univ.\;
+        \Contradiction : $\Univ$ est indécidable.
       }
     \end{structuredargument}
   }

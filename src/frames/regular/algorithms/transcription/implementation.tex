@@ -3,8 +3,6 @@
 
 \begingroup
 
-\SetKwFunction{Decider}{decider}
-\SetKwFunction{Afficher}{Ecrire}
 \SetKwData{Mot}{u}
 \SetKwData{Symbols}{symbols}
 \SetKwData{Final}{final\_state}
@@ -25,7 +23,7 @@
  
   \on[y=0mm]{\small
     \begin{algorithm}[H]
-      \Fun{\Decider($u \in \Sigma^\star$, $A$ : AFD) : booléen}{
+      \Fun{$\Decide(u \in \Sigma^\star, A \text{ : AFD}) \in \mathbb{B}$}{
         $q \leftarrow 0$\;
         \For{$i$ \From $1$ \To $|u|$}{$q \leftarrow A.\Transition[A.\Symbols[u[i]], q]$}
         \Return $A.\Final[q]$\;

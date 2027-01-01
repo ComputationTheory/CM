@@ -3,6 +3,12 @@
 
 \begingroup
 
+\SetKwClass{NTIME}{\alert{n}time}
+\SetKwClass{NSPACE}{\alert{n}space}
+\SetKwClass{NPSPACE}{\alert{n}pspace}
+\SetKwClass{NEXPTIME}{\alert{n}exptime}
+\SetKwClass{NEXPSPACE}{\alert{n}expspace}
+
 \begin{frame}{Complexité non-déterministe d'un problème}
 
   \onBlock[top=-4mm]{Classes de complexité \alert{non-déterministe} d'un problème}{
@@ -10,16 +16,16 @@
     Soit $f$ une suite de $\mathbb{N}$ dans $\mathbb{N}$.
     On définit les \structure{classes de complexité} :
     
-    \begin{description}[$\textsc{co-nspace}(f)$ :]
-    \item[$\textsc{\alert{n}time}(f)$ :] langages reconnaissables en temps $\mathcal{O}(f)$ \structure{par une MT\alert{N}D} :
-      $$\structure{\textsc{\alert{n}time}(f) \eqdef \left\{L \in \textsc{lang} \mid \exists M, L = \mathcal{L}(M) \land \alert{N}T_M \in \mathcal{O}(f) \right\}}$$
-    \item[$\textsc{\alert{n}space}(f)$ :] langages reconnaissables en espace $\mathcal{O}(f)$ \structure{par une MT\alert{N}D} :
-      $$\structure{\textsc{\alert{n}space}(f) \eqdef \left\{L \in \textsc{lang} \mid \exists M, L = \mathcal{L}(M) \land \alert{N}S_M \in \mathcal{O}(f) \right\}}$$
+    \begin{description}[$\NSPACE(f)$ :]
+    \item[$\NTIME(f)$ :] langages reconnaissables en temps $\mathcal{O}(f)$ \structure{par une MT\alert{N}D} :
+      $$\structure{\NTIME(f) \eqdef \left\{L \in \LANG \mid \exists M, L = \mathcal{L}(M) \land \alert{N}T_M \in \mathcal{O}(f) \right\}}$$
+    \item[$\NSPACE(f)$ :] langages reconnaissables en espace $\mathcal{O}(f)$ \structure{par une MT\alert{N}D} :
+      $$\structure{\NSPACE(f) \eqdef \left\{L \in \LANG \mid \exists M, L = \mathcal{L}(M) \land \alert{N}S_M \in \mathcal{O}(f) \right\}}$$
     \end{description}
   }
 
   \onBlock<2->[bottom=-1mm]{Classes importantes}{
-    \begin{description}[$\textsc{co-nspace}(f)$ :]
+    \begin{description}[$\NSPACE(f)(f)$ :]
     \item[Remarque :] classes stables pour les extensions du modèle de MTND
     \end{description}
 
@@ -36,34 +42,34 @@
       \moverow
       \cell {Complexité\\ temporelle};
       \cell {
-        $\displaystyle\alert{
-          \textsc{np}
+        $\displaystyle\structure{
+          \NP
           ~\eqdef~
-          \bigcup_{k\in \mathbb{N}} \textsc{ntime}\left(n^k\right)
+          \bigcup_{k\in \mathbb{N}} \NTIME\left(n^k\right)
         }$
       };
       \cell {
-        $\displaystyle\alert{
-          \textsc{nexptime}
+        $\displaystyle\structure{
+          \NEXPTIME
           ~\eqdef~
-          \bigcup_{k\in \mathbb{N}} \textsc{ntime}\left(2^{n^k}\right)
+          \bigcup_{k\in \mathbb{N}} \NTIME\left(2^{n^k}\right)
         }$
       };
 
       \moverow
       \cell {Complexité\\ spatiale};
       \cell {
-        $\displaystyle\alert{
-          \textsc{npspace}
+        $\displaystyle\structure{
+          \NPSPACE
           ~\eqdef~
-          \bigcup_{k\in \mathbb{N}} \textsc{nspace}\left(n^k\right)
+          \bigcup_{k\in \mathbb{N}} \NSPACE\left(n^k\right)
         }$
       };
       \cell {
-        $\displaystyle\alert{
-          \textsc{nexpspace}
+        $\displaystyle\structure{
+          \NEXPSPACE
           ~\eqdef~
-          \bigcup_{k\in \mathbb{N}} \textsc{nspace}\left(2^{n^k}\right)
+          \bigcup_{k\in \mathbb{N}} \NSPACE\left(2^{n^k}\right)
         }$
       };
     \end{tikzpicture}

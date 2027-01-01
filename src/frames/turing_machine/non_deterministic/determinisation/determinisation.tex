@@ -3,10 +3,8 @@
 
 \begingroup
 
-\SetKwFunction{Deterministe}{semi\_decide}
-\SetKwFunction{Enfile}{enfile}
-\SetKwFunction{Defile}{defile}
-\SetKw{Construisons}{Construisons}
+\SetKwFunction{Enfile}{enqueue}
+\SetKwFunction{Defile}{dequeue}
 
 \begin{frame}{Déterminisation d'une machine de Turing}
   
@@ -23,7 +21,7 @@
         \uncover<3->{
         \begin{minipage}{.7\textwidth}
           \begin{algorithm}[H]\small
-            \Fun{$\Deterministe(u \in \Sigma^\star) \in \mathbb{B}$}{
+            \Fun{$L.\SDecide(u \in \Sigma^\star) \in \mathbb{B}$}{
               \Variables{}{
                 $c$ : configuration;\\ 
                 $f$ : file de configurations;

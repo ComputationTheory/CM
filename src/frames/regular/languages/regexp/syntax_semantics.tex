@@ -19,8 +19,8 @@
 
     \begin{itemize}
     \item Les \structure{expressions rationnelles} sur $\Sigma$ sont des mots sur $\tilde{\Sigma}$
-    \item Le \structure{langage des expressions rationnelles} sur $\Sigma$ est noté \alert{$\textsc{regex}_\Sigma \subseteq \tilde{\Sigma}^\star$}%
-      \footnote{On donnera une définition plus précise de $\textsc{regex}_\Sigma$ dans la partie dédiée à l'analyse syntaxique.} 
+    \item Le \structure{langage des expressions rationnelles} sur $\Sigma$ est noté \alert{$\REGEX[\Sigma] \in \LANG[\tilde{\Sigma}]$}%
+      \footnote{On donnera une définition plus précise de $\REGEX[\Sigma]$ dans la partie dédiée à l'analyse syntaxique.} 
     \end{itemize}
   \end{block}
  
@@ -28,7 +28,7 @@
     \begin{itemize}
       \item\vspace{-1mm} Toute expression rationnelle \alert{$\mathit{reg}$} sur $\Sigma$ \alert{décrit} un langage \alert{$\mathcal{L}(\mathit{reg}) \subseteq \Sigma^\star$}
       \item $\mathcal{L}$ est appelée \structure{la fonction sémantique} des expressions rationnelles
-      \item $\alert{\mathcal{L} : \textsc{regex}_\Sigma \rightarrow \mathscr{P}(\Sigma^\star)}$ est définie récursivement :
+      \item $\alert{\mathcal{L} : \REGEX[\Sigma] \rightarrow \LANG[\Sigma]}$ est définie récursivement :
     \end{itemize}
     $$\structure{
       \begin{array}{r@{~=~}l@{\quad}r@{~=~}l@{\quad}r@{~=~}l}
@@ -46,7 +46,7 @@
   \begin{exampleblock}{Exemple}
   \begin{itemize}
     \item\vspace{-1mm} $\mathcal{L}(\example{a (a \mid b) b}) = \mathcal{L}(\example{a}) \alert{\cdot} \mathcal{L}(\example{a \mid b}) \alert{\cdot} \mathcal{L}(\example{b}) = \alert{\{a\} \cdot \{a, b\} \cdot \{b\}}  = \alert{\{aab, abb\}}$
-    \item $\example{a (a \mid b) b \in \textsc{regex}_\Sigma}$, mais $\alert{\{aab, abb\} \in \mathscr{P}(\Sigma^\star)}$
+    \item $\example{a (a \mid b) b \in \REGEX[\Sigma]}$, mais $\alert{\{aab, abb\} \in \LANG[\Sigma]}$
     \end{itemize}
   \end{exampleblock}
  

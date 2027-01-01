@@ -12,7 +12,7 @@
     \begin{itemize}
     \item On dit que \structure{$M$ semi-décide $L$} si \alert{$L = \mathcal{L}(M)$}
     \item On dit que \structure{$L$ est semi-décidable} s'il existe une MTD qui semi-décide $L$
-    \item On note \alert{\textsc{re}} la classe des langages semi-décidables
+    \item On note \alert{\RE} la classe des langages semi-décidables
     \end{itemize}
   }
 
@@ -20,7 +20,7 @@
 
   \on[left=.5\textwidth, y=-10mm]{
     \begin{algorithm}[H]\small
-      \Algo{$\Syracuse(n\in \mathbb{N}) \in \mathbb{B}$}{
+      \Fun{$\Syracuse(n\in \mathbb{N}) \in \mathbb{B}$}{
         \While{\,\Example<1,22-23>{$n\neq 1$}}{\vspace{.1mm}
           \Structure<1-5,18-21>{\lIf{$n \equiv 0 \pmod 2$}{$n\leftarrow \frac{n}{2}$;}}\vspace{.5mm}
           \Alert<1,6-16>{\lElse{$n\leftarrow \frac{3n+1}{2}$;}}

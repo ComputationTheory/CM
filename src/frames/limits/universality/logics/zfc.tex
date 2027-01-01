@@ -1,0 +1,49 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\newcommand\ZFC{\mathrm{ZFC}}
+
+\begin{frame}{Retour sur l'Entscheidungsproblem}
+
+  \on[text, top=-1mm]{
+    Soit $\ZFC = \langle \Phi, \Pi, \valid \rangle$ le système de preuves des mathématiques
+    usuelles\footnote{Disons, la logique du premier ordre munie des axiomes de Zermelo et Fraenkel et de l'axiome du choix}. 
+  }
+  
+  \onAlertBlock[top=3mm]{Proposition -- D'après Church et Turing (1936)}{
+    \begin{itemize}
+    \item \Ent[\ZFC] est indécidable
+    \end{itemize}
+    
+    \uncover<2->{
+      \begin{structuredargument}
+        \SupposonsParContradiction{\Ent[\ZFC] décidable}{\Ent[\ZFC] est indécidable.}{
+          L'algorithme suivant décide \Univ :\;
+          \vspace{1mm}
+          \Fun{$\Univ.\Decide(\alert{P}, \alert{u})$}{
+            \Return $\Ent[\ZFC].\Decide(\alert{``u \in \llbracket P \rrbracket"})$;
+          }
+          \vspace{1mm}
+          \Contradiction \Car* $\Univ$ est indécidable.
+        }
+      \end{structuredargument}
+    }
+  }
+  
+  \onAlertBlock<3->[bottom=5mm]{Définition -- Turing-expressivité}{
+    On dit qu'un système de preuves $S = \langle \Phi, \Pi, \valid \rangle$ est \alert{Turing-expressif} si :
+    \begin{itemize}
+    \item $\forall \langle P, u \rangle \in \INST\Univ, ``u \in \llbracket P \rrbracket" \in \Phi$
+    \item $P(u) \text{ retourne } \True \hspace{.9mm}\Rightarrow \exists \pi,~ \pi \valid ``\phantom{\lnot(} u \in \llbracket P \rrbracket\phantom{)}"$
+    \item $P(u) \text{ retourne } \False \Rightarrow \exists \pi,~ \pi \valid ``\lnot( u \in \llbracket P \rrbracket)"$
+    \end{itemize}
+  }
+  
+  \footnoteref{A. Church. \emph{An Unsolvable Problem of Elementary Number Theory}. AJM (1936)}
+
+\end{frame}
+
+\endgroup
+\endinput

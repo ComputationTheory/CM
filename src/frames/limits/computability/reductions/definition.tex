@@ -13,18 +13,18 @@
     Une \structure{réduction par mappage de $A$ vers $B$} est une fonction
     \alert{$f$} telle que
     \begin{itemize}
-    \item \alert{$f : \mathcal{I}(A) \rightarrow \mathcal{I}(B)$} ;
+    \item \alert{$f : \INST{A} \rightarrow \INST{B}$} ;
     \item $f$ est \alert{calculable} ;
-    \item $\forall u \in \mathcal{I}(A),\quad \alert{u\in \textsc{pos}(A) \Leftrightarrow f(u)\in \textsc{pos}(B)}$.
+    \item $\forall u \in \INST{A},\quad \alert{u\in \POS{A} \Leftrightarrow f(u)\in \POS{B}}$.
     \end{itemize}
   }
 
-  \onExampleBlock[anchor=north, y=8mm]{Exemple -- De \textsc{Universal} vers \textsc{Universal}$_0$}{
+  \onExampleBlock[anchor=north, y=8mm]{Exemple -- De \Univ\ vers \Univ[\Chomsky{0}]}{
 
     \vspace{-2mm}
     $$
     \Reduction : \left\{\begin{array}{rcl}
-    \mathcal{I}(\textsc{Universal}) & \rightarrow & \mathcal{I}(\textsc{Universal}_0)\\
+    \INST\Univ & \rightarrow & \INST{\Univ[\Chomsky{0}]}\\
     \langle M, u \rangle & \mapsto & \langle G, u \rangle \quad\text{avec } \mathcal{L}(G) = \mathcal{L}(M)
     \end{array}\right.
     $$
@@ -36,8 +36,8 @@
     il existe une réduction de Turing de $A$ vers $B$ :
 
     \begin{algorithm}[H]
-      \lFun{$\Decide_{A}(u \in \mathcal{I}(A))$}{
-        \Return $\Decide_B( f(u) )$
+      \lFun{$A.\Decide(u \in \INST{A})$}{
+        \Return $B.\Decide( f(u) )$
       }
     \end{algorithm}
     

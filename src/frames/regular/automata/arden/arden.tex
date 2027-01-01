@@ -6,7 +6,7 @@
 \begin{frame}{Lemme d'Arden}
 
   \onBlock[top]{Lemme -- Lemme d'Arden}{
-    Soient $\Sigma$ un alphabet, et $A, B \in \mathscr{P}(\Sigma^\star)$ deux langages.
+    Soient $\Sigma$ un alphabet, et $A, B \in \LANG[\Sigma]$ deux langages.
     \begin{itemize}
     \item \alert{$A^\star B$} est la \structure{plus petite solution} de l'équation \structure{$X = AX \mid B$}
     \item si \structure{$\varepsilon \notin A$}, alors \alert{$A^\star B$} est l'\alert{unique} solution de l'équation \structure{$X = AX \mid B$}
@@ -33,6 +33,7 @@
     \item {\small L'équation $X = AX \mid B$ est appelée \structure{équation rationnelle linéaire à droite}}
     \item {\small Pour l'équation $X = XA \mid B$ linéaire à gauche, mêmes résultats avec $B A^\star$}
     \item {\small Si \structure{$\varepsilon \in A$}, $\Sigma^\star$ est également solution des deux équations}
+    \item Démonstration dans les fiches de cours du livret de TD
     \end{itemize}
   }
 

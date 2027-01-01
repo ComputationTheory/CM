@@ -3,8 +3,6 @@
 
 \begingroup
 
-\SetKwFunction{Dick}{decide}
-
 \begin{frame}{Aller au-delà des automates finis}
 
   \onBlock[top=-5mm]{Automates finis généralisés}{
@@ -19,7 +17,7 @@
 
   \onExampleBlock[bottom=-2mm]{Exemple : le langage $\{a^n b^n \mid n>0\}$}{
     \begin{algorithm}[H]
-      \Fun{$\Dick(u : \text{mot}) : \text{booléen}$}{
+      \Fun{$\Decide(u \in \Sigma^\star) \in \mathbb{B}$}{
         $q\leftarrow 0$; $c \leftarrow 0$\;
         \For{$i$ \From $1$ \To $|u|$}{
           \uIf{$q = 0 \land u[i] = \text{`$a$'}$}{

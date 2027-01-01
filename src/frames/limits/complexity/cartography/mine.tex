@@ -3,14 +3,16 @@
 
 \begingroup
 
+\SetKwProblem{Minesweeper}{Minesweeper Consistency}
+
 \begin{frame}{Jeu du Démineur}
 
   \on[top=-2mm, text]{
-    \ProblemeR{Minesweeper-Consistency}{
+    \ProblemeR{\Minesweeper}{
       Un couple $\langle G, \ell \rangle$ :
       \begin{description}[xxx]
       \item[$G$] $\subset \mathbb{Z}^2$ : une grille finie 
-      \item[$\ell$] $\in G \rightharpoonup \{0, \ldots, 8\}$ : une fonction partielle
+      \item[$\ell$] $: G \rightharpoonup \{0, \ldots, 8\}$ : une fonction partielle
       \end{description}
     }{
       Un ensemble $M \subseteq G$ de positions de mines tel que :
@@ -22,7 +24,7 @@
   }  
 
   \onBlock[bottom=15mm]{Théorème (admis)}{
-    \textsc{Minesweeper-Consistency} est \textsc{np-}complet.
+    $\Minesweeper$ est \NP-complet.
   }
 
   \on[bottom=2mm, x=35mm]{

@@ -3,20 +3,155 @@
 
 \begingroup
 
-\SetKwFunction{Decide}{decide}
+\SetKwFunction{Diagonale}{diag}
+\SetKwFunction{Decide}{decide\_univ}
 \SetKwFunction{Enumerate}{enumerate}
 
-\begin{frame}{Théorème d'incomplétude (version algorithmique)}
+\begin{frame}{Théorème d'incomplétude de Gödel}
 
-  \structure{{\large Théorème.}}
-  Soit $\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle$ un encodage effectif.
-  
-    Il n'existe pas de système de preuve $\langle \Phi, \Pi, \valid \rangle$ à la fois : 
+  \onBlock[top=-4mm]{Théorème -- Gödel-Rosser (1931-1936)}{
+    Il n'existe pas de système de preuves à la fois
+    \alert{formel}, \alert{Peano-expressif}, \alert{cohérent} et \alert{complet}.
+  }
+
+  \onBlock<2->[y=25mm, anchor=north]{Démonstration}{
+    \begin{structuredargument}
+      \SupposonsParContradiction
+        {qu'un tel système de preuves existe}
+        {un tel système de preuves n'existe pas.}{
+
+        \OnA ce système est Turing-expressif
+        \Justification{\Par* arithmétisation des calculs.}
+        \Donc $\textsc{Entscheidungsproblem} \notin \textsc{r}$
+        \Justification{\Par* le théorème précédent.}
+        
+        \Notons \Enumerate un énumérateur de \textsc{Entscheidungsproblem}\;
+
+          
+        \Or l'algorithme suivant décide \textsc{Entscheidungsproblem} :\;
+
+        \SetKwProg{Fonction}{fonction}{ :}{}
+        \SetKwFor{Pour}{pour}{ :}{}
+        \SetKwIF{Si}{SinonSi}{Sinon}{si}{ :}{sinon si}{sinon}{}
+        \SetKw{Retourner}{retourner}
+
+        \Fonction{$\texttt{decide}(\varphi \in \Phi) \in \mathbb{B}$}{
+          \Pour{$\psi \in \textsc{Entscheidungsproblem}.\texttt{enumerate}()$}{
+            \lSi{$\psi = \varphi$}{\Retourner \KwSty{vrai}}
+            \lSinonSi{$\psi = \lnot\varphi$}{\Retourner \KwSty{faux}}
+          }
+        }
+
+        \OnA l'énumération est possible
+          \Justification{\Car* le système est formel.}
+        \OnA $\texttt{decide}$ termine
+          \Justification{\Par* complétude.}
+        \OnA $\texttt{decide}$ est correct
+          \Justification{\Par* cohérence.}
+
+        \Contradiction.\;
+      }
+    \end{structuredargument}
+  }
+
+\end{frame}
+
+\begin{frame}{Retour sur le théorème d'incomplétude de Gödel}
+
+  \on[text, top=-3mm]{
+    On dit d'un système de preuves $\langle \Phi, \Pi, \valid \rangle$ qu'il est : 
     \begin{description}[Turing expressif :]
     \item[Formel :] la vérification des preuves est mécanisable
       \begin{itemize}
       \item $\textsc{Entscheidungsproblem} \in \textsc{re}$
         \footnote{Ou, de manière équivalente, $\textsc{Vérification des preuves} \in \textsc{r}$}
+      \end{itemize}
+    \item[Turing expressif :] possibilité de raisonner sur les algorithmes
+      \begin{itemize}
+      \item $\forall \langle P, u \rangle \in \mathcal{I}(\textsc{Universal}), ``u \in \llbracket P \rrbracket" \in \Phi$
+      \item $P(u) \text{ retourne } \True \hspace{.9mm}\Rightarrow \exists \pi,~ \pi \valid ``\phantom{\lnot(} u \in \llbracket P \rrbracket\phantom{)}"$
+      \item $P(u) \text{ retourne } \False \Rightarrow \exists \pi,~ \pi \valid ``\lnot( u \in \llbracket P \rrbracket)"$
+      \end{itemize}
+    \item[Peano expressif :] possibilité de raisonner sur les entiers
+      \begin{itemize}
+      \item Démontrabilité des axiomes de Dedekind-Peano\footnote{$\exists \mathbb{N},\exists 0 \in \mathbb{N}, \exists s :\mathbb{N} \rightarrow {\mathbb{N}\setminus \{0\}} \text{ injective}, \forall P\subseteq \mathbb{N}, (0 \in P \land s(P) \subseteq P) \rightarrow P=\mathbb{N}$}
+      \end{itemize}
+    \item[Correct :] toute proposition démontrable est vraie
+      \begin{itemize}
+      \item $\exists \pi,~ \pi \valid ``\phantom{\lnot(} u \in \llbracket P \rrbracket\phantom{)}" \quad\Rightarrow\quad u \in \llbracket P \rrbracket$
+      \item $\exists \pi,~ \pi \valid ``         \lnot(  u \in \llbracket P \rrbracket         ) " \quad\Rightarrow\quad u \notin \llbracket P \rrbracket$
+      \end{itemize}
+    \item[Cohérent :] on ne peut pas montrer une proposition et son opposée
+      \begin{itemize}
+      \item $\forall \varphi\in \Phi,\quad(\nexists \pi, \pi \valid \varphi) \quad \lor\quad (\nexists \pi, \pi \valid \lnot\varphi)$
+      \end{itemize}
+    \item[Complet :] toute proposition peut être démontrée ou invalidée
+      \begin{itemize}
+      \item $\forall \varphi\in \Phi,\quad (\exists \pi, \pi \valid \varphi) \quad \lor\quad (\exists \pi, \pi \valid \lnot\varphi)$
+      \end{itemize}
+    \end{description}
+  }
+  
+\end{frame}
+
+\begin{frame}{Théorème d'incomplétude (version algorithmique)}
+
+  \on[text]{
+    \begin{structuredargument}
+      \SupposonsParContradiction{qu'un tel système de preuve existe}{il n'existe pas de tel système de preuve.}{
+        L'algorithme suivant décide \textsc{Universal} \Par* complétude et correction :\;
+
+        \vspace{-1mm}
+        \begin{minipage}{.95\linewidth}
+          \begin{algorithm}[H]
+            \Fun{$\Decide(P, u)$}{
+              \For{$\varphi \in \textsc{Entscheidungsproblem}.\Enumerate()$}{
+                \lIf{$\varphi = ``u \in \llbracket P \rrbracket"$}{
+                  \Return \True;
+                }
+                \lElseIf{$\varphi = ``\lnot (u \in \llbracket P \rrbracket)"$}{
+                  \Return \False;
+                }
+              }
+            }
+            \uncover<2>{
+              \Fun{$\Diagonale(u)$}{
+                \Return $\lnot \Decide(u, u)$;
+              }
+            }
+          \end{algorithm}
+        \end{minipage}\;
+
+        \vspace{-2mm}
+        \Contradiction \Car* \textsc{Universal} est indécidable.
+      }
+    \end{structuredargument}
+  }
+  
+\end{frame}
+
+
+
+
+
+
+
+
+
+
+\endgroup
+\endinput
+
+
+
+\begin{frame}{Théorème d'incomplétude (version algorithmique)}
+
+  \on[text, top=-3mm]{
+    Il n'existe pas de système de preuve $\langle \Phi, \Pi, \valid \rangle$ à la fois : 
+    \begin{description}[Turing expressif :]
+    \item[Formel :] la vérification des preuves est mécanisable
+      \begin{itemize}
+      \item $\textsc{Entscheidungsproblem} \in \textsc{re}$
       \end{itemize}
     \item[Turing expressif :] possibilité d'exprimer des questions sur les algorithmes
       \begin{itemize}
@@ -32,24 +167,33 @@
       \item $(\exists \pi, \pi \valid ``u \in \llbracket P \rrbracket") \quad \lor\quad (\exists \pi, \pi \valid ``\lnot(u \in \llbracket P \rrbracket)")$
       \end{itemize}
     \end{description}
+  }
 
-    \pause
-    \vspace{3mm}
-    \structure{{\large Démonstration.}} Sinon (par l'absurde), on pourrait décider \structure{$\textsc{Universal}_{\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle}$} :
-    \begin{algorithm}[H]
-      \Fun{$\Decide_{\textsc{Universal}}(P \in \mathcal{L}, u \in \Omega^\star) \in \mathbb{B}$}{
-        \For{$\varphi \in \textsc{Entscheidungsproblem}.\Enumerate$}{
-          \lIf{$\varphi = ``u \in \llbracket P \rrbracket"$}{
-            \Return \True;
-          }
-          \lElseIf{$\varphi = ``\lnot (u \in \llbracket P \rrbracket)"$}{
-            \Return \False;
-          }
-        }
+  \on<2->[text, bottom=-2mm]{
+    \begin{structuredargument}
+      \SupposonsParContradiction{qu'un tel système de preuve existe}{il n'existe pas de tel système de preuve.}{
+        L'algorithme suivant décide \textsc{Universal} \Par* complétude et correction :\;
+
+        \vspace{-1mm}
+        \begin{minipage}{.95\linewidth}
+          \begin{algorithm}[H]
+            \Fun{$\Decide(P, u)$}{
+              \For{$\varphi \in \textsc{Entscheidungsproblem}.\Enumerate()$}{
+                \lIf{$\varphi = ``u \in \llbracket P \rrbracket"$}{
+                  \Return \True;
+                }
+                \lElseIf{$\varphi = ``\lnot (u \in \llbracket P \rrbracket)"$}{
+                  \Return \False;
+                }
+              }
+            }
+          \end{algorithm}
+        \end{minipage}\;
+
+        \vspace{-2mm}
+        \Contradiction \Car* \textsc{Universal} est indécidable.
       }
-    \end{algorithm}
-    
+    \end{structuredargument}
+  }
+  
 \end{frame}
-
-\endgroup
-\endinput

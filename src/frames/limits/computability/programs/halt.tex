@@ -3,14 +3,12 @@
 
 \begingroup
 
-\SetKwFunction{SemiDecide}{semi-decide}
+\SetKwProblem{Halt}{Halt}
 
 \begin{frame}{Problème de l'arrêt}
 
-  \on[text, top=-2mm]{
-    Soit $\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle$ un encodage effectif.
-
-    \Probleme{$\textsc{Halt}_{\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle}$}{~
+  \on[text, top=-4mm]{
+    \Probleme{\Halt}{~
       \begin{itemize}
       \item un \structure{programme} $P \in \mathcal{L}$
       \item un \structure{mot} $u$
@@ -19,57 +17,62 @@
       Est-ce que l'exécution de $P$ sur $u$ termine ? 
     }
   }
-  
-  \onBlock{Théorème -- $\textsc{Halt}_{\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle}$ est indécidable}{
-    On veut le montrer par réduction depuis $\textsc{Universal}_{\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle}$. 
+
+  \ob<1>[y=-10mm]{
+    \begin{tikzpicture}[2Darray, x=15mm, y=5mm, every cell/.style={draw=structure}, every header/.append style={rounded corners=3mm}]
+      \arrayrow[cell=header north]{$P(u)$, \Univ, \Halt}
+      \arrayrow{\True,    \cmark, \cmark}
+      \arrayrow{\False,   \xmark, \cmark}
+      \arrayrow{$\infty$, \xmark, \xmark}
+    \end{tikzpicture}
   }
 
-  \ob<1>[text, y=-25mm]{
+  \ob<1>[width=.7\textwidth, y=-30mm]{
     \myquote{Martin Davis, Computability and Unsolvability, 1958}{
-      Le problème de décision pour la propriété\\ \og \structure{s'arrêter} \fg \\ est récursivement insoluble.
+      Le problème de décision pour la propriété \og \structure{s'arrêter} \fg est récursivement insoluble.
     }
   }
   
-  \ob[text, y=-25mm]<2>{
-    On cherche une fonction $f$ calculable telle que :
-    \begin{description}
-    \item[Entrée :] $\langle P\phantom{'}, u\phantom{'} \rangle   \in \mathcal{I}\left(\textsc{Universal}\right)$
-    \item[Sortie :] $\langle P', u' \rangle \in \mathcal{I}\left(\textsc{Halt}\right)$
-    \item[Préservation :] $\langle P', u' \rangle \in \textsc{pos}\left(\textsc{Halt}\right)
-    \Leftrightarrow \langle P, u \rangle \in \textsc{pos}\left(\textsc{Universal}\right)$
-    \end{description}
+  \onBlock[text, bottom=-2mm]<2->{Théorème -- $\Halt$ est indécidable}{
+    \begin{structuredargument}
+      \Posons $
+      \varphi : \left\{\begin{array}{rcl}
+      \INST\Univ & \rightarrow & \INST\Halt\\
+      \langle P, u \rangle &\mapsto& \uncover<3>{\langle Q, u \rangle}
+      \end{array}\right.
+      $ \uncover<3>{avec}\;
 
-    \vspace{3mm}
-    Comment construire $\langle P', u' \rangle$ en fonction de $\langle P, u \rangle$ ?
-  }
-  
-  \on[text, y=-24mm]<3>{
-    On pose 
-    $
-    f : \left\{\begin{array}{rcl}
-    \mathcal{I}\left(\textsc{Universal}\right) & \rightarrow & \mathcal{I}\left(\textsc{Halt}\right)\\
-    \langle P, u \rangle &\mapsto& \langle P', u \rangle
-    \end{array}\right.
-    $
-
-    \vspace{2mm}
-    \begin{algorithm}[H]
-      \Fun{$P'(u) : \mathbb{B}$}{
-        \If{$\lnot P(u)$\footnote{Techniquement, $\SemiDecide_{\textsc{Universal}}(P,u)$.}}{
-          \lWhile{$\True$}{;}
+      \vspace{2mm}
+      \uncover<3>{
+        \Fun{$Q(u) \in \mathbb{B}$}{
+          \If{$\lnot P(u)$}{
+            \lWhile{$\True$}{;}
+          }
+          \Return $\True$\;
         }
-        \Return $\True$\;
       }
-    \end{algorithm}
+      \vspace{2mm}
+
+      \OnA \Structureb<2>{$\varphi$ est calculable} \Justification{\Par* transformation syntaxique.}
+      \OnA \Structureb<2>{$\langle P,u\rangle \in \POS\Univ \Leftrightarrow \varphi( \langle P,u\rangle) \in \POS\Halt$}\;
+      \Donc $\varphi$ est une réduction par mappage de $\Univ$ vers \Halt.\;
+      \Donc $\Halt$ est indécidable \Justification{\Car* $\Univ$ indécidable.}
+    \end{structuredargument}
   }
 
-  \on[right=.65\textwidth, y=-28mm]<3>{
-    \begin{itemize}
-    \item Si $P(u) = \True$, alors $P'(u) = \True$
-    \item Si $P(u) = \False$, alors $P'(u)$ boucle
-    \item Si $P(u)$ boucle, alors $P'(u)$ boucle
-    \item $f$ est calculable (transformation syntaxique)
-    \end{itemize}
+  \ob<2>[y=-15mm]{
+    \alert{Comment construire $\varphi( \langle P, u \rangle )$ ?}
+  }
+
+  \on<3>[x=30mm, y=-15mm]{
+    \begin{tikzpicture}[2Darray, x=10mm, y=5mm, every cell/.style={draw=structure}, every header/.append style={rounded corners=3mm}]
+      \newcolumn[repeat=2]
+      \newcolumn[skip=1mm]
+      \arrayrow[cell=header north]{$P(u)$, \Univ, $Q(u)$, \Halt}
+      \arrayrow{\True,    \cmark, \True,    \cmark}
+      \arrayrow{\False,   \xmark, $\infty$, \xmark}
+      \arrayrow{$\infty$, \xmark, $\infty$, \xmark}
+    \end{tikzpicture}
   }
 
 \end{frame}

@@ -3,10 +3,12 @@
 
 \begingroup
 
+\SetKwProblem{ShortestSuperstring}{Shortest Superstring}
+
 \begin{frame}{Séquençage du génome}
 
   \on[text, top=-4mm]{
-    \ProblemeR{ShortestSuperstring}{
+    \ProblemeR{\ShortestSuperstring}{
       Un couple $\langle S, \ell \rangle \in \mathscr{P}(\Sigma^\star) \times \mathbb{N}$ tel que :
       \begin{description}[xxx]
       \item[$S$ :] un ensemble fini de mots $\{s_1, ..., s_k\}$ 
@@ -22,7 +24,7 @@
   }
   
   \onBlock[y=-5mm]{Théorème (admis)}{
-    \textsc{ShortestSuperstring} est \textsc{np}-complet.
+    $\ShortestSuperstring$ est \NP-complet.
   }
 
   \onExampleBlock[y=-10mm, anchor=north]{Exemple : $S = \{ \textsc{tagcg}, \textsc{gcgat}, \textsc{acagt}, \textsc{agtag} \}, \ell = 11$}{

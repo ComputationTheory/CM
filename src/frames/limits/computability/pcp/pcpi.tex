@@ -3,6 +3,8 @@
 
 \begingroup
 
+\SetKwProblem{PCPI}{pcpi}
+
 \begin{frame}{Problème de Correspondance de Post Initialisé}
 
   \on[text, top=-2mm]{
@@ -10,7 +12,7 @@
   }
 
   \on[text, top]{
-    \ProblemeR{pcpi}{
+    \ProblemeR{\PCPI}{
       Un couple $\langle D, d_0 \rangle \in \mathscr{P}\left(\Sigma^+ \times \Sigma^+\right) \times \left(\Sigma^+ \times \Sigma^+\right)$ :
       \begin{itemize}
       \item \vspace{-1mm} Un ensemble fini $D$ de \structure{sortes de dominos} de la forme \VDomino{$\alpha$}{$\beta$}
@@ -32,14 +34,14 @@
       \VDomino{a}{ab}, 
       \VDomino{baba}{a}, 
       \VDomino{bb}{ba}
-      \right\}, \VDomino{bb}{ba} \,\right\rangle \uncover<2->{\quad\alert{\in\textsc{neg}(\textsc{pcpi})}}$
+      \right\}, \VDomino{bb}{ba} \,\right\rangle \uncover<2->{\quad\alert{\in \NEG\PCPI}}$
     \item $\left\langle\, \left\{
       \VDomino{a}{ab}, 
       \VDomino{baba}{a}, 
       \VDomino{bb}{ba}
       \right\}, \VDomino{a}{ab} \,\right\rangle
       \uncover<3->{
-        \quad\example{\in\textsc{pos}(\textsc{pcpi})}
+        \quad\example{\in \POS\PCPI}
         \quad \text{solution : }
         \VDomino{a}{ab}\, 
         \VDomino{bb}{ba}\,

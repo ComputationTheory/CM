@@ -3,12 +3,13 @@
 
 \begingroup
 
+\SetKwProblem{GOL}{Game of Life}
 \symbolstyle[draw=alert!40, fill=alert!15]{A}{}
 
 \begin{frame}{Jeu de la vie de Conway}
 
   \on[text, top=-4mm]{
-    \Probleme{game of life}{
+    \Probleme{\GOL}{
       Un ensemble fini de \structure{cellules vivantes} de $\mathbb{Z}^2$
     }{
       Existera-t-il toujours \structure{au moins une cellule vivante} ?
@@ -23,7 +24,7 @@
   }
   
   \onBlock[y=6mm, anchor=north]{Théorème (admis)}{
-    \textsc{game of life} est indécidable.
+    $\GOL$ est indécidable.
   }
 
   \onExampleBlock[y=-7mm, anchor=north]{Exemple}{

@@ -8,16 +8,16 @@
   \onBlock[top=-3mm]{Classes de complexité d'un problème}{
     Soit $f$ une suite de $\mathbb{N}$ dans $\mathbb{N}$. 
     On définit les \structure{classes de complexité} : 
-    \begin{description}[$\textsc{dspace}(f)$ :]
-    \item[$\textsc{dtime}(f)$ :] les problèmes décidables en temps $\mathcal{O}(f)$ \structure{par une MTD} :
+    \begin{description}[$\DSPACE(f)$ :]
+    \item[$\DTIME(f)$ :] les problèmes décidables en temps $\mathcal{O}(f)$ \structure{par une MTD} :
       
       \vspace{-2mm}
-      $$\alert{\textsc{dtime}(f) \eqdef \{\structure{\alert{L} \in \textsc{lang} \mid \exists M, L = \mathcal{L}(M) \land \alert{T_M \in \mathcal{O}(f)}} \}}$$
+      $$\alert{\DTIME(f) \eqdef \{\structure{\alert{L} \in \LANG \mid \exists M, L = \mathcal{L}(M) \land \alert{T_M \in \mathcal{O}(f)}} \}}$$
 
-    \item[$\textsc{dspace}(f)$ :] les problèmes décidables en espace $\mathcal{O}(f)$ \structure{par une MTD} :
+    \item[$\DSPACE(f)$ :] les problèmes décidables en espace $\mathcal{O}(f)$ \structure{par une MTD} :
 
       \vspace{-2mm}
-      $$\alert{\textsc{dspace}(f) \eqdef \{\structure{\alert{L} \in \textsc{lang} \mid \exists M, L = \mathcal{L}(M) \land \alert{S_M \in \mathcal{O}(f)}} \}}$$
+      $$\alert{\DSPACE(f) \eqdef \{\structure{\alert{L} \in \LANG \mid \exists M, L = \mathcal{L}(M) \land \alert{S_M \in \mathcal{O}(f)}} \}}$$
     \end{description}
   }
 
@@ -33,25 +33,25 @@
       
       \moverow
       \cell {Complexité\\ temporelle};
-      \cell {$\alert{\displaystyle \textsc{p}        \eqdef \bigcup_{k\in \mathbb{N}} \textsc{dtime}\left(n^k\right)}$};
-      \cell {$\alert{\displaystyle \textsc{exptime}  \eqdef \bigcup_{k\in \mathbb{N}} \textsc{dtime}\left(2^{n^k}\right)}$};
+      \cell {$\alert{\displaystyle \ClassP   \eqdef \bigcup_{k\in \mathbb{N}} \DTIME\left(n^k\right)}$};
+      \cell {$\alert{\displaystyle \EXPTIME  \eqdef \bigcup_{k\in \mathbb{N}} \DTIME\left(2^{n^k}\right)}$};
 
       \moverow
       \cell {Complexité\\ spatiale};
-      \cell {$\alert{\displaystyle \textsc{pspace}   \eqdef \bigcup_{k\in \mathbb{N}} \textsc{dspace}\left(n^k\right)}$};
-      \cell {$\alert{\displaystyle \textsc{expspace} \eqdef \bigcup_{k\in \mathbb{N}} \textsc{dspace}\left(2^{n^k}\right)}$};
+      \cell {$\alert{\displaystyle \PSPACE   \eqdef \bigcup_{k\in \mathbb{N}} \DSPACE\left(n^k\right)}$};
+      \cell {$\alert{\displaystyle \EXPSPACE \eqdef \bigcup_{k\in \mathbb{N}} \DSPACE\left(2^{n^k}\right)}$};
     \end{tikzpicture}
     
    \vspace{-2mm}
-   $$ \textsc{dtime}\left(\log(n)\right)
+   $$ \DTIME\left(\log(n)\right)
    \subsetneq
-   \alert{\textsc{p}}
+   \alert{\ClassP}
    \subsetneq
-   \textsc{dtime}\left(n^{\log(n)}\right)
+   \DTIME\left(n^{\log(n)}\right)
    \subsetneq
-   \alert{\textsc{exptime}}
+   \alert{\EXPTIME}
    \subsetneq
-   \textsc{dtime}\left(n!\right) $$
+   \DTIME\left(n!\right) $$
   }
   
 \end{frame}

@@ -4,6 +4,7 @@
 \begingroup
 
 \SetKwFunction{IsPrime}{is\_prime}
+\SetKwProblem{Primes}{Primes}
 
 \begin{frame}{Exemple : test de primalité}
 
@@ -17,7 +18,7 @@
   
   \onBlock[left=.6\textwidth]{Un problème non-trivial}{
     \begin{itemize}
-    \item La complexité doit être exprimée en fonction du nombre de chiffres de :
+    \item La complexité doit être exprimée en fonction du nombre de chiffres :
 
       \vspace{-2mm}
       $$n \quad=\quad |(N)_b| \quad\in\quad \Theta(\log_b(N))$$
@@ -32,6 +33,7 @@
   \on[right=.42\textwidth, y=-2mm]{
     \begin{algorithm}[H]
       \Fun{$\IsPrime\left(N\in \mathbb{N}\right)$}{
+        \If{$N<2$}{\Return \False;}
         \For{$k$ \From $2$ \To $\sqrt{N}$}{
           \If{$N \equiv 0 \pmod k$}{\Return \False;}
         }
@@ -42,8 +44,8 @@
 
   \onBlock[bottom=3mm]{Algorithme d'Agrawal, Kayal et Saxena (2004)}{
     \begin{itemize}
-    \item Décide \textsc{Prime} en $\mathcal{O}(n^{12})$ 
-    \item Donc $\textsc{Prime} \in \textsc{p}$ 
+    \item Décide $\Primes$ en $\mathcal{O}(n^{12})$ 
+    \item Donc $\Primes \in \ClassP$ 
     \end{itemize}
   }
 

@@ -4,15 +4,17 @@
 \begingroup
 
 \SetKwFunction{searchPerfect}{search\_perfect}
+\SetKwProblem{Conformance}{Conformance}
 
 \begin{frame}{Conformité d'un programme à sa spécification}
 
-  \on[text, top=-2mm]{
-    Soit $\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle$ un encodage effectif, et soit $S \in \textsc{re}$ une spécification.
+  \on[text, top]{
+    Soit $S \in \RE$ une spécification.
     \begin{itemize}
-    \item On veut vérifier que le langage semi-décidé par un programme est $S$
+    \item\vspace{1mm} On veut vérifier que le langage semi-décidé par un programme est $S$
     \end{itemize}
-    \Probleme{IsConform$_S$}{
+    \vspace{2mm}
+    \Probleme{$\Conformance[S]$}{
       Un \structure{programme} $P \in \mathcal{L}$
     }{
       Est-ce que $\llbracket P \rrbracket = S$ ?

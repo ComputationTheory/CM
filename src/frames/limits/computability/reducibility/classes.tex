@@ -5,18 +5,18 @@
 
 \begin{frame}{Structure des problèmes indécidables}
   
-  \onBlock[bottom=5mm]{Quelques résultats\footnotemark[2]}{
+  \onBlock[bottom=5mm]{Quelques résultats\footnote{Dans le cadre des réductions de Turing}}{
     \structure{Théorème de Kleene et Post (1954)}
     \begin{itemize}
       \item Les degrés de calculabilité forment un semi-treillis supérieur
     \end{itemize}
     \structure{Théorème de Friedberg et Muchnik (1956)}
     \begin{itemize}
-      \item Il existe des degrés incomparables dans \textsc{re}
+      \item Il existe des degrés incomparables dans \RE
     \end{itemize}
-    \structure{Théorème de densité de Sacks (1966)}
+    \structure{Théorème de densité de Sacks (1964)}
     \begin{itemize}
-      \item La hiérarchie des degrés de \textsc{re} est infinie et dense
+      \item La hiérarchie des degrés de \RE\ est infinie et dense
     \end{itemize}
   }
 
@@ -76,13 +76,13 @@
       \path[-latex] (D)      edge (F);
 
       \footnotesize
-      \node[alert, above]               at ([xshift=5mm]R.center) {$\textsc{r} = \textsc{re} \cap \textsc{co-re}$ \footnotemark[1]};
-      \node[structure]                  at (RE.center)            {\textsc{re-complet}};
-      \node[example, align=center]      at (CR.center)            {\textsc{co-re-}\\\textsc{complet}};
-      \node[structure]                  at (2,2.8)                {\textsc{re}};
-      \node[example]                    at (2,1.2)                {\textsc{co-re}};
-      \node[black!60, below]            at (8,3.75)               {\textsc{re-difficile}};
-      \node[black!60, above]            at (8,0.25)               {\textsc{co-re-difficile}};
+      \node[alert, above]               at ([xshift=5mm]R.center) {$\ClassR = \RE \cap \Co\RE$};
+      \node[structure]                  at (RE.center)            {\Complete\RE};
+      \node[example, align=center]      at (CR.center)            {\ClassStyle{co-re-}\\\ClassStyle{complet}};
+      \node[structure]                  at (2,2.8)                {\RE};
+      \node[example]                    at (2,1.2)                {\Co\RE};
+      \node[black!60, below]            at (8,3.75)               {\Hard\RE};
+      \node[black!60, above]            at (8,0.25)               {\Co{\Hard\RE}};
 
       \scriptsize
       \draw[black!60, densely dotted]      (-1.2,2) -- (9.5,2);
@@ -100,8 +100,7 @@
     \end{tikzpicture}
   }    
 
-  \footnotetext[1]{Problèmes décidables non triviaux : $\emptyset$ et $\Sigma^\star$ sont des classes plus faibles}
-  \footnotetext[2]{Dans le cadre des réductions de Turing, une généralisation des réductions par mappage}
+  %Le théorème de densité de Sacks date de 1964. G. E. Sacks, The recursively enumerable degrees are dense, Annals of Mathematics, 80, 300–312 (1964).
   
 \end{frame}
 

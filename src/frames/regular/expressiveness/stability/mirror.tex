@@ -14,7 +14,7 @@
   }
   
   \onAlertBlock[y=11mm]{Théorème -- Stabilité par miroir}{
-    Les langages rationnels sont stables par miroir : $\alert{\forall L \in \textsc{rat}_\Sigma, L^{\textsc{r}} \in \textsc{rat}_\Sigma}.$
+    Les langages rationnels sont stables par miroir : $\alert{\forall L \in \RAT[\Sigma], L^{\textsc{r}} \in \RAT[\Sigma]}.$
   }
 
   \on[left=.5\textwidth, y=1mm, anchor=north]{
@@ -22,14 +22,14 @@
  
     \vspace{3mm}
     $m \eqdef \left\{\begin{array}{rcl}
-    \textsc{reg}_\Sigma & \rightarrow & \textsc{reg}_\Sigma\\
+    \REGEX[\Sigma] & \rightarrow & \REGEX[\Sigma]\\
     a & \mapsto & a\\
     u \mid v & \mapsto & m(u) \mid m(v)\\
     u \cdot v & \mapsto & m(v) \cdot m(u)\\
     u^\star & \mapsto & m(u)^\star\\
     \end{array}\right.$
  
-    $\forall u \in \textsc{reg}_\Sigma, \mathcal{L}(m(u)) = (\mathcal{L}(u))^{\textsc{r}}$
+    $\forall u \in \REGEX[\Sigma], \mathcal{L}(m(u)) = (\mathcal{L}(u))^{\textsc{r}}$
     
     \vspace{3mm}\example{Exemple :}\\ $m(ab^\star \mid ba^\star) = b^\star a \mid a^\star b$
   }

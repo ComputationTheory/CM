@@ -3,9 +3,12 @@
 
 \begingroup
 
+\SetKwProblem{Ambig}{Ambiguity}
+\newcommand\Ambiguity{\Ambig[\Chomsky{2}]}
+
 \begin{frame}{Ambiguïté des grammaires algébriques}
   
-  \ProblemeR{Ambiguity}{
+  \ProblemeR{\Ambiguity}{
     Une grammaire algébrique $G$
   }{
     Un mot $w$ avec deux arbres de dérivation
@@ -14,8 +17,8 @@
   \begin{exampleblock}{Exemples -- les grammaires suivantes sont-elles ambiguës ?}
 
     \begin{itemize}
-    \item $G_1 = \langle \{a, +\}, \{A\}, A, \left\{\example{A \rightarrow A + a \mid a}\right\} \rangle \uncover<2->{\alert{\quad\in \textsc{neg}(\textsc{Ambiguity})}}$
-    \item $G_2 = \langle \{a, +\}, \{A\}, A, \left\{\example{A \rightarrow A + A \mid a}\right\} \rangle \uncover<2->{\example{\quad\in \textsc{pos}(\textsc{Ambiguity})}} $
+    \item $G_1 = \langle \{a, +\}, \{A\}, A, \left\{\example{A \rightarrow A + a \mid a}\right\} \rangle \uncover<2->{\alert{\quad\in \NEG\Ambiguity}}$
+    \item $G_2 = \langle \{a, +\}, \{A\}, A, \left\{\example{A \rightarrow A + A \mid a}\right\} \rangle \uncover<2->{\example{\quad\in \POS\Ambiguity}} $
     \end{itemize}
 
     \vspace{4mm}

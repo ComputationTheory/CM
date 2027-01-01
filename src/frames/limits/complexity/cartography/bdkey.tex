@@ -3,10 +3,12 @@
 
 \begingroup
 
+\SetKwProblem{Key}{Minimum Cardinality Key}
+
 \begin{frame}{Normalisation d'une base de données}
 
   \on[top=-4mm, text]{
-    \ProblemeR{MinimalKey}{
+    \ProblemeR{Key}{
       Un triplet $\langle R, DF, k \rangle$, formé de :
       \begin{itemize}
       \item Un schéma relationnel $R(A_1, \ldots, A_m)$
@@ -22,7 +24,7 @@
   }
   
   \onBlock[y=4mm, anchor=north]{Théorème (admis)}{
-    \textsc{MinimalKey} est \textsc{np}-complet.
+    $\Key$ est \NP-complet.
   }
 
   \onExampleBlock[bottom=2mm]{Exemple}{
@@ -40,7 +42,7 @@
     \end{itemize}    
   }
   
-  \footnoteref{Garey, Johnson. \emph{Computers and Intractability: A Guide to the Theory of NP-Completeness}. Freeman (1979)}
+  \footnoteref{C. L. Lucchesi, S. L. Osborn. \emph{Candidate Keys for Relations}. JCSS (1978)}
   
 \end{frame}
 

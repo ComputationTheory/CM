@@ -3,11 +3,13 @@
 
 \begingroup
 
+\SetKwProblem{SmallestGrammar}{Smallest Grammar}
+
 \begin{frame}{Compression par grammaires}
 
   \on[top=-3mm, text]{
-    \ProblemeR{SmallestGrammar}{
-      Un couple $\langle w, k \rangle \in \Sigma^\star \times k$, tel que :
+    \ProblemeR{\SmallestGrammar}{
+      Un couple $\langle w, k \rangle \in \Sigma^\star \times \mathbb{N}$, tel que :
       \begin{description}[xxx]
       \item[$w$ :] un mot à compresser
       \item[$k$ :] une borne sur la taille de l'encodage
@@ -22,7 +24,7 @@
   }
 
   \onBlock[y=-1mm, anchor=north]{Théorème (admis)}{
-    \textsc{SmallestGrammar} est \textsc{np}-complet.
+    \SmallestGrammar\ est \NP-complet.
   }
 
   \onExampleBlock[bottom=4mm]{Exemple pour $w = \texttt{ababababab}$}{

@@ -14,13 +14,13 @@
   \on[left=.6\textwidth, y=20mm] {
     \begin{algorithm}[H]
       \Fun{$\SubsetSum(\T \in \mathbb{N}, \E \in \mathbb{N}[])$}{
-        $\somme \leftarrow 0$;\\
+        $\somme \leftarrow 0$\;
         \For{$x \in \E$}{
-          \If{choix nondéterministe}{
-            $\somme \leftarrow \somme + x$;
+          \lIf{$\Choisir(\mathbb{B})$}{
+            $\somme \leftarrow \somme + x$
           }
         }
-        \Return $\somme = \T$;
+        \Return $\somme = \T$
       }
     \end{algorithm}
   }

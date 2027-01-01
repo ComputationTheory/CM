@@ -4,36 +4,35 @@
 \begingroup
 
 \SetKwFunction{Diagonale}{diag}
-\SetKwFunction{Decide}{decide\_univ}
+%\SetKwFunction{Decide}{decide\_univ}
 
 \begin{frame}{L'argument par diagonalisation de Turing}
 
-  \onBlock[text,top=-2mm]{Théorème -- $\textsc{Universal}$ est indécidable.}{
+  \onBlock[text,top]{Théorème -- $\Univ$ est indécidable.}{
     \begin{structuredargument}
-      \SupposonsParContradiction{$\textsc{Universal}$ décidable}{$\textsc{Universal}$ est indécidable}{
-        \Notons \Decide un algorithme qui décide $\textsc{Universal}$.\;
+      \SupposonsParContradiction{$\Univ$ décidable}{$\Univ$ est indécidable}{
         \uncover<2->{
           \Posons \Diagonale le programme suivant.\;
           \begin{minipage}{.75\linewidth}
             \begin{algorithm}[H]
               \Fun{$\Diagonale(u)$}{
-                \Return $\lnot \Decide(u, u)$;
+                \Return $\lnot \Univ.\Decide(u, u)$;
               }
             \end{algorithm}
           \end{minipage}\;
         }
         \uncover<3->{
           \OnA
-          \Relation{\Decide(\Diagonale, \Diagonale)}{\Leftrightarrow}{\langle \Diagonale,\Diagonale\rangle\in\textsc{Universal}}\;
-          \Relation{                        }{\Leftrightarrow}{\lnot\Decide(\Diagonale, \Diagonale)}\;
+          \Relation{\Univ.\Decide(\Diagonale, \Diagonale)}{\Leftrightarrow}{\langle \Diagonale,\Diagonale\rangle\in \POS\Univ}\;
+          \Relation{                        }{\Leftrightarrow}{\lnot\Univ.\Decide(\Diagonale, \Diagonale)}\;
           \Contradiction.\;
         }
       }
     \end{structuredargument}
   }
 
-  \ob<2>[y=-0mm, x=-20mm]{
-    A-t-on $\alert{\langle \Diagonale, \Diagonale\rangle \in \textsc{Universal}}$ ?
+  \ob<2>[y=2mm, x=-20mm]{
+    \alert{Que retourne $\Diagonale(\Diagonale)$ ?}
   }
   
   \onBlock<3->[bottom]{Remarque : c'est encore le paradoxe du barbier}{
@@ -43,7 +42,7 @@
     \end{itemize}
     $$\alert{\nexists \Diagonale \in \mathcal{L}, \forall u \in \mathcal{L},\quad u\in \llbracket \Diagonale \rrbracket \Leftrightarrow u \notin \llbracket u \rrbracket}$$
     \begin{itemize}
-    \item \vspace{-4mm} or, \structure{\Diagonale} existe si \structure{\Decide} existe
+    \item \vspace{-4mm} or, \structure{\Diagonale} existe si \structure{\Univ.\Decide} existe
     \end{itemize}
   }
 

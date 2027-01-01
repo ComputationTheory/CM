@@ -1,0 +1,53 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\SetKwClass{LINSPACE}{linspace}
+
+\begin{frame}{Retour aux grammaires contextuelles}
+
+  \on[text,top=-4mm]{
+    \Probleme{$\Univ[\Chomsky{1}]$}{
+      Une grammaire contextuelle \structure{$G$} et un mot \structure{$u$}
+    }{
+      Est-ce que \structure{$u \in \mathcal{L}(G)$} ?
+    }
+  }
+
+  \onBlock[bottom=-3mm]{Théorème -- $\Univ[\Chomsky{1}]$ est \PSPACE-complet}{
+    \begin{structuredargument}
+      \Soitx{$L \in \PSPACE$}{\Relation{$\Univ[\Chomsky{1}]$}{\in}{\Hard\PSPACE.}}{
+        \Notons $M$ une MTD qui décide $L$ en espace $\mathcal{O}\left(n^k\right)$ pour $k\in \mathbb{N}$.\;
+        \uncover<2->{
+          \Posons \Relation[a]{L'}{\leftarrow}{\left\{ \left\langle u, 1^{|u|^k} \right\rangle ~\middle|~ u \in L \right\}.}
+          \Justification{\tcp*[h]{Construction par \emph{padding}}}
+          \OnA \Relation[a]{L'}{\in}{\LINSPACE}
+          \Justification{\Par* simulation de $M$.}
+          \Donc \Relation[a]{L'}{\in}{\CS}
+          \Justification{\Par* Kuroda.}
+          \Notons $G$ une grammaire contextuelle engendrant $L'$.\;
+        }
+        \uncover<3->{
+          \OnA la réduction polynomiale : \Justification{\Par* $G$ et $k$ fixés.}
+
+          \vspace{-2mm}
+          $$ f : \left\{\begin{array}{rcl}
+          \INST{L} &\rightarrow& \INST{\Univ[\Chomsky{1}]}\\
+          u &\mapsto& \left\langle G, \left\langle u, 1^{|u|^k} \right\rangle \right\rangle
+          \end{array}\right.$$
+        }
+
+        \vspace{-3mm}
+        \Donc $L \le_p \Univ[\Chomsky{1}]$.
+      }
+      \OnA  \Relation{\Univ[\Chomsky{1}]}{\in}{\PSPACE}
+      \Justification{\Par* Kuroda et Savitch.}
+      \Donc \Relation{\Univ[\Chomsky{1}]}{\in}{\Complete\PSPACE.}
+    \end{structuredargument}
+  }
+  
+\end{frame}
+
+\endgroup
+\endinput

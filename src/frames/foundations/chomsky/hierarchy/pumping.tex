@@ -10,7 +10,7 @@
 
   \on[y=18mm, left=.5\textwidth]{
     $\begin{array}{l}
-      \forall \Sigma, \forall L\in \textsc{rat}_{\Sigma}, \exists N\in \mathbb{N},\\
+      \forall \Sigma, \forall L\in \RAT[\Sigma], \exists N\in \mathbb{N},\\
       \quad\forall u\in L,|u| \ge N \Rightarrow \exists \structure{x}, \structure{y}, \structure{z}\in \Sigma^\star,\\
       \begin{array}{@{\qquad}r@{~}l@{}}
         &u = \structure{x} \structure{y} \structure{z} \\
@@ -23,7 +23,7 @@
   
   \on[y=18mm, right=.5\textwidth]{
     $\begin{array}{l}
-      \forall \Sigma, \forall L\in \textsc{alg}_{\Sigma}, \exists N\in \mathbb{N},\\
+      \forall \Sigma, \forall L\in \ALG[\Sigma], \exists N\in \mathbb{N},\\
       \quad\forall u\in L,|u| \ge N \Rightarrow \exists \alert{v}, \alert{w}, \structure{x}, \structure{y}, \structure{z}\in \Sigma^\star\\
       \begin{array}{@{\qquad}r@{~}l@{}}
         &u = \alert{v} \alert{w} \structure{x} \structure{y} \structure{z} \\
@@ -94,13 +94,13 @@
 
   \onExampleBlock[bottom=7mm, left=.5\textwidth]{Illustration}{\small
     \begin{itemize}
-    \item Montrer que $\{a^n b^n \mid n\in \mathbb{N}\} \notin \textsc{rat}$.
+    \item Montrer que $\{a^n b^n \mid n\in \mathbb{N}\} \notin \RAT$.
     \end{itemize}
   }
   
   \onExampleBlock[bottom=7mm, right=.5\textwidth]{Illustration}{\small
     \begin{itemize}
-    \item Montrer que $\{a^n b^n c^n \mid n\in \mathbb{N}\} \notin \textsc{alg}$.
+    \item Montrer que $\{a^n b^n c^n \mid n\in \mathbb{N}\} \notin \ALG$.
     \end{itemize}
   }
 

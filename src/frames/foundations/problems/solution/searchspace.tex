@@ -9,49 +9,49 @@
     \begin{itemize}
     \item Un \structure{espace de recherche} est un triplet \alert{$\mathcal{E} = \langle I, C, \valid \rangle$}, où :
       \begin{description}[xxx]
-      \item[\alert{$I$}] $\in\textsc{lang}$ est le langage des \structure{instances}.
-      \item[\alert{$C$}] $\in\textsc{lang}$ est le langage des \structure{certificats}.
+      \item[\alert{$I$}] $\in\LANG$ est le langage des \structure{instances}.
+      \item[\alert{$C$}] $\in\LANG$ est le langage des \structure{certificats}.
       \item[\alert{$\valid$}] $\subseteq C\times I$ est la \structure{relation de validité}.
       \end{description}
     \item Une \structure{solution} est un \structure{certificat valide} pour une instance.
     \item À $\mathcal{E}$ sont associés deux \structure{problèmes de décision} :
-      \begin{description}[$\textsc{verify}_{\mathcal{E}}$ :]
-      \item[$\textsc{find}_{\mathcal{E}}$ :] les instances admettant une solution
+      \begin{description}[{\Verify[\mathcal{E}]} :]
+      \item[{\Find[\mathcal{E}]} :] les instances admettant une solution
         \vspace{-2mm}
-        $$\alert{\textsc{find}_{\mathcal{E}} \eqdef \{ i \in I \mid \exists c \in C, c \valid i\}}$$
-      \item[$\textsc{verify}_{\mathcal{E}}$ :] \vspace{-2mm} les couples instance-solution valides
+        $$\alert{\Find[\mathcal{E}] \eqdef \{ i \in I \mid \exists c \in C, c \valid i\}}$$
+      \item[{\Verify[\mathcal{E}]} :] \vspace{-2mm} les couples instance-solution valides
         \vspace{-2mm}
-        $$\alert{\textsc{verify}_{\mathcal{E}} \eqdef \{ \langle i,c \rangle \in I \times C \mid c \valid i \}}$$
+        $$\alert{\Verify[\mathcal{E}] \eqdef \{ \langle i,c \rangle \in I \times C \mid c \valid i \}}$$
       \end{description}
     \end{itemize}
   }
-
+ 
   \onBlock[y=-20mm]{Présentation informelle des problèmes}{}
   
   \onAlertBlock[bottom, left=.32\textwidth]{}{
-    \ProblemeR{$\textsc{find}_{\mathcal{E}}$}{
+    \ProblemeR{$\Find[\mathcal{E}]$}{
       $i \in I$
     }{
       $c \in C, c \valid i$
     }
   }
-
+ 
   \onExampleBlock[bottom, width=.34\textwidth]{}{
-    \Probleme{$\textsc{find}_{\mathcal{E}}$}{
+    \Probleme{$\Find[\mathcal{E}]$}{
       $i \in I$
     }{
       $\exists c \in C, c \valid i$ ?
     }
   }
-
+ 
   \onExampleBlock[bottom, right=.32\textwidth]{}{
-    \Probleme{$\textsc{verify}_{\mathcal{E}}$}{
+    \Probleme{$\Verify[\mathcal{E}]$}{
       $\langle i, c \rangle \in I \times C$
     }{
       $c \valid i$ ?
     }
   }
-  
+ 
 \end{frame}
 
 \endgroup

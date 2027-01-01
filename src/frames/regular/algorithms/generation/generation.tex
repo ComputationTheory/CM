@@ -11,13 +11,13 @@
   \onBlock[top, left=80mm]{Théorème}{
     Tout langage rationnel
     est reconnaissable par un automate fini non-déterministe
-    $$ \alert{\textsc{rat}_\Sigma \subseteq  \textsc{rec}_\Sigma} $$
+    $$ \alert{\RAT[\Sigma] \subseteq \REC[\Sigma]} $$
   }
     
   \onBlock[bottom=7mm]{Démonstration}{
     Algorithme de Thompson\footnote{Prix Turing 1983 avec Dennis Ritchie pour le développement d'Unix}
     \begin{description}
-    \item [Entrée :] expression rationnelle \structure{$\Motif \in \textsc{rat}_\Sigma$}
+    \item [Entrée :] expression rationnelle \structure{$\Motif \in \REGEX[\Sigma]$}
     \item [Sortie :] automate fini non-déterministe \structure{$\Thompson(\Motif)$} tel que
       $$\alert{\mathcal{L}(\Motif)} = \mathcal{L}(\Thompson(\Motif))$$
       \vspace{-5mm}

@@ -3,69 +3,70 @@
 
 \begingroup
 
-\begin{frame}{Complexité de PCPI borné}
+\SetKwProblem{BPCPI}{bpcpi}
+\SetKwProblem{PCPI}{pcpi}
 
-  \vspace{-4mm}
-  
-  \begin{block}{Théorème -- Complexité de \textsc{bpcpi}}
-    Le problème \textsc{bpcpi} est \textsc{np}-complet
+\begin{frame}{Complexité de \BPCPI}
 
-    \vspace{2mm}
-    \structure{$\textsc{bpcpi} \in \textsc{np}$.} Voir TD
+  \onBlock{Théorème -- $\BPCPI$ est \NP-complet}{
+    \begin{structuredargument}
 
-    \vspace{1mm}
-    \structure{$\textsc{bpcpi} \in \textsc{np-difficile}$.} On montre $\textsc{NPUniversal} \leq_p \textsc{bpcpi}$ par la réduction $\varphi$ :
-
-    {\footnotesize
-    $$\begin{array}{@{}r@{~~}r@{~~}l@{}}
-      \varphi &:& \left\{\begin{array}{rcl}
-      \mathcal{I}(\textsc{NPUniversal}) &\rightarrow& \mathcal{I}(\textsc{bpcpi}) \vspace{.5mm}\\
-      \left\langle \langle \Sigma, \Gamma, \blank, Q, q_0, F, \rightarrow \rangle
-      \footnote[frame]{Sans perte de généralité, on suppose que la machine efface son ruban et revient à sa position initiale}, u, k\right\rangle
-      &\mapsto&
-      \left\langle D, d_0, b \right\rangle
+      \tcp{Réduction adaptée de $\Univ \leq_m \PCPI$ (page~\ref{limits/computability/pcp/universal_to_pcpi})}
+      
+      \vspace{1mm}
+      \Posons
+      \Relation{\varphi}{\leftarrow}{}$\left\{
+      \begin{array}{rcl}
+        \INST\NPUniv &\rightarrow& \INST\BPCPI \vspace{.5mm}\\
+        \left\langle \langle \Sigma, \Gamma, \blank, Q, q_0, F, \rightarrow \rangle
+        \footnote[frame]{Sans perte de généralité, on suppose que la machine efface son ruban et revient à sa position initiale}, u, k\right\rangle
+        &\mapsto&
+        \left\langle D, d_0, b \right\rangle
       \end{array}
-      \right. \text{, avec}
-      %
-      \vspace{4mm}\\&&\text{\example{// Réduction adaptée de $\textsc{Universal} \leq_m \textsc{pcpi}$ (page~\ref{limits/computability/pcp/universal_to_pcpi})}}
-      \vspace{1mm}\\
-      %
-      D&=&
-      \left\{\,
-      \VDomino[2cm]{\langle\phantom{\blank^k, q_0, u \blank^k \rangle \leadsto\langle}}{\langle\blank^k, q_0, u\blank^k \rangle \leadsto\langle}, 
-      \VDomino[2]{\rangle\leadsto\langle \blank^k, f, \blank^{|u|+k}\rangle}{\phantom{\rangle\leadsto\langle \blank^k, f, \blank^{|u|+k}}\rangle}
-      \,\right\}
-      \cup
-      \left\{\,
-      \VDomino[.7]{\rangle\leadsto\langle}{\rangle\leadsto\langle} ~\middle|~ f\in F
-      \,\right\}
-      \cup
-      \left\{\,
-      \VDomino[.7]{z}{z} ~\middle|~ z\in \Gamma
-      \,\right\}
-      %
-      \vspace{1mm}\\&\cup &
-      %
-      \left\{\,
-      \VDomino[1.2]{z\phantom{y},q, x}{zy ,r,\phantom{x}} ~\middle|~ q\xrightarrow{\smTMtransR{x}{y}} r  \land z\in \Gamma
-      \,\right\}
-      \cup
-      \left\{\,
-      \VDomino[1.2]{z ,q, \phantom{z}\,x}{\phantom{z},r, z\, y} ~\middle|~ q\xrightarrow{\smTMtransL{x}{y}} r \land z\in \Gamma
-      \,\right\}
-      %
-      \vspace{2mm}\\
-      d_0 &=& \VDomino[2cm]{\langle\phantom{\blank^k, q_0, u \blank^k \rangle \leadsto\langle}}{\langle\blank^k, q_0, u\blank^k \rangle \leadsto\langle}
-      \text{\example{\quad// Ruban de taille fixe $2k + |u|$}}
-      \vspace{2mm}\\
-      b &=& 2k^2 + (k-1) (|u|-3)
-      \text{\example{\quad// $\mathcal{O}(k^2)$ : $\mathcal{O}(k)$ configurations $\times~\mathcal{O}(k+|u|)$ cases}}
-    \end{array}$$
-    }
+      \right.$ avec :\;
 
-    \structure{Remarque.} $\varphi$ est bien polynomiale : $|D| \in \mathcal{O}(|M|)$, et $\forall d\in D, |d| \in \mathcal{O}(|u| + k)$,
+      \vspace{2mm}
+      \Relation{D}{\leftarrow}{}{\footnotesize$
+        \left\{\,
+        \VDomino[18mm]{\langle\phantom{\blank^k, q_0, u \blank^k \rangle \leadsto\langle}}{\langle\blank^k, q_0, u\blank^k \rangle \leadsto\langle}, 
+        \VDomino[7mm]{\rangle\leadsto\langle}{\rangle\leadsto\langle}
+        \,\right\}\cup\left\{\,
+        \VDomino[18mm]{\rangle\leadsto\langle \blank^k, f, \blank^{|u|+k}\rangle}{\phantom{\rangle\leadsto\langle \blank^k, f, \blank^{|u|+k}}\rangle} ~\middle|~ f\in F
+        \,\right\}\cup\left\{\,
+        \VDomino[5mm]{z}{z} ~\middle|~ z\in \Gamma
+        \,\right\}
+        $}\;
+      \Relation{}{}{}{\footnotesize$
+        \cup\left\{\,
+        \VDomino[10mm]{z\phantom{y},q, x}{zy ,r,\phantom{x}} ~\middle|~ q\xrightarrow{\smTMtransR{x}{y}} r  \land z\in \Gamma
+        \,\right\}\cup\left\{\,
+        \VDomino[10mm]{z ,q, \phantom{z}\,x}{\phantom{z},r, z\, y} ~\middle|~ q\xrightarrow{\smTMtransL{x}{y}} r \land z\in \Gamma
+        \,\right\}
+        $},\;
+      
+      \vspace{2mm}
+      \Relation{d_0}{\leftarrow}{}{\footnotesize$
+        \VDomino[18mm]{\langle\phantom{\blank^k, q_0, u \blank^k \rangle \leadsto\langle}}{\langle\blank^k, q_0, u\blank^k \rangle \leadsto\langle}
+        $}, \Justification{\tcp*[h]{Ruban de taille fixe $2k + |u|$}}
 
-  \end{block}
+      \vspace{2mm}
+      \Relation{b}{\leftarrow}{}$k(2k + |u|) + 1$.
+      \Justification{\tcp*[h]{$\mathcal{O}(k)$ configurations $\times~\mathcal{O}(k+|u|)$ cases}}
+
+      \vspace{1mm}
+      \OnA $\varphi$ polynomiale \Justification{\Par* $|D| \in \mathcal{O}\left(|M|^2\right)$, et $\forall d\in D, |d| \in \mathcal{O}(|u| + k)$.}
+      \OnA $\forall x \in \INST\NPUniv,
+      x \in \POS\NPUniv
+      \Leftrightarrow
+      \varphi(x) \in \POS\BPCPI
+      $.\;
+
+      \Donc $\NPUniv \le_p \BPCPI$.\;
+      \Donc \Relation{\BPCPI}{\in}{}$\Hard\NP$     \Justification{\Car* $\NPUniv \in \Hard\NP$.}
+      \OnA  \Relation{\BPCPI}{\in}{}$\NP$.         \Justification{\tcp*[h]{Voir TD}}
+      \Donc \Relation{\BPCPI}{\in}{}$\Complete\NP$.
+    \end{structuredargument}
+  }
   
 \end{frame}
 

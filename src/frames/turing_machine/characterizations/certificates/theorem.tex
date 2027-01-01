@@ -5,7 +5,7 @@
 
 \begin{frame}{Caractérisation des langages reconnaissables}
 
-  \onBlock[top=-3mm]{Théorème -- Caractérisation par vérificateurs}{
+  \onBlock[top=-5mm]{Théorème -- Caractérisation par vérificateurs}{
     Soient $L$ un langage et $f : \mathbb{N} \rightarrow \mathbb{N}$.
 
     \vspace{.5mm}
@@ -19,22 +19,27 @@
 
     \item\vspace{2mm} Il existe une \structure{MTD $M$} et un \structure{espace de recherche $\mathcal{E}$} tels que :
       \begin{itemize}
-      \item $L = \textsc{find}_{\mathcal{E}}$
-      \item $M$ \alert{décide $\textsc{verify}_{\mathcal{E}}$}
+      \item $L = \Find[\mathcal{E}]$
+      \item $M$ \alert{décide $\Verify[\mathcal{E}]$}
       \item Tout $u \in L$ admet une solution $c$ telle que $\alert{T_M(u,c) \in \mathcal{O}\left(f \left(|u| \right)\right)}$
       \end{itemize}
     \end{enumerate}
   }
 
-  \onAlertBlock[bottom=-2mm]{Remarques}{
+  \onAlertBlock[bottom=5mm]{Remarques}{
     \begin{itemize}
-    \item Une MTD qui décide $\textsc{verify}_{\mathcal{E}}$ est appelée un \alert{vérificateur} de $\textsc{find}_{\mathcal{E}}$.
+    \item Une MTD qui décide $\Verify[\mathcal{E}]$ est appelée un \alert{vérificateur} de $\Find[\mathcal{E}]$.
     \item Dans (2), on peut imposer $|c| \in \mathcal{O}\left(f \left(|u| \right)\right)$
-    \item La classe des langages \structure{reconnaissables} par MTND est 
-      $$\alert{\left\{ \textsc{find}_{\mathcal{E}} \mid \textsc{verify}_{\mathcal{E}} \in \textsc{r} \right\}}$$
+    \item La classe des langages \structure{reconnaissables} par MTND est
+
+      \vspace{-3mm}
+      $$\alert{\left\{\Find[\mathcal{E}] \mid \Verify[\mathcal{E}] \in \ClassR \right\}}$$
     \end{itemize}
   }
-  
+
+  \footnoteref{S. C. Kleene. \emph{Recursive Predicates and Quantifiers}. Transactions of the American Mathematical Society (1943)}
+  \footnoteref{R. Karp. \emph{Reducibility Among Combinatorial Problems}. Complexity of Computer Computations (1972)}
+
 \end{frame}
 
 \endgroup

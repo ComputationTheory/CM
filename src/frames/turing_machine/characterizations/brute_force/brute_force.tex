@@ -3,7 +3,7 @@
 
 \begingroup
 
-\SetKwFunction{Forcebrute}{force\_brute}
+\SetKwFunction{Forcebrute}{brute\_force}
 \SetKwData{Old}{old}
 \SetKwData{New}{etape}
 \SetKwData{Vu}{explore}
@@ -12,7 +12,7 @@
 
   \on[top=-2mm]{
     \begin{algorithm}[H]
-      \Fun{$\Forcebrute(G = \langle \Sigma, \Gamma, S, R \rangle \text{: grammaire}, u \in \Sigma^\star) \in \mathbb{B}$}{
+      \Fun{$\Forcebrute(G = \langle \Sigma, \Gamma, S, R \rangle, u)$}{
         \Alertb<1>{$\New \leftarrow \{u\}$};
         $\Vu \leftarrow \New$;\\
         \While{$\Alertb<5>{\New \neq \emptyset} \land \Alertb<4-5>{S\notin \New}$}{

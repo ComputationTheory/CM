@@ -24,12 +24,12 @@
 
     \item Un \structure{langage} sur $\Sigma$ est un ensemble de mots $L \subseteq \Sigma^\star$
       \begin{itemize}
-      \item L'\structure{ensemble des langages} sur $\Sigma$ est noté \alert{$\textsc{lang}_\Sigma \eqdef \mathscr{P}\left(\Sigma^\star\right)$}
-      \item La \structure{classe des langages} est notée \alert{$\textsc{lang} \eqdef \bigcup_{\Sigma \in \Omega_f} \textsc{lang}_\Sigma$}
+      \item L'\structure{ensemble des langages} sur $\Sigma$ est noté \alert{$\LANG[\Sigma] \eqdef \mathscr{P}\left(\Sigma^\star\right)$}
+      \item La \structure{classe des langages} est notée \alert{$\LANG \eqdef \bigcup_{\Sigma \in \Omega_f} \LANG[\Sigma]$}
       \end{itemize}
 
-    \item Pour un langage $L\in \textsc{lang}$, on définit son alphabet \structure{$\Sigma(L)$} comme l'ensemble des symboles qu'il utilise :
-      $\alert{\Sigma(L) \eqdef \bigcap \{\Sigma \in \Omega_f \mid L\subseteq \Sigma^\star\}}$
+    \item Pour un langage $L\in \LANG$, on définit son alphabet \structure{$\ALPHABET{L}$} comme l'ensemble des symboles qu'il utilise :
+      $\alert{\ALPHABET{L} \eqdef \bigcap \{\Sigma \in \Omega_f \mid L\subseteq \Sigma^\star\}}$
     \end{itemize}
   \end{block}
 

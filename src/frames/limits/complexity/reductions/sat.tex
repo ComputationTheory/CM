@@ -7,7 +7,7 @@
 
   \on[text, top=-3mm]{
     \begin{itemize}
-    \item Soit $\mathcal{V} = \{x_1, x_2, \dots\}$ un ensemble de symboles appelés \structure{variables}.
+    \item Soit $\mathcal{X} = \{x_1, x_2, \dots\}$ un ensemble de symboles appelés \structure{variables}.
     \item L'ensemble $\mathit{FNC}$ des \structure{formules en forme normale conjonctive} \\est défini par la grammaire :
 
       $$
@@ -18,13 +18,13 @@
       \end{array}\right.
       $$
       
-    \item<2-> Une \structure{valuation} est une fonction \structure{$\nu : \mathcal{V} \rightarrow \mathbb{B}$}
+    \item<2-> Une \structure{valuation} est une fonction \structure{$\nu : \mathcal{X} \rightarrow \mathbb{B}$}
     \item<2-> Une valuation $\nu$ est étendue en \structure{$\hat{\nu} : \mathit{FNC} \rightarrow \mathbb{B}$} par les règles usuelles
     \end{itemize}
   }
 
   \on<3->[text, y=-13mm]{
-    \ProblemeR{sat}{
+    \ProblemeR{\SAT}{
       Une formule $\varphi \in \mathit{FNC}$
     }{
       Une valuation $\nu$ telle que $\hat{\nu}(\varphi)$ est vraie
@@ -36,7 +36,7 @@
     \item<2-> $\nu_1 = [x_1 \mapsto \False, x_2 \mapsto \True, x_3 \mapsto \False]$
       ~~ $\hat{\nu_1}(\varphi) = \False$
     \item<2-> $\nu_2 = [x_1 \mapsto \True, x_2 \mapsto \True, x_3 \mapsto \True]$
-      ~~~ $\hat{\nu_2}(\varphi) = \True$\uncover<3->{, donc \example{$\varphi \in \textsc{pos}(\textsc{sat})$}}
+      ~~~ $\hat{\nu_2}(\varphi) = \True$\uncover<3->{, donc \example{$\varphi \in \POS\SAT$}}
     \end{itemize}
   }
   

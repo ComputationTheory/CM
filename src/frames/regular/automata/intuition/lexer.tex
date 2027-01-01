@@ -3,7 +3,6 @@
 
 \begingroup
 
-\SetKwFunction{Decide}{decider}
 \SetKwData{Mot}{u}
 \SetKwData{VuA}{vuA}
 \SetKwData{VuB}{vuB}
@@ -12,7 +11,7 @@
   
   \on[text,y=1.5]{
     \begin{algorithm}[H]
-      \Fun{\Decide(\Mot : mot) : booléen}{
+      \Fun{$\Decide(\Mot) \in \mathbb{B}$}{
         $\Alertb<2>{\alert<2->\VuA}   \leftarrow \Alertb<3>{\False}$,
         $\Exampleb<2>{\example<2->\VuB} \leftarrow \Alertb<3>{\False}$\;
         \For{$i$ \From $1$ \To $|\Mot|$}{

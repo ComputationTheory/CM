@@ -5,16 +5,7 @@
 
 \begin{frame}{Vers une axiomatisation nécessairement incomplète}
  
-  \onBlock[right=.75\textwidth, top=-1mm]{Théorème d'incomplétude de Gödel (1931)}{
-    Il n'existe pas de système de preuve :
-    \begin{itemize}
-    \item formel (\textsc{Vérification des preuves} est décidable)
-    \item capable de formaliser l'arithmétique élémentaire
-    \item à la fois complet et cohérent
-    \end{itemize}
-  }
- 
-  \onBlock<2->[bottom=2mm]{Vers une théorie des ensembles cohérente (1908)}{
+  \onBlock[right=.8\textwidth,top=-3mm]{Vers une théorie des ensembles cohérente (1908)}{
     \begin{itemize}
     \item Schéma de compréhension restreint
       $\structure{\{x \alert{\in E} \mid P(x) \}}$
@@ -22,28 +13,42 @@
       \begin{itemize}
       \item Complétée par Fraenkel, Skolem, Von Neumann...
       \end{itemize}
-    \item Cohérence indémontrable dans ZFC elle-même
+    \item Si ZFC est cohérente, elle ne peut le démontrer
     \end{itemize}
     \vspace{2mm}
+  }
+  \on[text, y=4mm]{
     \myquote{David Hilbert}{
       Personne ne doit pouvoir nous chasser du paradis que Cantor nous a créé.
     }
   }
-  
-  \onImage[x=-.4\textwidth,top]{%
-    height=25mm,
-    title={Kurt Gödel},
-    licenselogo={\ccPublicDomain},
-    license*={Domaine public (Vienne, 1925. \href{https://commons.wikimedia.org/wiki/File:Young_Kurt_G\%C3\%B6del_as_a_student_in_1925.jpg}{Wikimedia})},
-    img={Godel.jpg}
+  \onBlock<2->[left=.75\textwidth, y=-12mm]{Théorème d'incomplétude de Gödel (1931)}{
+    Il n'existe pas de système de preuve :
+    \begin{itemize}
+    \item formel (\Verify[S] est décidable)
+    \item capable de formaliser l'arithmétique élémentaire
+    \item à la fois complet et cohérent
+    \end{itemize}
   }
- 
-  \onImage<2->[x=.42\textwidth,bottom=15mm]{%
-    height=25mm,
+
+  \onExampleBlock<2->[bottom=5mm]{Hypothèse du Continu (Gödel 1938, Cohen 1963)}{
+    Si ZFC est cohérente, la proposition $\example{\nexists E, |\mathbb{N}| < |E| < |\mathbb{R}|}$ y est indécidable.
+  }
+  
+  \onImage[x=-.42\textwidth,top]{%
+    height=20mm,
     title={Ernst Zermelo},
     licenselogo={\ccPublicDomain},
     license*={Domaine public (Italie, vers 1900. \href{https://commons.wikimedia.org/wiki/File:Ernst_Zermelo_1900s.jpg}{Wikimedia})},
     img={Zermelo.jpg}
+  }
+ 
+  \onImage<2->[x=.4\textwidth,bottom=10mm]{%
+    height=20mm,
+    title={Kurt Gödel},
+    licenselogo={\ccPublicDomain},
+    license*={Domaine public (Vienne, 1925. \href{https://commons.wikimedia.org/wiki/File:Young_Kurt_G\%C3\%B6del_as_a_student_in_1925.jpg}{Wikimedia})},
+    img={Godel.jpg}
   }
   
 \end{frame}

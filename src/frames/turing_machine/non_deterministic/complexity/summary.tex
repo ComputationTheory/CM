@@ -3,6 +3,11 @@
 
 \begingroup
 
+\SetKwClass{NTIME}{ntime}
+\SetKwClass{NSPACE}{nspace}
+\SetKwClass{NEXPTIME}{nexptime}
+
+
 \newcommand\theshape[1]{
   (0,-#1) -- (1.3*#1,-#1) arc (-90:90:#1) -- (0,#1) arc (90:270:#1) -- cycle
 }
@@ -12,14 +17,14 @@
   \onBlock<1>[top=-3mm]{Quelques questions ouvertes}{
     \begin{minipage}{.5\textwidth}
       \begin{itemize}
-      \item $\textsc{p} \stackrel{?}{=} \textsc{np}$
-      \item $\textsc{np} \stackrel{?}{=} \textsc{co-np}$
+      \item $\ClassP \stackrel{?}{=} \NP$
+      \item $\NP \stackrel{?}{=} \Co\NP$
       \end{itemize}
     \end{minipage}%
     \begin{minipage}{.5\textwidth}
       \begin{itemize}
-      \item $\textsc{np} \stackrel{?}{=} \textsc{pspace}$
-      \item $\textsc{p} \stackrel{?}{=} \textsc{np} \cap \textsc{co-np}$
+      \item $\NP \stackrel{?}{=} \PSPACE$
+      \item $\ClassP \stackrel{?}{=} \NP \cap \Co\NP$
       \end{itemize}
     \end{minipage}
   }
@@ -28,25 +33,25 @@
     \begin{itemize}
     \item Pour toute fonction $f(n) \ge \log(n)$,
       \quad
-      \alert{$\textsc{nspace}\left( f(n) \right) \subseteq \textsc{dspace}\left( f(n)^2 \right)$}
+      \alert{$\NSPACE\left( f(n) \right) \subseteq \DSPACE\left( f(n)^2 \right)$}
     \end{itemize}
   }
 
   \ob<2>[top=-2mm, left=.5\textwidth]{
     \begin{itemize}
-    \item $\textsc{pspace} \subseteq \textsc{exptime}$
+    \item $\PSPACE \subseteq \EXPTIME$
     \end{itemize}
   }
 
   \ob<2>[top=-2mm, right=.5\textwidth]{
     \begin{itemize}
-    \item $\textsc{p} \subsetneq \textsc{exptime}$
+    \item $\ClassP \subsetneq \EXPTIME$
     \end{itemize}
   }
 
   \ob<2>[bottom, text]{
     \begin{itemize}
-    \item $(\textsc{p} = \textsc{np}) \quad\Rightarrow\quad (\textsc{exptime} = \textsc{nexptime})$
+    \item $(\ClassP = \NP) \quad\Rightarrow\quad (\EXPTIME = \NEXPTIME)$
     \end{itemize}
   }
   
@@ -88,26 +93,26 @@
       \draw[alert, fill=alert!20]                        \theshape{1};
 
       \footnotesize
-      \node[alert]                                at ( 0.5, 0) {$\textsc{p}$};
-      \node[structure]                            at ( 2.5, 2) {$\textsc{np}$};
-      \node[example]                              at ( 2.5,-2) {$\textsc{co-np}$};
-      \node[structure!50!example, align=center]   at ( 3.0, 0) {$\textsc{np}$ \\ $\cap$ \\ $\textsc{co-np}$};
+      \node[alert]                                at ( 0.5, 0) {$\ClassStyle{p}$};
+      \node[structure]                            at ( 2.5, 2) {$\ClassStyle{np}$};
+      \node[example]                              at ( 2.5,-2) {$\ClassStyle{co-np}$};
+      \node[structure!50!example, align=center]   at ( 3.0, 0) {$\ClassStyle{np}$ \\ $\cap$ \\ $\ClassStyle{co-np}$};
       \uncoverb<2->{
-        \node[alert]                              at ( 8.0, 0) {$\textsc{exptime}$};
-        \node[structure]                          at ( 6.5, 5) {$\textsc{nexptime}$};
-        \node[example]                            at ( 6.5,-5) {$\textsc{co-nexptime}$};
+        \node[alert]                              at ( 8.0, 0) {$\ClassStyle{exptime}$};
+        \node[structure]                          at ( 6.5, 5) {$\ClassStyle{nexptime}$};
+        \node[example]                            at ( 6.5,-5) {$\ClassStyle{co-nexptime}$};
       }
       \uncoverb<3->{
-        \node[alert, align=center]                at (14.8, 0) {$\textsc{r}$ \\ $=$ \\ $\textsc{re}$ \\ $\cap$ \\ $\textsc{co-re}$};
-        \node[structure]                          at (10, 7) {$\textsc{re}$};
-        \node[example]                            at (10,-7) {$\textsc{co-re}$};
+        \node[alert, align=center]                at (14.8, 0) {$\ClassStyle{r}$ \\ $=$ \\ $\ClassStyle{re}$ \\ $\cap$ \\ $\ClassStyle{co-re}$};
+        \node[structure]                          at (10, 7) {$\ClassStyle{re}$};
+        \node[example]                            at (10,-7) {$\ClassStyle{co-re}$};
       }
       \scriptsize
-      \node[black, align=center]                  at (5.5,0)  {$\textsc{pspace}$ \\ $=$ \\ $\textsc{npspace}$ \\ $=$ \\ $\textsc{co-}$ \\ $\textsc{npspace}$};
+      \node[black, align=center]                  at (5.5,0)  {$\ClassStyle{pspace}$ \\ $=$ \\ $\ClassStyle{npspace}$ \\ $=$ \\ $\ClassStyle{co-}$ \\ $\ClassStyle{npspace}$};
       \tiny
       \uncoverb<2->{
-        \node[structure!50!example, align=center] at (10.1,0) {$\textsc{nexptime}$ \\ $\cap$ \\ $\textsc{co}$ \\ $\textsc{-nexptime}$};
-        \node[black, align=center]                at (12.5,0) {$\textsc{expspace}$ \\ $=$ \\ $\textsc{nexpspace}$ \\ $=$ \\ $\textsc{co-}$ \\ $\textsc{nexpspace}$};
+        \node[structure!50!example, align=center] at (10.1,0) {$\ClassStyle{nexptime}$ \\ $\cap$ \\ $\ClassStyle{co}$ \\ $\ClassStyle{-nexptime}$};
+        \node[black, align=center]                at (12.5,0) {$\ClassStyle{expspace}$ \\ $=$ \\ $\ClassStyle{nexpspace}$ \\ $=$ \\ $\ClassStyle{co-}$ \\ $\ClassStyle{nexpspace}$};
       }
       
       \footnotesize

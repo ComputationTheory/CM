@@ -3,6 +3,8 @@
 
 \begingroup
 
+\SetKwProblem{Decision}{Decision}
+
 \begin{frame}{Comment décrire un problème de décision ?}
 
   \onAlertBlock[top=-4mm]{Problème -- Définition d'un langage}{
@@ -27,7 +29,7 @@
   }
 
   \on[bottom, left=.48\textwidth]{
-    \Probleme{Decision$_L$ \normalfont{(pour $L \in \mathcal{L}$)}}{~
+    \Probleme{\Decision[L] \normalfont{(pour $L \in \mathcal{L}$)}}{~
       \begin{itemize}
       \item[]
       \item Un mot \structure{$u \in \Sigma^\star$}
@@ -37,7 +39,7 @@
     }
   }
   \on[bottom, right=.48\textwidth]{
-    \Probleme{Universal$_{\langle\mathcal{L}, \llbracket \cdot \rrbracket \rangle}$}{~
+    \Probleme{\Univ[\langle\mathcal{L}, \llbracket \cdot \rrbracket \rangle]}{~
       \begin{itemize}
       \item Un langage \structure{$L \in \mathcal{L}$}
       \item Un mot \structure{$u \in \Sigma^\star$}

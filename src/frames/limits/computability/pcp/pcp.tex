@@ -3,6 +3,8 @@
 
 \begingroup
 
+\SetKwProblem{PCP}{pcp}
+
 \begin{frame}{Problème de Correspondance de Post}
 
   \on[text, top]{
@@ -10,7 +12,7 @@
   }
   
   \on[text, top=4mm]{
-    \ProblemeR{pcp}{
+    \ProblemeR{\PCP}{
       Un ensemble fini de \structure{sortes de dominos} $D \in \mathscr{P}(\Sigma^+ \times \Sigma^+)$
       \begin{itemize}
       \item Dominos de la forme \VDomino{$\alpha$}{$\beta$}, avec $\alpha$ et $\beta$ des mots sur $\Sigma$
@@ -30,7 +32,7 @@
       \VDomino{ab}{aa}, 
       \VDomino{bba}{bb}\right\}
       \uncover<2->{
-        \quad\example{\in\textsc{pos}(\textsc{pcp})}
+        \quad\example{\in \POS\PCP}
         \quad \text{solution : }
         \VDomino{bba}{bb}\,
         \VDomino{ab}{aa}\,
@@ -39,7 +41,7 @@
       }$
     \item $\left\{\VDomino{a}{ba}, 
       \VDomino{ab}{b}\right\}
-      \uncover<2->{\quad\alert{\in\textsc{neg}(\textsc{pcp})}}$
+      \uncover<2->{\quad\alert{\in\NEG\PCP}}$
     \end{itemize}
   }
   

@@ -5,42 +5,39 @@
 
 \begin{frame}{Le problème universel borné}
 
-  \on[text, top=-4mm]{
-    \Probleme{NPUniversal}{
-      \begin{itemize}
-      \item un \structure{encodage} $\mathit{encode}(M)$ d'une \alert{MTND} $M$,
-      \item un mot $u$
-      \item un entier $k$ \structure{écrit en unaire}
-      \end{itemize}
+  \on[text, top=-2mm]{
+    \Probleme{\NPUniv}{
+      Une \alert{MTND} \structure{$M$},
+      un mot \structure{$u$}, et
+      un entier \structure{$k$} \alert{écrit en unaire}
     }{
       Est-ce que $M$ accepte $u$ en au plus $k$ étapes ?
     }
   }
 
-  \onBlock[bottom=-4mm]{Théorème -- Complexité de \textsc{NPUniversal}}{
-    Le problème \textsc{NPUniversal} est \textsc{np}-complet.
+  \onBlock[bottom=3mm]{Théorème -- $\NPUniv$ est \NP-complet}{
+    \begin{structuredargument}
+      \OnA \Relation{\NPUniv}{\in}{}\NP
+      \Justification{\Par* adaptation de la MT universelle (page~\ref{limits/universality/semidecidable/mtu}) :}
+      \Justification{\tcp*[h]{Choix non-déterministe d'une transition de $M$},}
+      \Justification{\tcp*[h]{Décompte des transitions de $M$ borné par $k$}.}
+      \Soitx{$L \in \NP$}{\Relation{\NPUniv}{\in}{}\Hard\NP.}{
+        \Notons $M$ une MTND qui accepte $L$ en temps polynomial $P(n)$.\;
+        \Par $M$ et $P$ fixés, \OnA* la réduction polynomiale : 
 
-    \vspace{2mm}
-    \structure{$\textsc{NPUniversal} \in \textsc{np}$.} On adapte la machine universelle (page~\ref{limits/universality/semidecidable/mtu}) 
-    \begin{itemize}
-    \item Choix non-déterministe d'une transition de $M$ 
-    \item Décompte des transitions de $M$ borné par $k$ 
-    \end{itemize}
+        $$ f : \left\{\begin{array}{rcl}
+        \INST{L} &\rightarrow& \INST\NPUniv\\
+        u &\mapsto& \left\langle M,  u, 1^{P(|u|)} \right\rangle
+        \end{array}\right.$$
 
-    \vspace{1mm}
-    \structure{$\textsc{NPUniversal} \in \textsc{np-difficile}$.} Soit $A \in \textsc{np}$. Montrons que $A \leq_p \textsc{NPUniversal}$.
-    \begin{itemize}
-    \item Il existe $M_A$ une MTND qui accepte $A$ en au plus $P(n)$ étapes.
-    \item On a la réduction polynomiale $\varphi$ de $A$ vers $\textsc{NPUniversal}$ suivante :
-
-      \vspace{-2mm}
-      $$\alert{\varphi : \left\{\begin{array}{rcl}
-        \mathcal{I}(A) & \rightarrow & \mathcal{I}(\textsc{NPUniversal}) \\
-        u              & \mapsto     & \langle \mathit{encode}(M_A), u, 1^{P(|u|)} \rangle \\
-        \end{array}\right.}$$ 
-    \end{itemize}
+        \Donc $L \le_p \NPUniv$.
+      }
+      \Donc \Relation{\NPUniv}{\in}{}\Complete\NP.
+    \end{structuredargument}
   }
 
+  \footnoteref{P. van Emde Boas. \emph{Machine Models and Simulations}. Handbook of Theoretical Computer Science (1990)}
+  
 \end{frame}
 
 \endgroup

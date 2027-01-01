@@ -3,10 +3,13 @@
 
 \begingroup
 
+\SetKwClass{LINSPACE}{linspace}
+\SetKwClass{NLINSPACE}{nlinspace}
+
 \begin{frame}{Hiérarchie de Chomsky et automates}
   
   \on[y=-3mm]{
-    \begin{tikzpicture}[2Darray, x=26mm, y=17mm, all cells/.style={draw=structure}, all headers/.append style={rounded corners=3mm}]
+    \begin{tikzpicture}[2Darray, x=26mm, y=17mm, every cell/.style={draw=structure}, every header/.append style={rounded corners=3mm}]
       \newcolumn[width=5mm,  cell=header west]
       \newcolumn[width=26mm]
       \newcolumn[width=26mm]
@@ -25,14 +28,14 @@
       \cell{Non-restreinte\\ $\alpha A \beta \rightarrow \gamma$};
       \cell{Récursivement\\ énumérable};
       \cell{Machine\\de Turing};
-      \cell{Oui, mais \\en temps\\ polynomial ?\\ \footnotesize $\textsc{p} \stackrel{?}{=} \textsc{np}$};
+      \cell{Oui, mais \\en temps\\ polynomial ?\\ \footnotesize $\ClassP \stackrel{?}{=} \NP$};
       
       \moverow
       \cell{1};
       \cell{Contextuelle\\ $\alpha A \beta \rightarrow \alpha \gamma \beta$ \\ $\gamma\neq\varepsilon$};
       \cell{Contextuel};
       \cell{Automate\\linéairement\\ borné};
-      \cell{Inconnu\\ \footnotesize $\textsc{nspace}(n) \stackrel{?}{=} \textsc{dspace}(n)$};
+      \cell{Inconnu\\ \footnotesize $\LINSPACE \stackrel{?}{=} \NLINSPACE$};
       
       \moverow
       \cell{2};

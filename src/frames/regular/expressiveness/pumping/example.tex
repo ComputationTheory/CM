@@ -62,7 +62,7 @@
   
   \obExampleBlock<-11>[y=-5mm, anchor=base]{Brouillon}{
     \example{On veut démontrer :} 
-    \only<1>{ $L \notin \textsc{rat}_\Sigma$}
+    \only<1>{ $L \notin \RAT[\Sigma]$}
     \only<2-4,6->{ Contradiction}
     \only<5>{ $u\in L \land |u| \ge N$}
 
@@ -70,7 +70,7 @@
     \begin{itemize}
     \item 
       \only<-2>{\hspace{-1.5mm}$\begin{array}[t]{l}
-          \alert{\forall L \in \textsc{rat}_\Sigma}, \exists N\in \mathbb{N}, \forall u\in L, |u| \ge N \Rightarrow (\exists x, y, z\in \Sigma^\star, \\
+          \alert{\forall L \in \RAT[\Sigma]}, \exists N\in \mathbb{N}, \forall u\in L, |u| \ge N \Rightarrow (\exists x, y, z\in \Sigma^\star, \\
           u = x y  z \land y\neq \varepsilon \land |xy| \le N \land \forall i \in \mathbb{N}, x y^i  z \in L)
         \end{array}$}
       \only<3>{$\hspace{-1.5mm}\begin{array}[t]{l}
@@ -92,7 +92,7 @@
     \vspace{-1mm}
     \begin{minipage}{2.5cm}
       \begin{itemize}
-      \item<2-> $L \in \textsc{rat}_\Sigma$
+      \item<2-> $L \in \RAT[\Sigma]$
       \item<4-> $N \in \mathbb{N}$
       \item<7-> \alert<9>{$y\neq \varepsilon$}
       \end{itemize}

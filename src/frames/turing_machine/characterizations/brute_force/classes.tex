@@ -8,16 +8,16 @@
   \on[text,top=-3mm]{
     \begin{itemize}
     \item Les six classes suivantes sont égales
-    \item On nomme la classe commune \alert{\textsc{re}} (pour \structure{récursivement énumérable})
+    \item On nomme la classe commune \alert{\RE} (pour \structure{récursivement énumérable})
     \item Classe robuste : argument en faveur de la thèse de Church-Turing
-    \item Rappel : $\textsc{r} = \textsc{re} \cap \textsc{co-re}$
+    \item Rappel : $\ClassR = \RE \cap \Co\RE$
     \end{itemize}
   }
   
   \on[y=-14mm]{
     \begin{tikzpicture}[x=38mm, y=33mm]\small
       \tikzset{box/.style={structure, smBox, text width=29mm, minimum height=12mm},}
-      \node[box] (esp) at (1,1) {$\{\alert{\textsc{find}_{\mathcal{E}}} \mid \textsc{verify}_{\mathcal{E}} \in \textsc{r}\}$};
+      \node[box] (esp) at (1,1) {$\{\alert{\Find[\mathcal{E}]} \mid \Verify[\mathcal{E}] \in \ClassR\}$};
       \node[box] (eng) at (1,0) {Langage\\\alert{engendré} par une\\ grammaire\\ non-restreinte};
       \node[box] (rec) at (2,1) {Langage\\\alert{reconnu} par une \\ machine de Turing \\non déterministe};
       \node[box] (gen) at (2,0) {Langage\\\alert{généré} par une \\ machine de Turing \\non déterministe};

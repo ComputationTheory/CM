@@ -12,20 +12,20 @@
     tels que :
 
     \begin{description}[Turing-complet :]
-    \item[Turing-complet :]\vspace{1mm} $\alert{\operatorname{Im}(\llbracket \cdot \rrbracket) = \textsc{re}}$
+    \item[Turing-complet :]\vspace{1mm} $\alert{\operatorname{Im}(\llbracket \cdot \rrbracket) = \RE}$
       \begin{itemize}\small
       \item Tout problème semi-décidable est \structure{encodable} dans $\mathcal{L}$
-      \item Les MTDs sont encodées à \structure{équivalence sémantique} près
+      \item Les MTD sont encodées à \structure{équivalence sémantique} près
       \item $\llbracket \cdot \rrbracket$ n'est pas forcément bijective
       \end{itemize}
-    \item[Effectif :]\vspace{1mm} $\alert{\left\{ \langle P, u \rangle \mid P \in \mathcal{L} \land u \in \llbracket P \rrbracket \right\} \in \textsc{re}}$
+    \item[Effectif :]\vspace{1mm} $\alert{\left\{ \langle P, u \rangle \mid P \in \mathcal{L} \land u \in \llbracket P \rrbracket \right\} \in \RE}$
       \begin{itemize}\small
       \item On peut décoder les MTD et les simuler
       \item Il s'agit du langage universel :
       \end{itemize}
     \end{description}
     $$\structure{
-      \textsc{Universal}_{\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle} \eqdef
+      \Univ[\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle] \eqdef
       \left\{ \langle P, u \rangle \mid P \in \mathcal{L} \land u \in \llbracket P \rrbracket \right\}
     }$$
   }
@@ -37,8 +37,8 @@
     \begin{itemize}
     \item On appellera les mots de $\mathcal{L}$ des \alert{programmes}
     \item On omettra la référence au formalisme dans le nom des problèmes
-    \item Un \alert{interpréteur} permet de semi-décider \textsc{Universal}
-    \item \alert{\textsc{Universal} est-il décidable ?}
+    \item Un \alert{interpréteur} permet de semi-décider $\Univ$
+    \item \alert{$\Univ$ est-il décidable ?}
     \end{itemize}
   }
 

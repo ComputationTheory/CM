@@ -1,0 +1,49 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\SetKwProblem{Geography}{Generalized Geography}
+\SetKwClass{NL}{nl}
+
+\begin{frame}{Degrés de difficulté et problèmes complets}
+
+  \onAlertBlock[top=-5mm]{Complétude pour une relation de réductibilité}{
+    Soient $\mathcal{C}$ une classe de problèmes et $\preceq$ un préordre de réduction.\\
+    La classe $\Complete{\mathcal{C}}_{\preceq}$ est le \alert{plus grand degré} de $\langle \mathcal{C}, \preceq \rangle$ (si non-vide) :
+    
+    \vspace{-2mm}
+    $$\alert{\Complete{\mathcal{C}}_{\preceq}  \quad\eqdef\quad  \left\{ A \in \mathcal{C} ~\middle|~ \forall B\in\mathcal{C},  B\preceq A  \right\}} $$ 
+
+    \vspace{-1mm}
+    Pour les réductions par mappage, $\alert{\Co{(\Complete{\mathcal{C}}_{\preceq})} = \Complete{(\Co{\mathcal{C}})}_{\preceq}}$
+  }
+
+  \onExampleBlock[bottom]{Exemples de classes de problèmes complets}{
+    \begin{itemize}
+    \item Pour les classes usuelles, on fixe une relation de réduction naturelle
+    \end{itemize}
+    
+    \centering
+    \begin{tikzpicture}[2Darray, y=6mm, every cell/.style={draw=example}, every header/.append style={rounded corners=3mm, example}]
+      \newcolumn[width=14mm, cell=header west]
+      \newcolumn[width=38mm]
+      \newcolumn[width=50mm]
+      \newrow   [height=5mm, cell=header north]
+
+      \movefront
+      \arrayrow{Réduction par mappage, Exemple de problème complet}
+      \small
+      \arrayrow{\NL     , Logarithmique en espace, Accessibilité dans un graphe orienté}
+      \arrayrow{\ClassP , Logarithmique en espace, Évaluation d'un circuit booléen}
+      \arrayrow{\NP     , Polynomiale en temps   , \SAT}
+      \arrayrow{\PSPACE , Polynomiale en temps   , \Geography}
+      \arrayrow{\EXPTIME, Polynomiale en temps   , Échecs généralisés}
+      \arrayrow{\RE     , Calculable             , \Univ}
+    \end{tikzpicture}
+  }
+
+\end{frame}
+
+\endgroup
+\endinput

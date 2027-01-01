@@ -3,79 +3,23 @@
 
 \begingroup
 
-\begin{frame}{Importance de la classe P}
+\begin{frame}{La classe des problèmes \og raisonnables \fg}
 
-  \onBlock[top=-4mm]{La classe des problèmes \og raisonnables \fg}{
+  \onBlock[top=-3mm, left=.5\textwidth]{Importance de la classe \ClassP}{
     \begin{itemize}
     \item Souvent faisable en pratique pour les ordinateurs modernes
     \item Composer deux algorithmes polynomiaux reste polynomial
     \item Classe très stable vis-à-vis de variantes raisonnables du calcul
       \begin{itemize}
-      \item langages de programmation, $\lambda$-calcul, extensions des MTD...
+      \item langages de programmation
+      \item $\lambda$-calcul
+      \item extensions des MTD...
       \end{itemize}
     \end{itemize}
   }
 
-  \onExampleBlock[bottom=2mm, left=.6\textwidth]{Illustration}{
-    \begin{itemize}
-    \item On suppose 1 ns par instruction
-    \end{itemize}
-    \footnotesize
-    \begin{tabular}{c|c@{~~}c@{~~}c}
-      \structure{$n$} 
-      & \structure{$n^2$} 
-      & \structure{$n^3$} 
-      & \structure{$n^6$} \\
-      \hline
-      10
-      & 100 ns
-      & 1 µs
-      & 1 ms \\
-
-      20
-      & 400 ns
-      & 8 µs
-      & 64 ms \\
-
-      40
-      & 1.6 µs
-      & 64 µs
-      & 4.1 s \\
-
-      60
-      & 3.6 µs
-      & 216 µs
-      & 46.7 s \\[2mm]
-
-      \structure{$n$} 
-      & \structure{$2^n$} 
-      & \structure{$3^n$} 
-      & \structure{$n^n$} \\
-      \hline
-      10
-      & 1 µs
-      & 59 µs
-      & 10 s \\
-
-      20
-      & 1 ms
-      & 3.48 s
-      & $6.49 \cdot 10^{6}$ ans \\
-
-      40
-      & 18.3 min
-      & 385 ans
-      & $1.49 \cdot 10^{42}$ ans \\
-
-      60
-      & 36.5 ans
-      & $1.34 \cdot 10^{12}$ ans
-      & $1.54 \cdot 10^{83}$ ans \\
-    \end{tabular}
-  }
-  
-  \on[bottom, x=30mm]{
-    \begin{tikzpicture}[x=1mm, y=3mm]
+  \on[y=13mm, x=28mm]{
+    \begin{tikzpicture}[x=1mm, y=3.7mm]
       
       \footnotesize
       \draw[->]             (0,0) -- (45,0) node[right]{$n$};
@@ -105,6 +49,28 @@
       \node[above left,  structure] at (45,3.5) {$n^6$};
       \node[above left,  structure] at (45,0)   {$n^5$};
 
+    \end{tikzpicture}
+  }
+  
+  \onExampleBlock[bottom]{Illustration -- On suppose 1 ns par instruction}{
+
+    \vspace{2mm}\centering
+    \begin{tikzpicture}[2Darray, x=11mm, y=4.5mm, every cell/.style={draw=example}, every header/.append style={rounded corners=3mm, example}]
+      \newcolumn[]
+      \newcolumn[]
+      \newcolumn[]
+      \newcolumn[]
+      \newcolumn[width=15mm]
+      \newcolumn[width=21mm]
+      \newcolumn[width=21mm]
+      \newrow   [cell=header north]
+
+      \small
+      \arrayrow{$n$, $n^2$,  $n^3$,  $n^6$,   $2^n$,    $3^n$,                   $n^n$}
+      \arrayrow{10,  100 ns, 1 µs,   1 ms,   1 µs,     59 µs,                   10 s}
+      \arrayrow{20,  400 ns, 8 µs,   64 ms,  1 ms,     3.48 s,                  $3.32 \cdot 10^{9}$ ans}
+      \arrayrow{40,  1.6 µs, 64 µs,  4.1 s,  18.3 min, 385 ans,                 $3.83 \cdot 10^{47}$ ans}
+      \arrayrow{60,  3.6 µs, 216 µs, 46.7 s, 36.5 ans, $1.34 \cdot 10^{12}$ ans, $1.55 \cdot 10^{90}$ ans}
     \end{tikzpicture}
   }
 

@@ -3,10 +3,12 @@
 
 \begingroup
 
+\SetKwProblem{Totality}{Totality}
+
 \begin{frame}{Totalité d'un langage algébrique}
 
   \on[text, top=-1mm]{
-    \Probleme{Totality-Alg}{
+    \Probleme{\Totality[\Chomsky{2}]}{
       Une grammaire algébrique $G$ sur un alphabet $\Sigma$
     }{
       Est-ce que $\mathcal{L}(G) = \Sigma^\star$ ?
@@ -14,7 +16,7 @@
   }
 
   \onBlock[y=10mm]{Théorème (admis)}{
-    \textsc{Totality-Alg} est indécidable.
+    \Totality[\Chomsky{2}] est indécidable.
   }
 
   \onExampleBlock[y=-7mm]{Exemples}{
@@ -27,8 +29,8 @@
   \onAlertBlock[bottom=4mm]{Remarque -- restriction aux langages déterministes}{
     \small
     \begin{itemize}
-    \item \textsc{Totality-Alg} est \alert{indécidable} pour les automates à pile \alert{non-déterministes}
-    \item \textsc{Totality-Alg} est \alert{décidable} pour les automates à pile \alert{déterministes}
+    \item \Totality[\Chomsky{2}] est \alert{indécidable} pour les automates à pile \alert{non-déterministes}
+    \item \Totality[\Chomsky{2}] est \alert{décidable} pour les automates à pile \alert{déterministes}
     \end{itemize}
   }
   

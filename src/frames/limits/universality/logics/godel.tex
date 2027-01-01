@@ -1,0 +1,54 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\begin{frame}{Théorème d'incomplétude de Gödel}
+
+  \on[text, top=-2mm]{
+    Soit $S = \langle \Phi, \Pi, \valid \rangle$ un système de preuves.
+  }
+  
+  \onAlertBlock[top=1mm]{Théorème -- Forme symétrique de Kleene (1950)}{
+    \begin{itemize}
+    \item \vspace{-.5mm}$S$ n'est pas à la fois \alert{formel}, \alert{Turing-expressif}, \alert{cohérent} et \alert{complet}.
+    \end{itemize}
+
+    \begin{structuredargument}
+      \SupposonsParContradiction{qu'un système $S$ ait les 4 propriétés}{$\not\exists S$ formel, Turing-expressif, cohérent et complet.}{
+        \OnA \Relation{\Ent[S]}{\in}{\ClassR}
+        \Justification{\Car* $S$ formel, cohérent et complet.}
+        \OnA \Relation{\Ent[S]}{\notin}{\ClassR}
+        \Justification{\Car* $S$ Turing-expressif et cohérent.}
+        \Contradiction.
+      }
+    \end{structuredargument}
+  }
+  
+  \onAlertBlock<2->[bottom=7mm]{Corollaire -- Gödel-Rosser (1931-1936)}{
+    \begin{itemize}
+    \item\vspace{-.5mm} $S$ n'est pas à la fois \alert{formel}, \alert{Peano-expressif}, \alert{cohérent} et \alert{complet}.
+      \begin{itemize}
+      \item $S$ est dit \alert{Peano-expressif} s'il prouve les axiomes de
+        Dedekind-Peano\footnote{$\exists \mathbb{N},\exists 0 \in \mathbb{N}, \exists s : \mathbb{N} \rightarrow {\mathbb{N}\setminus \{0\}} \text{ injective},
+        \forall P\subseteq \mathbb{N}, (0 \in P \land s(P) \subseteq P) \rightarrow P=\mathbb{N}$}
+      \end{itemize}
+    \end{itemize}
+
+    \begin{structuredargument}
+      \SupposonsParContradiction{qu'un système $S$ ait les 4 propriétés}{$\not\exists S$ formel, Peano-expressif, cohérent et complet.}{
+        \OnA $S$ Turing-expressif 
+        \Justification{\Par* encodage arithmétique des MT (admis).}
+        \Contradiction
+        \Justification{\Par* Kleene.}
+      }
+    \end{structuredargument}
+  }
+
+  \footnoteref{K. Gödel. \emph{Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme I}. MMP (1931)}
+  \footnoteref{B. Rosser. \emph{Extensions of some theorems of Gödel and Church}. JSL (1936)}
+  
+\end{frame}
+
+\endgroup
+\endinput

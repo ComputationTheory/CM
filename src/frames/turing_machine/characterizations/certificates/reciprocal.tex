@@ -9,8 +9,8 @@
     Soit $\structure{L}$ un langage \alert{reconnaissable}.\\
     Il existe un espace de recherche $\mathcal{E} = \langle I, C, \valid \rangle$ tel que :
     \begin{itemize}
-    \item $\textsc{find}_{\mathcal{E}} = L$
-    \item $\textsc{verify}_{\mathcal{E}} \in \textsc{r}$
+    \item $\Find[\mathcal{E}] = L$
+    \item $\Verify[\mathcal{E}] \in \ClassR$
     \end{itemize}
   }
 
@@ -22,15 +22,15 @@
       \Posons $\mathcal{E}$ l'espace de recherche défini par :\\
       \vspace{2mm}\hfill
       \begin{minipage}{.8\linewidth}
-        \ProblemeR{$\textsc{find}_{\mathcal{E}}$}{
-          Un mot $u \in \mathcal{I}(L)$
+        \ProblemeR{$\Find[\mathcal{E}]$}{
+          Un mot $u \in \INST{L}$
         }{
           Une exécution acceptante de $M$ sur $u$
         }
       \end{minipage}
       \hfill~\\\vspace{2mm}
-      \OnA  \Relation{\textsc{find}_{\mathcal{E}}}{=}{L}               \Justification{\Par* définition de $M$}
-      \OnA  \Relation{\textsc{verify}_{\mathcal{E}}}{\in}{\textsc{r}}  \Justification{\Par* simulation déterministe de l'exécution}
+      \OnA  \Relation{\Find[\mathcal{E}]}{=}{L}            \Justification{\Par* définition de $M$}
+      \OnA  \Relation{\Verify[\mathcal{E}]}{\in}{\ClassR}  \Justification{\Par* simulation déterministe de l'exécution}
     \end{structuredargument}
   }  
   

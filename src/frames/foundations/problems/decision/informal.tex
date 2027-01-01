@@ -3,7 +3,9 @@
 
 \begingroup
 
-\newcommand\PROBLEM{\textsc{problem}}
+\SetKwProblem{PROBLEM}{Problem}
+\SetKwProblem{Decision}{Decision}
+\SetKwProblem{Primes}{Primes}
 
 \begin{frame}{Description informelle d'un problème de décision}
 
@@ -24,7 +26,7 @@
   \onExampleBlock[left=.47\textwidth, bottom=2mm]{Exemple : langage}{
     Soit $L = a^+ b^+$
 
-    \Probleme{Decision$_L$}{
+    \Probleme{\Decision[L]}{
       Un mot $u \in \{a, b\}^\star$
     }{
       Est-ce que $u \in L$ ?
@@ -39,7 +41,7 @@
   \onExampleBlock[right=.47\textwidth, bottom=2mm]{Exemple : test de primalité}{
     \phantom{Soit $L = a^+ b^+$}
     
-    \Probleme{Primalité}{
+    \Probleme{\Primes}{
       Un entier $n \in \mathbb{N}$
     }{
       $n$ est-il premier ?

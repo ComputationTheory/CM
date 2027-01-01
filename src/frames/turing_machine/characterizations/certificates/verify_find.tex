@@ -3,44 +3,34 @@
 
 \begingroup
 
-\SetKwFunction{Recognize}{reconnait}
-\SetKwFunction{Decide}{decide}
-\SetKw{Choisir}{choisir}
-
 \begin{frame}{De la vérification à la reconnaissance}
 
   \onBlock[text, top=-5mm]{Lemme -- Lien avec les espaces de recherche}{
     Soit $\mathcal{E} = \langle I, C, \valid \rangle$ un espace de recherche tel que 
-    \alert{$\textsc{verify}_{\mathcal{E}} \in \textsc{re}$}.\\
-    Alors \alert{$\textsc{find}_{\mathcal{E}}$ est reconnaissable}.
-  }
-
-  \onBlock[y=9mm]{Démonstration}{
-    \vspace{1mm}
+    \alert{$\Verify[\mathcal{E}] \in \RE$}.\\
+    Alors \alert{$\Find[\mathcal{E}]$ est reconnaissable}.
+    \vspace{2mm}
     \begin{structuredargument}
-      \Notons $M$ une MTD qui semi-décide $\textsc{verify}_{\mathcal{E}}$.\;
-      \OnA $\textsc{find}_{\mathcal{E}}$ est reconnu par :\\
-      \quad\begin{minipage}{.7\linewidth}
-        \begin{algorithm}[H]
-          \Fun{$\textsc{find}_{\mathcal{E}}\left(u\right)$}{
-            \Choisir $c \in (\Sigma(C))^\star$; \tcp*[h]{non-déterministe}\\
-            \Return $\textsc{verify}_{\mathcal{E}}(u,c)$;
-          }
-        \end{algorithm}
-      \end{minipage}
+      \Supposons{$\Verify[\mathcal{E}] \in \RE$}{$\Find[\mathcal{E}]$ est reconnaissable}{
+        \OnA $\Find[\mathcal{E}]$ est reconnu par :\\
+        \Fun{$\Find[\mathcal{E}].\Recognize(u)$}{
+          \Let $c \leftarrow \Choisir(\ALPHABET{C}^\star)$\;
+          \Return $\Verify[\mathcal{E}].\SDecide(u,c)$
+        }
+      }
     \end{structuredargument}
   }  
 
-  \on[x=35mm, y=7mm]{
-    \begin{tikzpicture}[turingMachine, x=23mm, y=15mm]\scriptsize
-      \state [example, initial    ] (A)  at (1,1)  {\faRandom};
-      \state [structure           ] (M0) at (1,0)    {$M_0$};
-      \state [structure, accepting] (Mf) at (2,0)    {$M_f$};
+  \on[x=33mm, y=12mm]{
+    \begin{tikzpicture}[turingMachine, x=25mm, y=15mm]\scriptsize
+      \state [example, initial above] (A)  at (1,1)  {\faRandom};
+      \state [structure             ] (M0) at (1,0)    {$V_0$};
+      \state [structure, accepting  ] (Mf) at (2,0)    {$V_f$};
 
       \cloudPath[structure]{M0}{Mf}
-      \node[structure] at (1.5,0) {$M$ sur $\langle u, c\rangle$};
+      \node[structure] at (1.5,0) {$\SDecide(u, c)$};
 
-      \path (A) edge[loop right] node {\smTMtransL[c]{\blank}{x} \quad $\forall x \in \Sigma(C)$} (A);
+      \path (A) edge[loop right] node {\smTMtransL[c]{\blank}{x} \quad $\forall x \in \ALPHABET{C}$} (A);
       \path (A) edge             node {\smTMtransR[c]{\blank}{\blank}} (M0);
       \node[structure] at (1.5,0) {};
     \end{tikzpicture}

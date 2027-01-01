@@ -13,7 +13,7 @@
 
   \on[top=-2mm, text]{\small
     \begin{algorithm}[H]
-      \Fun{\CYK($\langle \Sigma, \Gamma, S, \rightarrow \rangle$ : grammaire, $u \in \Sigma^\star$) : booléen}{
+      \Fun{$\CYK(\langle \Sigma, \Gamma, S, \rightarrow \rangle \text{ : grammaire}, u \in \Sigma^\star) \in \mathbb{B}$}{
         \lIf{$u = \varepsilon$}{\Return $S \rightarrow \varepsilon$}
         \For{$j$ \From $1$ \To $|u|$}{
           \Alertb<3>{$T[1, j] \leftarrow \{N\in \Gamma \mid N \rightarrow u[j]\}$}\;

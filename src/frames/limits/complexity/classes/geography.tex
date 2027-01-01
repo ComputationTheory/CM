@@ -1,0 +1,84 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\SetKwProblem{Geography}{Generalized Geography}
+
+\begin{frame}{Le jeu \og géographie généralisée \fg}
+
+  \on[top=-3mm, text]{
+    \Probleme{\Geography}{
+      Un graphe orienté $G= \langle V,E \rangle$, et un sommet initial $s \in V$
+    }{
+      Le premier joueur a-t-il une stratégie gagnante ?
+      \begin{itemize}
+      \item Initialement, le pion est sur le sommet $s$
+      \item À tour de rôle, chaque joueur déplace le pion le long d'un arc
+      \item Tout sommet peut être visité au plus une fois
+      \item Le premier joueur qui ne peut plus jouer a perdu
+      \end{itemize}
+    }
+  }  
+
+  \on[y=-16mm, x=-35mm]{
+    \begin{tikzpicture}[automaton]
+      \state[alert ob=<2>]              (a) at (0,0)      {$a$};
+      \state[structure ob=<2>, initial] (s) at (180:11mm) {$s$};
+      \state                            (b) at (240:11mm) {$b$};
+      \state[example ob=<2>]            (c) at (300:11mm) {$c$};
+      \state[alert ob=<2>]              (d) at (  0:11mm) {$d$};
+      \state[example ob=<2>]            (e) at ( 60:11mm) {$e$};
+      \state[alert ob=<2>]              (f) at (120:11mm) {$f$};
+
+      \path[alert ob=<2>]   (s) edge (a);
+      \path                 (s) edge (b);
+      \path                 (b) edge (a);
+      \path[example ob=<2>] (a) edge (c);
+      \path[alert ob=<2>]   (c) edge (d);
+      \path                 (d) edge (a);
+      \path[example ob=<2>] (a) edge (e);
+      \path[alert ob=<2>]   (e) edge (f);
+      \path                 (f) edge (a);
+    \end{tikzpicture}
+  }
+
+  \on[y=-16mm, x=25mm]{
+    \begin{tikzpicture}[automaton, x=10mm, y=5mm]
+      \state[initial] (1) at (1,3) {$1$};
+      \state          (2) at (2,5) {$2$};
+      \state          (3) at (2,1) {$3$};
+      \state          (4) at (3,4) {$4$};
+      \state          (5) at (3,2) {$5$};
+      \state          (6) at (4,5) {$6$};
+      \state          (7) at (4,3) {$7$};
+      \state          (8) at (5,4) {$8$};
+      \state          (9) at (5,1) {$9$};
+
+      \path (1) edge (2);
+      \path (1) edge (3);
+      \path (2) edge (4);
+      \path (3) edge (9);
+      \path (4) edge (5);
+      \path (4) edge (7);
+      \path (5) edge (3);
+      \path (5) edge (7);
+      \path (6) edge (2);
+      \path (6) edge (7);
+      \path (7) edge (8);
+      \path (7) edge (9);
+      \path (8) edge (6);
+      \path (8) edge (9);
+    \end{tikzpicture}
+  }
+
+  \onBlock[bottom=2mm]{Théorème (admis)}{
+    $\Geography$ est \PSPACE-complet.
+  }
+
+  \footnoteref{D. Lichtenstein, M. Sipser. \emph{Go is polynomial-space hard}. JACM (1980)}
+
+\end{frame}
+
+\endgroup
+\endinput

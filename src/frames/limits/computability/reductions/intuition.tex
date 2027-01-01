@@ -3,7 +3,7 @@
 
 \begingroup
 
-\SetKwFunction{IsPow}{isPow2}
+\SetKwFunction{IsPow}{is\_pow\_2}
 \SetKwFunction{AlgoSearchPerfect}{search\_perfect}
 \SetKwFunction{Reduction}{reduction}
 
@@ -37,8 +37,8 @@
         \draw[black!40,thick] (0,0) ellipse (2cm and 1cm);
         \draw[black!40] (-2,0) -- (2,0);
         \scriptsize
-        \node[align=center, structure] at (0, .8) {$\textsc{pos}(A)$};
-        \node[align=center, example]   at (0,-.8) {$\textsc{neg}(A)$};
+        \node[align=center, structure] at (0, .8) {$\POS{A}$};
+        \node[align=center, example]   at (0,-.8) {$\NEG{A}$};
       \end{scope}
       
       \begin{scope}
@@ -58,8 +58,8 @@
         \draw[black!40,thick] (5,0) ellipse (2cm and 1cm);
         \draw[black!40] (3,0) -- (7,0);
         \scriptsize
-        \node[align=center, structure] at (5, .8) {$\textsc{pos}(B)$};
-        \node[align=center, example]   at (5,-.8) {$\textsc{neg}(B)$};
+        \node[align=center, structure] at (5, .8) {$\POS{B}$};
+        \node[align=center, example]   at (5,-.8) {$\NEG{B}$};
       \end{scope}
 
       \begin{scope}
@@ -79,8 +79,8 @@
         \draw[black!40,thick] (4.5,0) ellipse (1cm and .5cm);
         \draw[black!40] (3,0) -- (7,0);
         \scriptsize
-        \node[align=center, structure] at (4.5, .2) {$f(\textsc{pos}(A))$};
-        \node[align=center, example]   at (4.5,-.2) {$f(\textsc{neg}(A))$};
+        \node[align=center, structure] at (4.5, .2) {$f(\POS{A})$};
+        \node[align=center, example]   at (4.5,-.2) {$f(\NEG{A})$};
       \end{scope}
 
       \footnotesize
@@ -117,8 +117,8 @@
       \node[above, example]         at (Bn3)              {$\langle S \rightarrow a, b\rangle$};
 
       \normalsize
-      \node at (0,1.5)    {$A = \textsc{Universal}$};
-      \node at (5,1.5)    {$B = \textsc{Universal}_0$};
+      \node at (0,1.5)    {$A = \Univ$};
+      \node at (5,1.5)    {$B = \Univ[\Chomsky{0}]$};
       \node[above] at (2.5,0)   {\tiny\Reduction};
 
     \end{tikzpicture}
@@ -127,8 +127,8 @@
   \onAlertBlock[bottom]{Comment démontrer qu'un problème $B$ est indécidable ?}{
     \begin{enumerate}
     \item Identifier un problème \alert{indécidable $A$} 
-    \item Construire une \alert{fonction calculable} $f : \mathcal{I}(A) \rightarrow \mathcal{I}(B)$ 
-    \item Justifier que $\forall x \in \mathcal{I}(A),\quad \alert{x\in \textsc{pos}(A) \Leftrightarrow f(x) \in  \textsc{pos}(B)}$
+    \item Construire une \alert{fonction calculable} $f : \INST{A} \rightarrow \INST{B}$ 
+    \item Justifier que $\forall x \in \INST{A},\quad \alert{x\in \POS{A} \Leftrightarrow f(x) \in  \POS{B}}$
     \end{enumerate}
   }
 

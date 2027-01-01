@@ -3,13 +3,14 @@
 
 \begingroup
 
-\SetKwFunction{Verify}{verify}
+\SetKwProblem{Decision}{Decision}
+\SetKwFunction{Verif}{verify}
 
 \begin{frame}{Vérification d'une génération}
 
   \onBlock[top=-3mm]{Problème de recherche d'une génération}{
     Soit $G = \langle \Sigma, \Gamma, S, \rightarrow \rangle$ une grammaire non restreinte.
-    \ProblemeR{Decision$_{L(G)}$}{
+    \ProblemeR{\Decision[\mathcal{L}(G)]}{
       Un mot \structure{$u \in \Sigma^\star$}
     }{
       Une génération du mot $u$ par $G$.
@@ -18,7 +19,7 @@
   
   \onBlock[bottom]{Algorithme de vérification}{
     \begin{algorithm}[H]
-      \Fun{$\Verify_G(u \in \Sigma^\star, [v_1, \ldots, v_n] : \text{ tableau de } (\Sigma \cup \Gamma)^\star ) \in \mathbb{B}$}{
+      \Fun{$\Verif_G(u \in \Sigma^\star, [v_1, \ldots, v_n] \in (\Sigma \cup \Gamma)^\star [] ) \in \mathbb{B}$}{
         \lIf{$v_1 \neq S \lor v_n \neq u$}{\Return \False}
         \For{$i$ \From $1$ \To $n-1$}{
           \lIf{$v_i \not\vdash v_{i+1}$}{\Return \False}

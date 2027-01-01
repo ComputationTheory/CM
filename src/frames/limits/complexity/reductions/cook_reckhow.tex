@@ -16,18 +16,18 @@
 
       \moverow
       \cell{Structure algébrique};
-      \cell{\textsc{r}, \textsc{re}, $\leq_m$, $\equiv_m$, \textsc{re-complet}\\ Vérifier un certificat};
-      \cell{\textsc{p}, \textsc{np}, $\leq_p$, $\equiv_p$, \textsc{np-complet}\\Vérifier un certificat \structure{polynomial}};
+      \cell{\ClassR, \RE, $\leq_m$, $\equiv_m$, \Complete\RE\\ Vérifier un certificat};
+      \cell{\ClassP, \NP, $\leq_p$, $\equiv_p$, \Complete\NP\\Vérifier un certificat \structure{polynomial}};
 
       \moverow
       \cell{Problème fondamental};
-      \cell{\structure{\textsc{Universal}}\\est \textsc{re-complet}};
-      \cell{\structure{\textsc{NPUniversal}}\\est \textsc{np-complet}};
+      \cell{\structure{\Univ}\\est \RE-complet};
+      \cell{\structure{\NPUniv}\\est \NP-complet};
 
       \moverow
       \cell{Applications à la logique};
-      \cell{\structure{\textsc{entscheidungsproblem}}\\est \textsc{re-complet}};
-      \cell{\structure{\textsc{sat}}\\est \textsc{np-complet}};
+      \cell{\structure{\Ent}\\est \RE-complet};
+      \cell{\structure{\SAT}\\est \NP-complet};
 
       \moverow
       \cell{Systèmes de preuves};
@@ -36,7 +36,7 @@
     \end{tikzpicture}
   }
 
-  \onBlock<2->[bottom=-2mm]{Théorème -- Cook-Reckhow (sous la conjecture $\textsc{np} \neq \textsc{co-np}$)}{
+  \onBlock<2->[bottom=-2mm]{Théorème -- Cook-Reckhow (sous la conjecture $\NP \neq \Co\NP$)}{
     Il n'existe pas de système de preuve $\langle \Phi, \Pi, \valid \rangle$ à la fois : 
     \begin{description}[Propositionnel :]
     \item[Polynomial :] les preuves sont vérifiables en temps polynomial

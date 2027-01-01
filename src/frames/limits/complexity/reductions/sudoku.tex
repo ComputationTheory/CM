@@ -1,0 +1,185 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\newcommand\variablebox[2]{%
+  \begin{tikzpicture}[baseline=(n.base)]%
+    \node[
+      rectangle,
+      rounded corners=2pt,
+      draw=#1,
+      fill=#1!10,
+      text width=1.2em,
+      minimum height=1.2em,
+      anchor=center,
+      align=center,
+      inner sep=0pt,
+    ] (n) {#2};
+  \end{tikzpicture}%
+}
+
+\newcommand\variable[4][structure]{\ensuremath{\,\variablebox{#1}{#2}_{\,#3}^{\,#4}}}
+
+\SetKwProblem{Sudoku}{Generalized Sudoku}
+
+\begin{frame}{Cette instance de \SAT\ est-elle positive $(n=3)$ ?}
+
+  \onBlock[top=-5mm]{$\varphi \eqdef \mathcal{I} \land \mathcal{V} \land \mathcal{L} \land \mathcal{C} \land \mathcal{B}$,
+    sur les variables $ \left\{ \variable{v}{i}{j} ~\middle|~  1 \le i, j, v \le n^2  \right\}$
+  }{
+
+    \vspace{-5mm}
+    $$
+    \begin{array}{rcl}
+      \mathcal{I} & \eqdef & \scalebox{.75}{$
+        \phantom{\land}\variable{9}{1}{1}
+        \land \variable{1}{1}{4}  \land \variable{3}{1}{5}
+        \land \variable{8}{1}{8}
+        \land \variable{7}{2}{9}
+        \land \variable{8}{3}{1}
+        \land \variable{7}{3}{4}  \land \variable{6}{3}{5} \land \variable{4}{3}{6}
+        \land \variable{9}{3}{7}  \land \variable{1}{3}{8} \land \variable{2}{3}{9}
+        $}\\&&\scalebox{.75}{$
+        \land \variable{6}{4}{1}
+        \land \variable{9}{4}{6}
+        \land \variable{1}{4}{7}                           \land \variable{8}{4}{9}
+        \land \variable{5}{5}{1}                           \land \variable{3}{5}{3}
+        \land \variable{8}{5}{4}  \land \variable{7}{5}{5}
+        \land \variable{6}{5}{7}                           \land \variable{9}{5}{9}
+        \land \variable{5}{6}{5}
+        \land \variable{7}{6}{8} \land \variable{4}{6}{9}
+        $}\\&&\scalebox{.75}{$
+        \land \variable{1}{7}{2} \land \variable{9}{7}{3}
+        \land \variable{4}{7}{4}
+        \land \variable{5}{7}{9}
+        \land \variable{9}{8}{4}
+        \land \variable{2}{8}{7}  \land \variable{4}{8}{8} \land \variable{3}{8}{9}
+        \land \variable{2}{9}{3}
+        \land \variable{6}{9}{4}  \land \variable{8}{9}{5} \land \variable{3}{9}{6}
+        \land \variable{7}{9}{7}
+        $}
+      \\
+      \mathcal{V} & \eqdef & \displaystyle
+      \bigwedge_{i=1}^{n^2} \bigwedge_{j=1}^{n^2} \bigwedge_{v=1}^{n^2} \bigwedge_{w=v+1}^{n^2}  \left( \lnot \variable{v}{i}{j} \lor \lnot \variable{w}{i}{j}  \right)
+      \\
+      \mathcal{L} & \eqdef & \displaystyle
+      \bigwedge_{i=1}^{n^2} \bigwedge_{v=1}^{n^2} \left(\bigvee_{j=1}^{n^2}  \variable{v}{i}{j} \right)
+      \\
+      \mathcal{C} & \eqdef & \displaystyle
+      \bigwedge_{j=1}^{n^2} \bigwedge_{v=1}^{n^2} \left(\bigvee_{i=1}^{n^2}  \variable{v}{i}{j} \right)
+      \\
+      \mathcal{B} & \eqdef & \displaystyle
+      \bigwedge_{\ell=0}^{n-1} \bigwedge_{c=0}^{n-1} \bigwedge_{v=1}^{n^2} \left(\bigvee_{i=\ell n+1}^{\ell n + n} \bigvee_{j=cn+1}^{c n + n}  \variable{v}{i}{j} \right)
+      \\
+    \end{array}
+    $$
+  }
+
+  \obAlertBlock<1>[y=-22mm, anchor=north]{Que signifient}{
+    \begin{itemize}
+    \item
+      $\bigwedge_{v=1}^{n^2} \bigwedge_{w=v+1}^{n^2}  \left( \lnot \variable[alert]{v}{i}{j} \lor \lnot \variable[alert]{w}{i}{j}  \right)$ ?
+      \quad $\mathcal{V}$ ?
+      \quad $\bigvee_{j=1}^{n^2}  \variable[alert]{1}{1}{j}$ ?
+      \quad $\mathcal{L}$ ?
+    \item $\varphi$ ?
+    \end{itemize}
+  }
+
+  \obAlertBlock<2-3>[y=-22mm, anchor=north]{Deux propositions équivalentes}{
+    \begin{itemize}
+    \item $\varphi \in \POS\SAT$
+    \item La grille de Sudoku est gagnable
+    \end{itemize}
+  }
+
+  
+  \onAlertBlock<4->[y=-22mm, anchor=north]{Analyse}{
+    \begin{itemize}
+    \item On a $\varphi \in \POS\SAT$
+    \item On a $\Sudoku \leq_p \SAT$
+    \end{itemize}
+  }
+
+  \on<2-3>[bottom=5mm, x=30mm]{
+    \begin{tikzpicture}[2Darray, size=5mm, every cell/.style={draw=none}]
+      \newcolumn[repeat=3] \newcolumn[skip=1pt] \newcolumn[repeat=2] \newcolumn[skip=1pt] \newcolumn[repeat=2]
+      \newrow   [repeat=3] \newrow   [skip=1pt] \newrow   [repeat=2] \newrow   [skip=1pt] \newrow   [repeat=2]
+      \symbolstyle[fill=alert!15, draw=black]{S}{}
+      \symbolstyle[draw=black]{E}{}
+      \symbolmatrix{
+        {S,E,E,S,S,E,E,S,E},
+        {E,E,E,E,E,E,E,E,S},
+        {S,E,E,S,S,S,S,S,S},
+        {S,E,E,E,E,S,S,E,S},
+        {S,E,S,S,S,E,S,E,S},
+        {E,E,E,E,S,E,E,S,S},
+        {E,S,S,S,E,E,E,E,S},
+        {E,E,E,S,E,E,S,S,S},
+        {E,E,S,S,S,S,S,E,E}}
+      \moveto{0}{0}
+      \alt<3->{
+        \arraymatrix{
+          {9,7,4,1,3,2,5,8,6},
+          {2,6,1,5,9,8,4,3,7},
+          {8,3,5,7,6,4,9,1,2},
+          {6,2,7,3,4,9,1,5,8},
+          {5,4,3,8,7,1,6,2,9},
+          {1,9,8,2,5,6,3,7,4},
+          {3,1,9,4,2,7,8,6,5},
+          {7,8,6,9,1,5,2,4,3},
+          {4,5,2,6,8,3,7,9,1}}
+      }{
+        \arraymatrix{
+          {9, , ,1,3, , ,8, },
+          { , , , , , , , ,7},
+          {8, , ,7,6,4,9,1,2},
+          {6, , , , ,9,1, ,8},
+          {5, ,3,8,7, ,6, ,9},
+          { , , , ,5, , ,7,4},
+          { ,1,9,4, , , , ,5},
+          { , , ,9, , ,2,4,3},
+          { , ,2,6,8,3,7, , }}
+      }      
+    \end{tikzpicture}
+  }
+
+  \ob<4->[bottom,     x=30mm]{$= \{v \mid \mu(v) = \True\}$}
+  \ob<4->[bottom=5mm, x=30mm]{\scalebox{.6}{$\left\{
+      \begin{array}{@{~}c@{\,}c@{\,}c@{\quad}c@{\,}c@{\,}c@{\quad}c@{\,}c@{\,}c@{~}}
+        \variable[alert]  {9}{1}{1}, & \variable[example]{7}{1}{2}, & \variable[example]{4}{1}{3}, &
+        \variable[alert]  {1}{1}{4}, & \variable[alert]  {3}{1}{5}, & \variable[example]{2}{1}{6}, &
+        \variable[example]{5}{1}{7}, & \variable[alert]  {8}{1}{8}, & \variable[example]{6}{1}{9}, \\[3mm]
+        \variable[example]{2}{2}{1}, & \variable[example]{6}{2}{2}, & \variable[example]{1}{2}{3}, &
+        \variable[example]{5}{2}{4}, & \variable[example]{9}{2}{5}, & \variable[example]{8}{2}{6}, &
+        \variable[example]{4}{2}{7}, & \variable[example]{3}{2}{8}, & \variable[alert]  {7}{2}{9}, \\[3mm]
+        \variable[alert]  {8}{3}{1}, & \variable[example]{3}{3}{2}, & \variable[example]{5}{3}{3}, &
+        \variable[alert]  {7}{3}{4}, & \variable[alert]  {6}{3}{5}, & \variable[alert]  {4}{3}{6}, &
+        \variable[alert]  {9}{3}{7}, & \variable[alert]  {1}{3}{8}, & \variable[alert]  {2}{3}{9}, \\[6mm]
+        \variable[alert]  {6}{4}{1}, & \variable[example]{2}{4}{2}, & \variable[example]{7}{4}{3}, &
+        \variable[example]{3}{4}{4}, & \variable[example]{4}{4}{5}, & \variable[alert]  {9}{4}{6}, &
+        \variable[alert]  {1}{4}{7}, & \variable[example]{5}{4}{8}, & \variable[alert]  {8}{4}{9}, \\[3mm]
+        \variable[alert]  {5}{5}{1}, & \variable[example]{4}{5}{2}, & \variable[alert]  {3}{5}{3}, &
+        \variable[alert]  {8}{5}{4}, & \variable[alert]  {7}{5}{5}, & \variable[example]{1}{5}{6}, &
+        \variable[alert]  {6}{5}{7}, & \variable[example]{2}{5}{8}, & \variable[alert]  {9}{5}{9}, \\[3mm]
+        \variable[example]{1}{6}{1}, & \variable[example]{9}{6}{2}, & \variable[example]{8}{6}{3}, &
+        \variable[example]{2}{6}{4}, & \variable[alert]  {5}{6}{5}, & \variable[example]{6}{6}{6}, &
+        \variable[example]{3}{6}{7}, & \variable[alert]  {7}{6}{8}, & \variable[alert]  {4}{6}{9}, \\[6mm]
+        \variable[example]{3}{7}{1}, & \variable[alert]  {1}{7}{2}, & \variable[alert]  {9}{7}{3}, &
+        \variable[alert]  {4}{7}{4}, & \variable[example]{2}{7}{5}, & \variable[example]{7}{7}{6}, &
+        \variable[example]{8}{7}{7}, & \variable[example]{6}{7}{8}, & \variable[alert]  {5}{7}{9}, \\[3mm]
+        \variable[example]{7}{8}{1}, & \variable[example]{8}{8}{2}, & \variable[example]{6}{8}{3}, &
+        \variable[alert]  {9}{8}{4}, & \variable[example]{1}{8}{5}, & \variable[example]{5}{8}{6}, &
+        \variable[alert]  {2}{8}{7}, & \variable[alert]  {4}{8}{8}, & \variable[alert]  {3}{8}{9}, \\[3mm]
+        \variable[example]{4}{9}{1}, & \variable[example]{5}{9}{2}, & \variable[alert]  {2}{9}{3}, &
+        \variable[alert]  {6}{9}{4}, & \variable[alert]  {8}{9}{5}, & \variable[alert]  {3}{9}{6}, &
+        \variable[alert]  {7}{9}{7}, & \variable[example]{9}{9}{8}, & \variable[example]{1}{9}{9}
+      \end{array}
+      \right\}$}
+  }
+
+\end{frame}
+
+\endgroup
+\endinput

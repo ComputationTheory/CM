@@ -3,43 +3,64 @@
 
 \begingroup
 
+\SetKwProblem{Halt}{Halt}
+\SetKwProblem{Conformance}{Conformance}
+
 \begin{frame}{Équivalence en calculabilité}
 
-  \vspace{-2mm}
-  \begin{block}{Propriété -- $\leq_m$ n'est pas une relation d'ordre ni d'équivalence}
-    \begin{itemize}
-    \item $\leq_m$ n'est pas antisymétrique. 
-      \begin{itemize}
-      \item Par exemple, on a \example{$\textsc{Halt} \leq_m \textsc{Halt-}\varepsilon$} et \example{$\textsc{Halt-}\varepsilon \leq_m \textsc{Halt}$}
-      \end{itemize}
-    \item $\leq_m$ n'est pas symétrique. 
-      \begin{itemize}
-      \item Par exemple, \example{$\mathcal{L}(a^\star b^\star) \leq_m \textsc{Universal}$}, mais \example{$\textsc{Universal} \not\leq_m \mathcal{L}(a^\star b^\star)$}
-      \end{itemize}
-    \end{itemize}
-  \end{block}
-
-  \vspace{-2mm}
-  \begin{block}{Définition -- Degrés de calculabilité}
-    Soient $A, B \in \textsc{lang}$ deux problèmes de décision.
+  \onBlock[top=-3mm]{Définition -- Degrés de calculabilité}{
+    Soient $A, B \in \LANG$ deux problèmes de décision.
     
-    On dit que \structure{$A$ est équivalent à $B$}, noté \alert{$A \equiv_m B$} si :
-    $$\alert{A \leq_m B \quad \text{et} \quad B \leq_m A}$$
-  \end{block}
+    On dit que \structure{$A$ est équivalent à $B$}, noté \alert{$A \equiv_m B$} si
+    $\alert{A \leq_m B \quad \text{et} \quad B \leq_m A}$
 
-  \begin{itemize}
-    \item \vspace{-2mm} $\equiv_m$ est une \structure{relation d'équivalence} sur $\textsc{lang}$.
-    \item Les \structure{classes d'équivalence} sont appelées des \alert{degrés de calculabilité}
-    \item $\leq_m$ décrit une \structure{relation d'ordre} sur les degrés de calculabilité
-  \end{itemize}
+    \begin{itemize}
+    \item $\equiv_m$ est une \structure{relation d'équivalence} sur $\LANG$.
+    \item Les \structure{classes d'équivalence} $[A]_m$ sont appelées des \alert{degrés de calculabilité}
+    \item $\leq_m$ induit une \structure{relation d'ordre} sur les degrés de calculabilité
+    \end{itemize}
 
-  \vspace{2mm}
-  \structure{Intuition :} si $A \equiv_m B$, alors $A$ et $B$ ont \og \emph{la même difficulté} \fg
+    \vspace{2mm}
+    \structure{Intuition :} si $A \equiv_m B$, alors $A$ et $B$ ont \og \emph{la même difficulté} \fg
 
-  \vspace{2mm}
-  \example{Exemple :} 
-  $\textsc{Universal} \equiv_m \textsc{Entscheidungsproblem}\equiv_m  \textsc{Halt} \equiv_m \textsc{pcp}$. 
+    \vspace{2mm}
+    \example{Exemple :} 
+    $\Univ \equiv_m \Halt \equiv_m \Halt[\varepsilon]$. 
+  }
 
+  \on[y=-25mm]{
+    \begin{tikzpicture}[x=13mm, y=6mm, align=center, font=\small, -latex]
+      \node (1) at (1, 4) {$\mathcal{L}(a^\star b^\star)$};
+      \node (2) at (1, 2) {$\{a^n b^n \mid n\in \mathbb{N}\}$};
+      \node (3) at (3, 3) {$\Univ$};
+      \node (4) at (4, 5) {$\Halt[\varepsilon]$};
+      \node (5) at (5, 3) {$\Halt$};
+      \node (6) at (3, 1) {$\overline{\Univ}$};
+      \node (7) at (5, 1) {$\overline{\Halt}$};
+      \node (8) at (7, 3) {$\Conformance[\mathcal{L}(a^\star)]$};
+
+      \path (1) edge[bend left=10pt] (2);  \path (2) edge[bend left=10pt] (1);
+      \path (3) edge[bend left=10pt] (4);  \path (4) edge[bend left=10pt] (3);
+      \path (3) edge[bend left=10pt] (5);  \path (5) edge[bend left=10pt] (3);
+      \path (4) edge[bend left=10pt] (5);  \path (5) edge[bend left=10pt] (4);
+      \path (6) edge[bend left=10pt] (7);  \path (7) edge[bend left=10pt] (6);
+      \path (4) edge[bend left=10pt]  (8);
+      \path (5) edge                  (8);
+      \path (7) edge[bend right=10pt] (8);
+      \path (1) edge[bend left=10pt]  (4);
+      \path (2) edge                  (3);
+      \path (2) edge[bend right=10pt] (6);
+
+      \begin{scope}[background]
+        \node[draw=example!50, fill=example!10, inner sep=3pt, rounded corners, fit=(1)(2)]    (A) {};
+        \node[draw=example!50, fill=example!10, inner sep=3pt, rounded corners, fit=(3)(4)(5)] (B) {};
+        \node[draw=example!50, fill=example!10, inner sep=3pt, rounded corners, fit=(6)(7)]    (C) {};
+        \node[draw=example!50, fill=example!10, inner sep=3pt, rounded corners, fit=(8)]       (D) {};
+      \end{scope}
+
+    \end{tikzpicture}
+  }
+  
 \end{frame}
 
 \endgroup

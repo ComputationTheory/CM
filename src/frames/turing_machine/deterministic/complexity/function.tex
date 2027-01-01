@@ -3,21 +3,28 @@
 
 \begingroup
 
+\SetKwClass{FDTIME}{fdtime}
+\SetKwClass{FDSPACE}{fdspace}
+\SetKwClass{FP}{fp}
+\SetKwClass{FEXPTIME}{fexptime}
+\SetKwClass{FPSPACE}{fpspace}
+\SetKwClass{FEXPSPACE}{fexpspace}
+
 \begin{frame}{Complexité d'une fonction calculable}
   
   \onBlock[top=-2mm]{Classes de complexité d'une fonction calculable}{
     Soit $f$ une suite de $\mathbb{N}$ dans $\mathbb{N}$. 
     On définit les \structure{classes de complexité} : 
-    \begin{description}[$\textsc{fdspace}(f)$ :]
-    \item[$\textsc{fdtime}(f)$ :] les fonctions calculables en temps $\mathcal{O}(f)$ \structure{par une MTD} :
+    \begin{description}[$\FDSPACE(f)$ :]
+    \item[$\FDTIME(f)$ :] les fonctions calculables en temps $\mathcal{O}(f)$ \structure{par une MTD} :
       
       \vspace{-2mm}
-      $$\alert{\textsc{fdtime}(f) \eqdef \{\structure{\alert{g} \mid \exists M, g = \mathcal{F}(M) \land \alert{T_M \in \mathcal{O}(f)}} \}}$$
+      $$\alert{\FDTIME(f) \eqdef \{\structure{\alert{g} \mid \exists M, g = \mathcal{F}(M) \land \alert{T_M \in \mathcal{O}(f)}} \}}$$
 
-    \item[$\textsc{fdspace}(f)$ :] les fonctions calculables en espace $\mathcal{O}(f)$ \structure{par une MTD} :
+    \item[$\FDSPACE(f)$ :] les fonctions calculables en espace $\mathcal{O}(f)$ \structure{par une MTD} :
 
       \vspace{-2mm}
-      $$\alert{\textsc{fdspace}(f) \eqdef \{\structure{\alert{g} \mid \exists M, g = \mathcal{F}(M) \land \alert{S_M \in \mathcal{O}(f)}} \}}$$
+      $$\alert{\FDSPACE(f) \eqdef \{\structure{\alert{g} \mid \exists M, g = \mathcal{F}(M) \land \alert{S_M \in \mathcal{O}(f)}} \}}$$
 
     \end{description}
   }
@@ -34,13 +41,13 @@
       
       \moverow
       \cell {Complexité\\ temporelle};
-      \cell {$\alert{\displaystyle \textsc{fp}        \eqdef \bigcup_{k\in \mathbb{N}} \textsc{fdtime}\left(n^k\right)}$};
-      \cell {$\alert{\displaystyle \textsc{fexptime}  \eqdef \bigcup_{k\in \mathbb{N}} \textsc{fdtime}\left(2^{n^k}\right)}$};
+      \cell {$\alert{\displaystyle \FP        \eqdef \bigcup_{k\in \mathbb{N}} \FDTIME\left(n^k\right)}$};
+      \cell {$\alert{\displaystyle \FEXPTIME  \eqdef \bigcup_{k\in \mathbb{N}} \FDTIME\left(2^{n^k}\right)}$};
 
       \moverow
       \cell {Complexité\\ spatiale};
-      \cell {$\alert{\displaystyle \textsc{fpspace}   \eqdef \bigcup_{k\in \mathbb{N}} \textsc{fdspace}\left(n^k\right)}$};
-      \cell {$\alert{\displaystyle \textsc{fexpspace} \eqdef \bigcup_{k\in \mathbb{N}} \textsc{fdspace}\left(2^{n^k}\right)}$};
+      \cell {$\alert{\displaystyle \FPSPACE   \eqdef \bigcup_{k\in \mathbb{N}} \FDSPACE\left(n^k\right)}$};
+      \cell {$\alert{\displaystyle \FEXPSPACE \eqdef \bigcup_{k\in \mathbb{N}} \FDSPACE\left(2^{n^k}\right)}$};
     \end{tikzpicture}
   }
   

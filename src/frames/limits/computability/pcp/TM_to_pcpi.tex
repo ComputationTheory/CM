@@ -3,6 +3,8 @@
 
 \begingroup
 
+\SetKwProblem{PCPI}{pcpi}
+
 \begin{frame}{Généralisation aux machines de Turing}
   
   \onExampleBlock[left=.5\textwidth,top=-5mm] {Exemple -- $\{a^{n+1} b^n \mid n\in \mathbb{N}\}$}{\footnotesize
@@ -85,7 +87,7 @@
   }
   
   \obAlertBlock<9>[y=-1cm,anchor=north] {Objectif}{\centering
-    Concevoir une instance du PCPI dont les solutions encodent l'exécution de la machine de Turing sur le mot $aab$.
+    Concevoir une instance du \PCPI{} dont les solutions encodent l'exécution de la machine de Turing sur le mot $aab$.
   }
   
   \obBlock<10>[y=-1cm,anchor=north] {Encoder l'exécution
@@ -148,7 +150,7 @@
     $$
   }
 
-  \onBlock<17>[y=-1cm,anchor=north] {Solution au PCPI}{\scriptsize
+  \onBlock<17>[y=-1cm,anchor=north] {Solution au \PCPI}{\scriptsize
     $$
     \VDomino[1.20cm]{\langle\phantom{, 0, aab \rangle \leadsto\langle}}{\langle, 0, aab \rangle \leadsto\langle}\, 
     %                                                                                                            

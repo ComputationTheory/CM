@@ -3,12 +3,6 @@
 
 \begingroup
 
-\SetKwFunction{Ecrire}{ecrire}
-\SetKwFunction{Decider}{decider}
-\SetKwFunction{SDecider}{semidec}
-\SetKwFunction{Enumerer}{enumerer}
-\SetKwFunction{Calculer}{calculer}
-
 \begin{frame}{Machine de Turing déterministe (MTD)}
 
   \on[text, top=-1mm]{
@@ -47,7 +41,7 @@
 
     \vspace{2mm}
     \begin{algorithm}[H]\small
-      \Algo{$\Decider_L(u\in \Sigma^\star) \in \mathbb{B}$}{
+      \Fun{$L.\Decide(u\in \Sigma^\star) \in \mathbb{B}$}{
         \Return $u \in L$\;
       }
     \end{algorithm}
@@ -65,7 +59,7 @@
 
     \vspace{2mm}
     \begin{algorithm}[H]\small
-      \Algo{$\SDecider_L(u\in \Sigma^\star)  \in \mathbb{B}$}{
+      \Fun{$L.\SDecide(u\in \Sigma^\star)  \in \mathbb{B}$}{
         \lIf{$u \in L$}{\Return \True}
         \lWhile{\True}{}
       }

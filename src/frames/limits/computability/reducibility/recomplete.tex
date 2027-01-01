@@ -3,51 +3,41 @@
 
 \begingroup
 
-\begin{frame}{Difficulté du problème universel}
+\begin{frame}{Difficulté et complétude en calculabilité}
 
-  \vspace{-3mm}
-  \begin{block}{Définitions -- \textsc{re}-difficulté et \textsc{re}-complétude}
-    \vspace{-1mm}
-    Soit $A \in \textsc{lang}$ un problème de décision. On dit que : 
+  \onBlock[top=-5mm]{Définitions -- \RE-difficulté et \RE-complétude}{
+    Soit $A \in \LANG$ un problème de décision. On dit que :
     \begin{itemize}
-    \item $A$ est \structure{\textsc{re}-difficile} si tout problème de \textsc{re} se réduit à $A$ : 
-      $\alert{\forall P \in \textsc{re},~ P \leq_m A}$
+    \item $A$ est \structure{\RE-difficile} si $\alert{\forall P \in \RE,~ P \leq_m A}$
       \begin{itemize}
-      \item\structure{Intuition.} $A$ est au moins aussi difficile que tous les problèmes de \textsc{re}
+      \item \structure{Intuition.} $A$ est au moins aussi difficile que tous les problèmes de \RE
       \end{itemize}
-    \item $A$ est \structure{\textsc{re}-complet} si $A \in \textsc{re}$ et $A$ est \structure{\textsc{re}-difficile}
+    \item $A$ est \structure{\RE-complet} si $A \in \RE$ et $A$ est \structure{\RE-difficile}
       \begin{itemize}
-      \item\structure{Intuition.} $A$ est le plus difficile des problèmes de \textsc{re}
+      \item \structure{Intuition.} $A$ est parmi les problèmes les plus difficiles de \RE
       \end{itemize}
     \end{itemize}
-    Ainsi, le degré des problèmes \textsc{re}-complets est le maximum de $\textsc{re}$ pour $\le_m$. 
-  \end{block}
+  }
 
-  \pause
-  \begin{block}{Théorème -- \textsc{re}-complétude de \textsc{Universal}}
-    \vspace{-1mm}
-    Pour tout encodage effectif $\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle$, \alert{$\textsc{Universal}_{\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle}$ est \textsc{re}-complet}. 
+  \onBlock<2->[bottom=-2mm]{Propriété -- Degré des problèmes \RE-complets}{
+    Si elle est non vide, la classe \Complete\RE\ forme un degré de calculabilité.
 
-    \vspace{2mm}
-    \structure{Démonstration.} Soit $P \in \textsc{re}$. Il existe une machine $M_P$ qui semi-décide $P$.
-
-    On a la réduction $f$ de $P$ vers $\textsc{Universal}$ suivante :
-    $$\alert{f : \left\{\begin{array}{rcl}
-      \mathcal{I}(P) & \rightarrow & \mathcal{I}(\textsc{Universal}) \\
-      x              & \mapsto     & \langle M_P, x \rangle \\
-      \end{array}\right.}$$ 
-    
-    \begin{itemize}
-    \item\vspace{-2mm} $f$ est calculable (transformation syntaxique)
-    \item $\forall x \in \mathcal{I}(P), \quad
-      \alert{f(x) \in \textsc{pos}(\textsc{Universal})}
-      \quad\Leftrightarrow \quad
-      x \in \llbracket M_P \rrbracket
-      \quad\Leftrightarrow\quad
-      \alert{x \in \textsc{pos}(P)}$
-    \end{itemize}
-  \end{block}
-
+    \begin{structuredargument}
+      \Soitx{$A \in \Complete\RE$}{$\Complete\RE = [A]_m$}{
+        \Soitx{$B \in \Complete\RE$}{$B \in [A]_m$.}{
+          \OnA $A \leq_m B$ \Justification{\Car* $A \in \RE$ et $B\in\Hard\RE$.}
+          \OnA $B \leq_m A$ \Justification{\Car* $B \in \RE$ et $A\in\Hard\RE$.}
+        }
+        \Soitx{$B \in [A]_m$}{$B \in \Complete\RE$.}{
+          \OnA $B \in \Hard\RE$
+          \Justification{\Car* $A \leq_m B$ et $A\in\Hard\RE$.}
+          \OnA $B \in \RE$
+          \Justification{\Car* $B \leq_m A$ et $A \in \RE$.}
+        }
+      }
+    \end{structuredargument}
+  }
+  
 \end{frame}
 
 \endgroup

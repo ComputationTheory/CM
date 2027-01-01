@@ -11,12 +11,11 @@
     Soient $A$ et $B$ deux problèmes de décision.
 
     Une \structure{réduction de Turing de $A$ vers $B$} est un algorithme
-    $\alert{\Decide_A}$ qui :
+    $\alert{A.\Decide}$ qui :
     \begin{itemize}
-    \item prend en entrée une instance $u \in \mathcal{I}(A)$
-    \item peut appeler une fonction $\alert{\Decide_B}$ qui décide $B$
-    \item termine toujours et retourne $\True$ si, et seulement si,
-      $u \in \textsc{pos}(A)$
+    \item prend en entrée une instance $u \in \INST{A}$
+    \item peut appeler une fonction $\alert{B.\Decide}$ qui décide $B$
+    \item termine toujours et retourne $\True$ si, et seulement si, $u \in \POS{A}$
     \end{itemize}
   }
 
@@ -24,8 +23,8 @@
     Pour tout problème $A$, il existe une réduction de Turing
     de $\overline{A}$ vers $A$ :
     \begin{algorithm}[H]
-      \lFun{$\Decide_{\overline{A}}(u \in \mathcal{I}(A))$}{
-        \Return $\lnot \Decide_A(u)$\;
+      \lFun{$\overline{A}.\Decide(u \in \INST{A})$}{
+        \Return $\lnot A.\Decide(u)$\;
       }
     \end{algorithm}
   }

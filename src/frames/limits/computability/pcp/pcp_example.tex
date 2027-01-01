@@ -4,10 +4,12 @@
 \begingroup
 
 \newcommand\sep{\,\mathord{\circ}\,}
+\SetKwProblem{PCP}{pcp}
+\SetKwProblem{PCPI}{pcpi}
 
 \begin{frame}{Un exemple plus compliqué}
 
-  \onExampleBlock[top]{L'instance de \textsc{pcp} sur $\{a, b, \circ\}$ suivante a-t-elle une solution ?}{
+  \onExampleBlock[top]{L'instance de \PCP\ sur $\{a, b, \circ\}$ suivante a-t-elle une solution ?}{
     $$D = \left\{\begin{array}{c}
     \VDomino[1.7]{\sep b \sep b \sep a \phantom{\sep}}{\sep \phantom{a} b\sep b \phantom{\sep} \sep},
     \VDomino[1.7]{\sep \sep}{\phantom{\sep}\sep},                                                       \vspace{1mm}\\
@@ -28,7 +30,7 @@
       \VDomino[1.5]{\sep \sep}{\phantom{\sep}\sep}
       $
     \item[Initialisation :] le premier domino est forcément $\VDomino[1.7]{\sep b \sep b \sep a \phantom{\sep}}{\sep \phantom{a} b\sep b \phantom{\sep} \sep}$
-    \item[Remarque :] L'instance du \textsc{pcpi}
+    \item[Remarque :] L'instance du \PCPI\
       $\left\langle D=\left\{
       \VDomino[.9]{a}{baa},
       \VDomino[.9]{ab}{aa},
@@ -47,7 +49,7 @@
       
     \end{description}
   }
-  
+
 \end{frame}
 
 \endgroup

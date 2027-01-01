@@ -8,15 +8,15 @@
   \onBlock[top=-4mm]{Théorème -- Inclusion des classes de complexité}{
     \vspace{-3mm}\large
     $$
-    \alert{\textsc{p} \subseteq \textsc{np} \subseteq \textsc{exptime}}
+    \alert{\ClassP \subseteq \NP \subseteq \EXPTIME}
     $$
   }
 
   \onBlock[bottom=-3mm]{Démonstration}{
     \begin{structuredargument}
-      \OnA \Relation{\textsc{p}}{\subseteq}{\textsc{np}} \Justification{\Car* toute MTD est une MTND.}
-      \Soitx{$L \in \textsc{np}$}{$\textsc{np} \subseteq \textsc{exptime}$.}{
-        \Notons $M$ (MTND), $p$ (polynome) \TelsQue* $L = \mathcal{L}(M) \land NT_M(n) \leq p(n)$.\;
+      \OnA \Relation{\ClassP}{\subseteq}{\NP} \Justification{\Car* toute MTD est une MTND.}
+      \Soitx{$L \in \NP$}{$\NP \subseteq \EXPTIME$.}{
+        \Notons $M$ (MTND), $p$ (polynôme) \TelsQue* $L = \mathcal{L}(M) \land NT_M(n) \leq p(n)$.\;
         \Posons $d = \max(2, |\rightarrow_M|)$.\;
         \Notons $M_D$ la déterminisation de $M$, en limitant la profondeur à $p(n)$.\;
         L'arbre d'exploration possède au plus $\mathcal{O}(d^{p(n)})$ nœuds :
@@ -46,9 +46,9 @@
         \end{tikzpicture}
         \end{center}
         \vspace{-2mm}
-        \Donc $T_{M_D}(n) \in \mathcal{O}\left(d^{p(n)} \times \textsc{poly}\right)$
+        \Donc $T_{M_D}(n) \in \mathcal{O}\left(d^{p(n)} \times \POLY\right)$
         \Justification{\Car* coût polynomial par nœud.}
-        \Donc $L \in \textsc{exptime}$
+        \Donc $L \in \EXPTIME$
         \Justification{\Car* $M_D$ décide $L$.}
       }
     \end{structuredargument}

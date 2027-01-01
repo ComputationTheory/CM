@@ -3,10 +3,6 @@
 
 \begingroup
 
-\SetKwFunction{Enumere}{enumere}
-\SetKwFunction{Reconnait}{reconnait}
-\SetKwFunction{Generer}{generer}
-
 \begin{frame}{Reconnaissance et génération}
 
   \onBlock[top=-4mm]{Théorème -- Langages de type 0}{
@@ -25,9 +21,9 @@
           \Posons $G$ la MTND suivante : 
           \begin{minipage}{.9\linewidth}
             \begin{algorithm}[H]
-              \Fun{$\Generer_{\mathcal{L}(M)}()$}{
-                \Let $u \in \Sigma^\star$; \tcp*[l]{Choix non déterministe}
-                \lIf{$M.\Reconnait(u)$}{\Return $u$;}
+              \Fun{$L.\Generate()$}{
+                \Let $u \leftarrow \Choisir(\Sigma^\star)$\;
+                \lIf{$M.\Recognize(u)$}{\Return $u$}
               }
               \OnA $\mathcal{L}_G(G) = \mathcal{L}(M) = L$.\;
               \Donc $L$ est généré par une MTND.

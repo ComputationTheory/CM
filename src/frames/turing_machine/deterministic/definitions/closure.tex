@@ -10,29 +10,29 @@
 \begin{frame}{Complémentaire d'un problème de décision}
 
   \onBlock[top=-2mm]{Définition -- Classe des complémentaires}{
-    Soit $\mathcal{C} \subseteq \textsc{lang}$ une classe de langages.\\
-    On définit la \structure{classe des complémentaires} de $\mathcal{C}$, notée $\alert{\textsc{co-}\mathcal{C}}$ par :
-    $$\alert{\textsc{co-}\mathcal{C} \quad\eqdef\quad \left\{\overline{L} \mid L \in \mathcal{C}\right\}}.$$
+    Soit $\mathcal{C} \subseteq \LANG$ une classe de langages.\\
+    On définit la \structure{classe des complémentaires} de $\mathcal{C}$, notée $\alert{\Co\mathcal{C}}$ par :
+    $$\alert{\Co\mathcal{C} \quad\eqdef\quad \left\{\overline{L} \mid L \in \mathcal{C}\right\}}.$$
   }
 
-  \onBlock[y=-3mm, left=.6\textwidth]{Remarque -- \textsc{r}, \textsc{re} et \textsc{co-re}}{
+  \onBlock[y=-3mm, left=.6\textwidth]{Remarque -- $\ClassR$, $\RE$ et $\Co\RE$}{
     Soit $L$ un langage. À la question \og $u \in L$\fg, \\
     on sait toujours répondre :
-    \begin{description}[$L \in \textsc{co-re}$ :]
-    \item[$L \in \textsc{re}$ :] \og \structure{oui} \fg si $u \in L$
-    \item[$L \in \textsc{co-re}$ :] \og \structure{non} \fg si $u \notin L$
-    \item[$L \in \textsc{r}$ :] \og \structure{oui} \fg ou \og \structure{non} \fg 
+    \begin{description}[$L \in \Co\RE$ :]
+    \item[$L \in \RE$ :] \og \structure{oui} \fg si $u \in L$
+    \item[$L \in \Co\RE$ :] \og \structure{non} \fg si $u \notin L$
+    \item[$L \in \ClassR$ :] \og \structure{oui} \fg ou \og \structure{non} \fg 
     \end{description}
   }
 
-  \onBlock[bottom=5mm, left=.6\textwidth]{Théorème -- Caractérisation de \textsc{r}}{
+  \onBlock[bottom=5mm, left=.6\textwidth]{Théorème -- Caractérisation de \ClassR}{
     On a :
     $$\alert{
-      \textsc{r} = \textsc{re} \cap \textsc{co-re}
+      \ClassR = \RE \cap \Co\RE
     }.$$
   }
 
-  \on[text, bottom]{En particulier, $\textsc{r}$ est stable par complémentaire : \alert{$\textsc{r} = \textsc{co-r}$}.}
+  \on[text, bottom]{En particulier, $\ClassR$ est stable par complémentaire : \alert{$\ClassR = \Co\ClassR$}.}
   
   \on[y=-15mm, x=35mm]{
     \begin{tikzpicture}[x=10mm, y=10mm]
@@ -52,9 +52,9 @@
         \clip (-1.5,0) rectangle (3,-2);
         \draw[rotate=25, alert, fill=alert!20]          \theshape{1};
       \end{scope}
-      \node[alert]                              at ( 0.5, 0) {$\textsc{r} = \textsc{re} \cap \textsc{co-re}$};
-      \node[structure]                          at ( 1.5, 1) {$\textsc{re}$};
-      \node[example]                            at ( 1.5,-1) {$\textsc{co-re}$};
+      \node[alert]                              at ( 0.5, 0) {$\ClassR = \RE \cap \Co\RE$};
+      \node[structure]                          at ( 1.5, 1) {$\RE$};
+      \node[example]                            at ( 1.5,-1) {$\Co\RE$};
       \footnotesize
       \draw[black!60, densely dotted]      (-1.5,0) -- (2.75,0);
       \node[black!60, rotate=90, left ] at (-1.25,0) {symétrie par};

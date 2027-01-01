@@ -8,12 +8,12 @@
   \on[text, top]{
     On veut un formalisme $\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle$ où tout langage est représentable :
     \vspace{-1mm}
-    $$\alert{\forall L \in \textsc{lang},~ \exists u \in \mathcal{L},~ L = \llbracket u \rrbracket}$$
+    $$\alert{\forall L \in \LANG,~ \exists u \in \mathcal{L},~ L = \llbracket u \rrbracket}$$
   }
 
   \onBlock[y=20mm]{Théorème -- Corollaire du théorème de Cantor}{
     Il n'existe pas de formalisme $\langle \mathcal{L}, \llbracket \cdot \rrbracket \rangle$
-    où $\llbracket \cdot \rrbracket$ est surjective sur \textsc{lang}.
+    où $\llbracket \cdot \rrbracket$ est surjective sur \LANG.
   }
 
   \onAlertBlock[y=-1mm]{Démonstration}{
@@ -31,7 +31,7 @@
     \item La relation $x \bowtie y \eqdef x \in \llbracket y \rrbracket$ joue le rôle de ``est rasé par''.
     \item $y$ joue le rôle du barbier.
     \end{itemize}
-    $\mathcal{L}$ est \structure{dénombrable} et $\textsc{lang}$ est \structure{indénombrable}.
+    $\mathcal{L}$ est \structure{dénombrable} et $\LANG$ est \structure{indénombrable}.
   }
   
 \end{frame}

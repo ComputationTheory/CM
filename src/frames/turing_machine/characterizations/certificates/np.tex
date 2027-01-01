@@ -3,32 +3,32 @@
 
 \begingroup
 
-\begin{frame}{La classe \textsc{np}}
+\begin{frame}{La classe \NP}
 
   \onBlock[top=-3mm]{Corollaire -- Vérificateur polynomial}{
     \begin{itemize}
     \item
-      $L \in \alert{\textsc{np}}$ si, et seulement s'il existe $\mathcal{E}$ et un polynôme $p$ tels que :
+      $L \in \alert{\NP}$ si, et seulement s'il existe $\mathcal{E}$ et un polynôme $p$ tels que :
       $$
       \begin{array}{lr@{\qquad}c@{\qquad}l}
         &
-        \structure{L = \textsc{find}_{\mathcal{E}}}
+        \structure{L = \Find[\mathcal{E}]}
         & \land &
-        \structure{\textsc{verify}_{\mathcal{E}} \in \alert{\textsc{p}}}
+        \structure{\Verify[\mathcal{E}] \in \alert{\ClassP}}
         \\[1mm]
         \land \forall u\in L, \exists c,
         &
         \structure{|c| \leq p(|u|)}
         &\land&
-        \structure{\langle u,c\rangle\in\textsc{verify}_\mathcal{E}}
+        \structure{\langle u,c\rangle\in\Verify[\mathcal{E}]}
       \end{array}
       $$
     \item $c$ est appelé \alert{certificat polynomial} de $u \in L$
     \end{itemize}
   }
 
-  \onAlertBlock[bottom]{Montrer qu'un problème est dans \textsc{np}}{
-    On a deux méthodes pour prouver qu'un problème $L$ appartient à \textsc{np} :
+  \onAlertBlock[bottom]{Montrer qu'un problème est dans \NP}{
+    On a deux méthodes pour prouver qu'un problème $L$ appartient à \NP :
     \begin{enumerate}
     \item\vspace{2mm} Preuve d'après la définition :
       \begin{itemize}
@@ -41,7 +41,7 @@
       \item Décrire la forme d'un \alert{certificat $c$} qui justifie $u \in L$
       \item Justifier que \structure{$|c|$} est \alert{polynomial} en \structure{$|u|$}
       \item Donner un \structure{algorithme $A(u, c)$} qui \alert{décide} si $c$ est une solution pour $u$
-      \item Justifier que la \alert{$T_A$} est \alert{polynomiale}
+      \item Justifier que \alert{$T_A$} est \alert{polynomiale}
       \end{itemize}
     \end{enumerate}
   }

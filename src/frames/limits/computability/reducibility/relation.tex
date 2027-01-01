@@ -3,33 +3,31 @@
 
 \begingroup
 
+\SetKwProblem{Halt}{Halt}
+
 \begin{frame}{Relation de réductibilité}
 
-  \onBlock[top=-3mm, width=1.02\textwidth]{Définition -- Relation de réductibilité}{
-    Soient $A, B \in \textsc{lang}$ deux problèmes de décision.
+  \onBlock[top=-3mm]{Définition -- Relation de réductibilité}{
+    Soient $A, B \in \LANG$ deux problèmes de décision.
     
-    On dit que \structure{$A$ se réduit à $B$}, noté \alert{$A \leq_m B$} s'il existe une réduction de $A$ vers $B$. 
-
+    On dit que \structure{$A$ se réduit à $B$} (\alert{$A \leq_m B$}) s'il existe une réduction de $A$ vers $B$.
+    
     \vspace{2mm}
-    \structure{Intuition :} si $A \leq_m B$, alors $B$ est \og \emph{au moins aussi difficile} \fg que $A$
+    \structure{Intuition :} si $A \leq_m B$, alors $B$ est \og \emph{au moins aussi difficile} \fg que $A$.
   }
 
-  \onBlock[width=1.02\textwidth]{Propriétés -- $\leq_m$ est un \emph{préordre} sur \textsc{lang}}{
-    \begin{itemize}
-    \item $\leq_m$ est réflexive
-      \begin{itemize}
-      \item Pour tout problème $P$, \structure{l'identité sur $P$} est une réduction de $P$ vers $P$
-      \end{itemize}
-    \item $\leq_m$ est transitive
-      \begin{itemize}
-      \item Soient \structure{$f : P \rightarrow Q$} et \structure{$g : Q \rightarrow R$} deux réductions, \structure{$g \circ f : P \rightarrow R$} est une réduction
-      \end{itemize}
-    \end{itemize}
+  \onBlock<2>{Propriétés -- $\leq_m$ est un \emph{préordre} sur \LANG}{
+    \begin{description}[Non-antisymétrie :]
+    \item[Réflexivité :] $\forall P$, \structure{l'identité sur $\INST P$} est une réduction de $P$ vers $P$
+    \item[Non-antisymétrie :] par exemple, on a \example{$\Halt \leq_m \Halt[\varepsilon]$} et \example{$\Halt[\varepsilon] \leq_m \Halt$}
+    \item[Non-symétrie :] par exemple, \example{$\mathcal{L}(a^\star b^\star) \leq_m \Univ$}, mais \example{$\Univ \not\leq_m \mathcal{L}(a^\star b^\star)$}
+    \item[Transitivité :] la composée de deux réductions est une réduction
+    \end{description}
   }
 
-  \on[y=-30mm]{
+  \on<2>[y=-31mm]{
     \begin{tikzpicture}[scale=.75]
-      \footnotesize
+      \scriptsize
       \begin{scope}
         \clip (0,0) ellipse (2cm and 1cm);
 
@@ -149,7 +147,7 @@
       
       \path[-latex, thick] (1.9,.35)  edge[bend left]  node[above]{$f$}         (4.15,.25) ; 
       \path[-latex, thick] (6.9,.35)  edge[bend left]  node[above]{$g$}         (8.92,.4) ; 
-      \path[-latex, thick] (1.9,-.35) edge[bend right] node[below]{$g \circ f$} (9.55,-.25) ; 
+      \path[-latex, thick] (1.9,-.35) edge[bend right] node[above]{$g \circ f$} (9.55,-.25) ; 
     \end{tikzpicture}
   }
   

@@ -3,6 +3,9 @@
 
 \begingroup
 
+\SetKwClass{LINSPACE}{linspace}
+\SetKwClass{NLINSPACE}{nlinspace}
+
 \begin{frame}{Automates linéairement bornés}
 
   \onBlock[top=-4mm] {Définition -- Automate linéairement borné}{
@@ -24,10 +27,10 @@
     \centering
     Les \structure{automates linéairement \\ bornés non-déterministes}%
     \footnote{Problème ouvert :
-    \alert{$\textsc{nlinspace} \stackrel{?}{=} \textsc{linspace}$}} \\
+    \alert{$\NLINSPACE \stackrel{?}{=} \LINSPACE$}} \\
     reconnaissent exactement \\
-    la classe \alert{\textsc{cs}} des \\ \structure{langages contextuels}
-    $$\alert{\textsc{cs} = \textsc{nlinspace}}$$
+    la classe \alert{\CS} des \\ \structure{langages contextuels}
+    $$\alert{\CS = \NLINSPACE}$$
   }
   
   \onExampleBlock[right=.5\textwidth, y=6mm, anchor=north] {Exemple : $\{a^n b^n \mid n\in \mathbb{N}\}$}{}

@@ -9,13 +9,13 @@
     \begin{center}
       \structure{Les \alert{automates déterministes à deux piles} \\
         (extension du formalisme des automates à pile)\\
-        reconnaissent exactement la classe \textsc{re} des\\
+        reconnaissent exactement la classe $\RE$ des\\
         langages \alert{semi-décidables}}
     \end{center}
   }
 
-  \onExampleBlock[left=.5\textwidth,  y=9mm] {Machine de Turing}{}
-  \onExampleBlock[right=.5\textwidth, y=9mm]{Automate à deux piles}{}
+  \onExampleBlock[left=.5\textwidth,  y=9mm] {Machine de Turing}     {}
+  \onExampleBlock[right=.5\textwidth, y=9mm] {Automate à deux piles} {}
   
   \on[x=2mm, y=-1mm]{
     \begin{tikzpicture}[word, size=6mm]
@@ -65,7 +65,7 @@
       \path                  (a) edge               node         {\smTMtransR{a}{\blank}}      (b);
       \path                  (b) edge[loop right]   node         {\smTMtransR{x}{x}}           (b);
       \path                  (b) edge               node         {\smTMtransL{\blank}{\blank}} (c);
-      \path                  (c) edge               node         {\smTMtransR{b}{\blank}}      (d);
+      \path                  (c) edge               node         {\smTMtransL{b}{\blank}}      (d);
       \path                  (d) edge[loop left]    node         {\smTMtransL{x}{x}}           (d);
       \path                  (d) edge               node         {\smTMtransR{\blank}{\blank}} (a);
       \path                  (a) edge               node         {\smTMtransL{\blank}{\blank}} (e);
@@ -91,7 +91,7 @@
   }
 
   \on[text, bottom]{
-    \structure{À vous de jouer :} Mq. les \structure{automates à file} reconnaissent les langages \textsc{re}.
+    \structure{À vous de jouer :} Mq. les \structure{automates à file} reconnaissent les langages \RE.
   }
   
 \end{frame}
