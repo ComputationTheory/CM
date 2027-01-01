@@ -13,9 +13,9 @@
     \end{itemize}
   }
 
-  \onExampleBlock[y=5mm]{Exemple}{}
+  \onExampleBlock[y=6mm]{Exemple}{}
 
-  \on[y=-5mm, x=-.20\textwidth]{
+  \on[y=-4mm, x=-.20\textwidth]{
     \begin{tikzpicture}[automaton]
       \state[initial]   (0) at (0,0)  {$0$}; 
       \state[accepting] (1) at (1,0)  {$1$};
@@ -24,7 +24,7 @@
     \end{tikzpicture}
   }
 
-  \on[y=-8mm, x=.20\textwidth]{
+  \on[y=-7mm, x=.20\textwidth]{
     $L = a L \mid b = a^\star b$
   }
   
@@ -33,7 +33,9 @@
     \item {\small L'équation $X = AX \mid B$ est appelée \structure{équation rationnelle linéaire à droite}}
     \item {\small Pour l'équation $X = XA \mid B$ linéaire à gauche, mêmes résultats avec $B A^\star$}
     \item {\small Si \structure{$\varepsilon \in A$}, $\Sigma^\star$ est également solution des deux équations}
-    \item Démonstration dans les fiches de cours du livret de TD
+      \ifinputoption{tdproof}{
+      \item Démonstration dans les fiches de cours du livret de TD
+      }
     \end{itemize}
   }
 
